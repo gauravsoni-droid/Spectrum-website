@@ -1,0 +1,41 @@
+{
+  "image": "/images/p-glass-partitions.webp",
+  "facts": {},
+  "options": {
+    "tints": [
+      "Clear",
+      "Frosted",
+      "Bronze",
+      "Grey",
+      "Fluted"
+    ]
+  },
+  "slug": "glass-partitions",
+  "family": "systems",
+  "order": 3,
+  "name": "Glass partitions",
+  "summary": "Glass partitions for offices, meeting rooms, wardrobes and homes, in clear, frosted or tinted glass.",
+  "alt": "A glass partition with a sliding glass door in an office",
+  "about": "Glass partitions divide a space and keep the light. They can be frameless, with glass joined edge to edge, or set in slim aluminium frames, with glass doors that slide or swing. Clear toughened glass keeps an office open; a frosted band or full sandblasting gives privacy where it is needed; laminated glass cuts sound between meeting rooms. Bronze, grey and fluted glass suit wardrobes and walk-in closets. Holes and cut-outs for door hardware are made before toughening.",
+  "applications": [
+    "partitions"
+  ],
+  "faqs": [
+    {
+      "q": "Do glass partitions block sound?",
+      "a": "A single toughened pane blocks some sound. For meeting rooms and cabins, laminated glass with an acoustic interlayer, or double glazing, keeps conversations private."
+    },
+    {
+      "q": "Can a glass partition give privacy?",
+      "a": "Yes. Use frosted or sandblasted glass all over, a frosted band at eye level, or tinted or fluted glass."
+    },
+    {
+      "q": "Framed or frameless?",
+      "a": "Frameless partitions give the cleanest look. Slim aluminium frames make tall panels and doors easier to fit and can carry sliding tracks. Our sister brand Matrix Aluminium makes partition and wardrobe systems."
+    },
+    {
+      "q": "Can partitions include doors?",
+      "a": "Yes, hinged or sliding glass doors, with the holes for their hardware made before the glass is toughened."
+    }
+  ]
+}

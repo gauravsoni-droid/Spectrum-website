@@ -1,0 +1,9 @@
+{
+  "slug": "laminated",
+  "name": "Laminated glass",
+  "line": "EVA and PVB laminated glass that holds together if it breaks.",
+  "intro": "Laminated glass bonds two or more panes to a tough interlayer. If the glass breaks, the pieces stay stuck to the interlayer and the panel stays in its frame. We make EVA laminated glass, and PVB laminated glass on our autoclave line.",
+  "image": "/images/fam-laminated.webp",
+  "alt": "The edge of a laminated glass panel showing the interlayer between two panes",
+  "order": 3
+}

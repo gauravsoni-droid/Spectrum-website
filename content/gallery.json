@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "image": "/images/app-facades.webp",
+      "alt": "A glazed building facade",
+      "application": "facades",
+      "product": "toughened-glass"
+    },
+    {
+      "image": "/images/alu-facades.webp",
+      "alt": "Aluminium curtain wall framing on a glazed building",
+      "application": "facades",
+      "product": "double-glazed-units"
+    },
+    {
+      "image": "/images/app-windows-and-doors.webp",
+      "alt": "Large glazed windows and doors in a home",
+      "application": "windows-and-doors",
+      "product": "double-glazed-units"
+    },
+    {
+      "image": "/images/alu-windows.webp",
+      "alt": "An aluminium sliding window frame with clear glass",
+      "application": "windows-and-doors",
+      "product": "toughened-glass"
+    },
+    {
+      "image": "/images/alu-doors.webp",
+      "alt": "A slim aluminium sliding door opening onto a terrace",
+      "application": "windows-and-doors",
+      "product": "toughened-glass"
+    },
+    {
+      "image": "/images/app-shopfronts.webp",
+      "alt": "A glazed shopfront with a glass entrance door",
+      "application": "shopfronts",
+      "product": "toughened-glass"
+    },
+    {
+      "image": "/images/p-large-panel-toughened-glass.webp",
+      "alt": "A large toughened glass panel",
+      "application": "shopfronts",
+      "product": "large-panel-toughened-glass"
+    },
+    {
+      "image": "/images/app-railings.webp",
+      "alt": "A frameless glass railing on a balcony",
+      "application": "railings",
+      "product": "glass-railings"
+    },
+    {
+      "image": "/images/p-glass-railings.webp",
+      "alt": "The clamp holding a glass railing panel",
+      "application": "railings",
+      "product": "glass-railings"
+    },
+    {
+      "image": "/images/app-shower-enclosures.webp",
+      "alt": "A frameless glass shower enclosure",
+      "application": "shower-enclosures",
+      "product": "shower-enclosures"
+    },
+    {
+      "image": "/images/p-shower-enclosures.webp",
+      "alt": "A hinge on a frameless glass shower door",
+      "application": "shower-enclosures",
+      "product": "shower-enclosures"
+    },
+    {
+      "image": "/images/app-partitions.webp",
+      "alt": "Glass partitions dividing an office",
+      "application": "partitions",
+      "product": "glass-partitions"
+    },
+    {
+      "image": "/images/p-glass-partitions.webp",
+      "alt": "The edge of a glass partition panel",
+      "application": "partitions",
+      "product": "glass-partitions"
+    },
+    {
+      "image": "/images/app-canopies.webp",
+      "alt": "A glass canopy over an entrance",
+      "application": "canopies",
+      "product": "canopies-and-spider-glazing"
+    },
+    {
+      "image": "/images/p-canopies-and-spider-glazing.webp",
+      "alt": "A spider fitting holding glass panels",
+      "application": "canopies",
+      "product": "canopies-and-spider-glazing"
+    }
+  ]
+}

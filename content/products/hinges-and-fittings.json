@@ -1,0 +1,37 @@
+{
+  "image": "/images/p-hinges-and-fittings.webp",
+  "facts": {},
+  "options": {},
+  "slug": "hinges-and-fittings",
+  "family": "systems",
+  "order": 5,
+  "name": "Hinges, spider fittings and fixtures",
+  "summary": "Hinges, patch fittings, spiders, handles and fixtures for frameless glass doors, showers, railings and canopies.",
+  "alt": "Stainless steel glass hinges and fittings laid out on a bench",
+  "about": "Frameless glass depends on its hardware. We supply the hinges, patch fittings, spider fittings, handles, clamps and fixtures that go with our shower enclosures, doors, partitions, railings and canopies. Buying the glass and its fittings together means the holes in the glass match the hardware exactly.",
+  "applications": [
+    "shower-enclosures",
+    "railings",
+    "partitions",
+    "canopies",
+    "shopfronts"
+  ],
+  "faqs": [
+    {
+      "q": "Why buy fittings with the glass?",
+      "a": "The holes in toughened glass cannot be changed after toughening. Buying the fittings with the glass means the holes are drilled to suit that exact hardware."
+    },
+    {
+      "q": "What are the fittings made of?",
+      "a": "Stainless steel and brass are the usual choices, especially for showers and wet areas. Stainless steel also resists corrosion outdoors."
+    },
+    {
+      "q": "Can you match fittings I have already bought?",
+      "a": "Send us the fitting’s drawing or model number and we will check the hole sizes and positions before we process the glass."
+    },
+    {
+      "q": "How do I care for glass fittings?",
+      "a": "Wipe stainless steel and brass with a soft cloth and mild soap. Bleach and acid cleaners can stain the finish, so avoid them."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "image": "/images/p-pvb-laminated-glass.webp",
+  "facts": {},
+  "options": {},
+  "slug": "pvb-laminated-glass",
+  "family": "laminated",
+  "order": 2,
+  "name": "PVB laminated glass",
+  "summary": "Laminated glass with a PVB interlayer, cured on our autoclave line, for windows, facades and overhead glazing.",
+  "alt": "A cracked PVB laminated glass panel still holding together",
+  "about": "PVB laminated glass bonds glass to a polyvinyl butyral interlayer. The layers are pressed together, then cured under heat and pressure in an autoclave, which gives a clear, strong bond. If the glass breaks, the interlayer holds the pieces in place and the panel keeps people safe. It is used where broken glass must not fall or give way: overhead glazing, railings, facades and security glazing. It also cuts sound and blocks most UV light.",
+  "layers": [
+    {
+      "label": "Glass",
+      "kind": "glass"
+    },
+    {
+      "label": "PVB interlayer",
+      "kind": "interlayer"
+    },
+    {
+      "label": "Glass",
+      "kind": "glass"
+    }
+  ],
+  "applications": [
+    "facades",
+    "canopies",
+    "railings",
+    "windows-and-doors",
+    "shopfronts"
+  ],
+  "faqs": [
+    {
+      "q": "What is an autoclave and why does it matter?",
+      "a": "An autoclave is a pressure oven. Curing laminated glass under heat and pressure drives out air and bonds the PVB fully to the glass, giving a clear panel with a strong, lasting bond."
+    },
+    {
+      "q": "Where is laminated glass needed?",
+      "a": "Wherever broken glass could fall on people, or people could fall through it: skylights, canopies, glass floors, some railings and low-level glazing. India’s code for glass in buildings, IS 16231, sets out where safety glass is needed, and your architect confirms what applies."
+    },
+    {
+      "q": "Is PVB laminated glass good for security?",
+      "a": "Yes. The interlayer keeps the panel in one piece even when the glass is broken, which slows down anyone trying to get through. Thicker or multiple interlayers give more resistance."
+    },
+    {
+      "q": "Does PVB laminated glass reduce noise?",
+      "a": "Yes. The soft interlayer damps sound, so laminated glass is quieter than a single pane of the same thickness. Acoustic interlayers cut noise further."
+    },
+    {
+      "q": "Can PVB laminated glass go into a double-glazed unit?",
+      "a": "Yes. A laminated pane is often used on one side of a double-glazed unit for safety, security or noise control."
+    }
+  ]
+}

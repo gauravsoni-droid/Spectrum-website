@@ -1,0 +1,325 @@
+# Content editor for the Spectrum Safety Glass website.
+# Staff sign in at /admin, edit, and press Publish. Each change is saved to the site's Git repository
+# and Netlify rebuilds the site, live in about two minutes.
+# Setup after deploying (see README.md): set `repo` below, and add a GitHub OAuth app under
+# Netlify > Site configuration > Access & security > OAuth.
+backend:
+  name: github
+  repo: OWNER/REPOSITORY # e.g. spectrum-glass/website
+  branch: main
+
+media_folder: public/uploads
+public_folder: /uploads
+site_url: https://www.spectrumsafetyglass.com
+locale: en
+
+collections:
+  - name: settings
+    label: Company details
+    files:
+      - name: settings
+        label: Phone, email, plants and site settings
+        file: content/settings.json
+        format: json
+        fields:
+          - { name: brand, label: Brand name, widget: string }
+          - { name: owner, label: Owning company, widget: string }
+          - { name: siteUrl, label: Website address, widget: string }
+          - { name: phone, label: Phone (as shown), widget: string }
+          - { name: whatsapp, label: "WhatsApp number (digits with country code, e.g. 919365031524)", widget: string }
+          - { name: email, label: Sales email, widget: string }
+          - { name: replyTime, label: "Expected reply time, shown after an enquiry (e.g. within one working day)", widget: string, required: false }
+          - { name: gaId, label: "Google Analytics ID (G-XXXXXXX)", widget: string, required: false }
+          - { name: heroImage, label: Home page photo, widget: image }
+          - { name: heroAlt, label: Home page photo description, widget: string }
+          - { name: heroVideo, label: "Home page video (muted loop, under 3 MB, MP4)", widget: file, required: false }
+          - { name: matrixName, label: Aluminium brand name, widget: string }
+          - { name: matrixLogo, label: Aluminium brand logo, widget: image, required: false }
+          - name: plants
+            label: Plants
+            widget: list
+            allow_add: false
+            fields:
+              - { name: slug, label: ID (do not change), widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: place, label: Place, widget: string }
+              - { name: address, label: Full address, widget: text, required: false }
+              - { name: mapUrl, label: Google Maps link, widget: string, required: false }
+              - { name: serves, label: Areas served, widget: list }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: lat, label: Latitude, widget: number, value_type: float }
+              - { name: lon, label: Longitude, widget: number, value_type: float }
+          - name: social
+            label: Social links
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Name, widget: string }
+              - { name: url, label: Link, widget: string }
+
+  - name: families
+    label: Product families
+    folder: content/families
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: name
+    fields:
+      - { name: slug, label: "Web address part (lowercase, dashes)", widget: string }
+      - { name: name, label: Name, widget: string }
+      - { name: line, label: One line, widget: string }
+      - { name: intro, label: Introduction, widget: text }
+      - { name: image, label: Photo, widget: image }
+      - { name: alt, label: Photo description, widget: string }
+      - { name: href, label: "Links to another section (leave empty for glass)", widget: string, required: false }
+      - { name: order, label: Order, widget: number, required: false }
+      - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
+
+  - name: products
+    label: Glass products
+    folder: content/products
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: name
+    summary: "{{name}} ({{family}})"
+    fields:
+      - { name: slug, label: "Web address part (lowercase, dashes)", widget: string }
+      - { name: family, label: Family, widget: relation, collection: families, value_field: slug, search_fields: [name], display_fields: [name] }
+      - { name: name, label: Name, widget: string }
+      - { name: summary, label: One-sentence description, widget: text }
+      - { name: image, label: Main photo, widget: image }
+      - { name: alt, label: Photo description, widget: string }
+      - { name: about, label: "What it is and how it is made (under 120 words)", widget: text }
+      - name: layers
+        label: Build-up layers (for layered glass)
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: kind, label: Kind, widget: select, options: [glass, interlayer, spacer, gap] }
+      - name: facts
+        label: Key facts (leave empty if not confirmed)
+        widget: object
+        fields:
+          - { name: thickness, label: Thickness range, widget: string, required: false }
+          - { name: maxSize, label: Maximum size, widget: string, required: false }
+          - { name: standard, label: Standard met, widget: string, required: false }
+          - { name: leadTime, label: Typical lead time, widget: string, required: false }
+      - name: options
+        label: Options
+        widget: object
+        fields:
+          - { name: tints, label: Tints, widget: list, required: false }
+          - { name: coatings, label: Coatings, widget: list, required: false }
+          - { name: edges, label: Edge finishes, widget: list, required: false }
+          - { name: holes, label: Holes and cut-outs, widget: list, required: false }
+      - { name: applications, label: Applications, widget: relation, collection: applications, value_field: slug, search_fields: [name], display_fields: [name], multiple: true, required: false }
+      - name: faqs
+        label: Questions and answers
+        widget: list
+        fields:
+          - { name: q, label: Question, widget: string }
+          - { name: a, label: Answer, widget: text }
+      - { name: sheet, label: Specification sheet (PDF), widget: file, required: false }
+      - { name: order, label: Order, widget: number, required: false }
+      - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
+
+  - name: applications
+    label: Applications
+    folder: content/applications
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: name
+    fields:
+      - { name: slug, label: "Web address part (lowercase, dashes)", widget: string }
+      - { name: name, label: Name, widget: string }
+      - { name: image, label: Photo, widget: image }
+      - { name: alt, label: Photo description, widget: string }
+      - { name: demand, label: What this application demands from the glass, widget: text }
+      - name: recommended
+        label: Recommended glass
+        widget: list
+        fields:
+          - { name: product, label: Product, widget: relation, collection: products, value_field: slug, search_fields: [name], display_fields: [name] }
+          - { name: buildup, label: Typical build-up, widget: string }
+      - { name: safety, label: Safety and code points, widget: list }
+      - { name: order, label: Order, widget: number, required: false }
+      - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
+
+  - name: aluminium
+    label: Aluminium systems
+    folder: content/aluminium
+    format: json
+    extension: json
+    create: false
+    slug: "{{fields.slug}}"
+    identifier_field: name
+    fields:
+      - { name: slug, label: ID (do not change), widget: string }
+      - { name: name, label: Name, widget: string }
+      - { name: summary, label: Summary, widget: text }
+      - { name: image, label: Photo, widget: image }
+      - { name: alt, label: Photo description, widget: string }
+      - { name: drawing, label: Drawing, widget: select, options: [sliding, casement, door, facade] }
+      - name: openingTypes
+        label: Opening types
+        widget: list
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: text, label: Description, widget: text }
+      - name: series
+        label: Profile series
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Series, widget: string }
+          - { name: items, label: Items, widget: list }
+      - { name: glass, label: Glass options (product IDs), widget: list, required: false }
+      - { name: finishes, label: Finishes, widget: list, required: false }
+      - { name: sizes, label: Sizes, widget: string, required: false }
+      - { name: order, label: Order, widget: number, required: false }
+      - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
+
+  - name: projects
+    label: Projects
+    folder: content/projects
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: name
+    fields:
+      - { name: slug, label: "Web address part (lowercase, dashes)", widget: string }
+      - { name: name, label: Project name, widget: string }
+      - { name: city, label: City, widget: string }
+      - { name: year, label: Year, widget: string }
+      - { name: buildingType, label: Building type, widget: string }
+      - { name: images, label: Photos, widget: list, field: { name: image, label: Photo, widget: image } }
+      - { name: alt, label: Description of the first photo, widget: string }
+      - { name: products, label: Products supplied, widget: relation, collection: products, value_field: slug, search_fields: [name], display_fields: [name], multiple: true }
+      - { name: area, label: Approximate area, widget: string, required: false }
+      - { name: story, label: "What was required and how it was met (2 or 3 sentences)", widget: text }
+      - { name: order, label: Order, widget: number, required: false }
+      - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
+
+  - name: posts
+    label: Knowledge centre articles
+    folder: content/posts
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    fields:
+      - { name: slug, label: "Web address part (lowercase, dashes)", widget: string }
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { name: summary, label: Summary, widget: text }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: alt, label: Photo description, widget: string, required: false }
+      - { name: body, label: Article, widget: markdown }
+      - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
+
+  - name: cities
+    label: Cities served
+    folder: content/cities
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: name
+    fields:
+      - { name: slug, label: "Web address part (lowercase, dashes)", widget: string }
+      - { name: name, label: City, widget: string }
+      - { name: state, label: State, widget: string }
+      - { name: plant, label: Served from, widget: select, options: [sonai, pathsala] }
+      - { name: lat, label: Latitude, widget: number, value_type: float }
+      - { name: lon, label: Longitude, widget: number, value_type: float }
+      - { name: order, label: Order, widget: number, required: false }
+      - { name: hidden, label: Hide from the site, widget: boolean, required: false, default: false }
+
+  - name: lists
+    label: Downloads, certificates and lists
+    files:
+      - name: downloads
+        label: Downloads (brochures, sheets, CAD)
+        file: content/downloads.json
+        format: json
+        fields:
+          - name: items
+            label: Files
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: file, label: File, widget: file }
+              - { name: kind, label: Kind, widget: select, options: [Brochure, Specification sheet, CAD detail] }
+      - name: certifications
+        label: Certifications and test reports
+        file: content/certifications.json
+        format: json
+        fields:
+          - name: items
+            label: Documents
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: file, label: Document, widget: file, required: false }
+              - { name: note, label: Note, widget: string, required: false }
+      - name: clients
+        label: Client and partner logos (only with permission)
+        file: content/clients.json
+        format: json
+        fields:
+          - name: items
+            label: Logos
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: image, label: Logo, widget: image }
+      - name: gallery
+        label: Projects gallery images (representative)
+        file: content/gallery.json
+        format: json
+        fields:
+          - name: items
+            label: Images
+            widget: list
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: alt, label: Photo description, widget: string }
+              - { name: application, label: Application, widget: string }
+              - { name: product, label: Product, widget: string, required: false }
+              - { name: credit, label: Credit, widget: string, required: false }
+      - name: faq
+        label: Questions and answers page
+        file: content/faq.json
+        format: json
+        fields:
+          - name: items
+            label: Questions
+            widget: list
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Answer, widget: text }
+      - name: register
+        label: Image register (sources and licences)
+        file: content/image-register.json
+        format: json
+        fields:
+          - name: items
+            label: Images
+            widget: list
+            fields:
+              - { name: file, label: File, widget: string }
+              - { name: subject, label: Subject, widget: string }
+              - { name: source, label: Source, widget: string }
+              - { name: author, label: Author, widget: string, required: false }
+              - { name: licence, label: Licence, widget: string }
+              - { name: url, label: Source page, widget: string, required: false }
+              - { name: generated, label: Computer-generated, widget: boolean, default: false }
+              - { name: note, label: Note, widget: string, required: false }

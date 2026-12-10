@@ -1,0 +1,62 @@
+{
+  "image": "/images/p-double-glazed-units.webp",
+  "facts": {},
+  "options": {
+    "coatings": [
+      "Low-E",
+      "Solar control"
+    ]
+  },
+  "slug": "double-glazed-units",
+  "family": "insulating",
+  "order": 1,
+  "name": "Double-glazed units",
+  "summary": "Two panes sealed around a spacer, with dry air or gas between them, to keep heat and noise out.",
+  "alt": "The corner of a double-glazed unit showing two panes and the spacer between them",
+  "about": "A double-glazed unit, or DGU, is two panes of glass held apart by a spacer bar around the edge and sealed together. The spacer holds a drying agent that keeps the air in the gap dry, so the unit does not fog inside. The still air, or a heavier gas such as argon in gas-filled units, slows heat passing through the window, and the two panes and the gap cut outside noise. Each pane can be toughened, laminated, tinted or coated to suit the job.",
+  "layers": [
+    {
+      "label": "Outer pane",
+      "kind": "glass"
+    },
+    {
+      "label": "Spacer and sealed gap, air or gas",
+      "kind": "spacer"
+    },
+    {
+      "label": "Inner pane",
+      "kind": "glass"
+    }
+  ],
+  "applications": [
+    "windows-and-doors",
+    "facades",
+    "shopfronts"
+  ],
+  "faqs": [
+    {
+      "q": "What types of double-glazed unit do you make?",
+      "a": "Standard, Low-E, acoustic and solar control units, and gas-filled units."
+    },
+    {
+      "q": "How much heat does double glazing keep out?",
+      "a": "It depends on the glass and the gap. A standard unit lets through roughly half the heat of a single pane, and a Low-E coating or gas fill cuts that further. We can suggest a build-up for your building and how it faces the sun."
+    },
+    {
+      "q": "Does double glazing reduce noise?",
+      "a": "Yes. Two panes and a sealed gap cut outside noise noticeably. For busy roads or airports, an acoustic unit with laminated glass and panes of different thicknesses works better."
+    },
+    {
+      "q": "Why does a unit sometimes fog up inside?",
+      "a": "Fog between the panes means the edge seal has failed and moist air has got in. A good seal and a spacer filled with drying agent prevent it; a fogged unit has to be replaced."
+    },
+    {
+      "q": "What is a gas-filled unit?",
+      "a": "The gap is filled with a heavy, inert gas, usually argon, instead of air. The gas slows heat transfer more than air does, so the unit insulates better."
+    },
+    {
+      "q": "Can a double-glazed unit go into my existing windows?",
+      "a": "Often, if the frame is deep enough to take the thicker unit. Send us the frame details and we will check."
+    }
+  ]
+}

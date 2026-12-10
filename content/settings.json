@@ -1,0 +1,51 @@
+{
+  "brand": "Spectrum Safety Glass",
+  "owner": "Neo Bharat Industries LLP",
+  "siteUrl": "https://www.spectrumsafetyglass.com",
+  "phone": "+91 93650 31524",
+  "whatsapp": "919365031524",
+  "email": "info@spectrumsafetyglass.com",
+  "replyTime": "",
+  "gaId": "",
+  "heroImage": "/images/hero.webp",
+  "heroVideo": "",
+  "heroAlt": "A curved glass facade of diamond-shaped panels against a blue sky",
+  "matrixName": "Matrix Aluminium",
+  "matrixLogo": "",
+  "plants": [
+    {
+      "slug": "sonai",
+      "name": "Sonai plant",
+      "place": "Sonai, near Silchar, Assam",
+      "address": "",
+      "mapUrl": "",
+      "serves": [
+        "Barak Valley",
+        "Mizoram",
+        "Tripura",
+        "Manipur"
+      ],
+      "note": "",
+      "lat": 24.73,
+      "lon": 92.89
+    },
+    {
+      "slug": "pathsala",
+      "name": "Pathsala plant",
+      "place": "Pathsala, near Guwahati, Assam",
+      "address": "",
+      "mapUrl": "",
+      "serves": [
+        "Assam",
+        "Meghalaya",
+        "Nagaland",
+        "Arunachal Pradesh",
+        "Sikkim"
+      ],
+      "note": "Home of our 2.8 x 5.0 m toughening furnace for large facade panels.",
+      "lat": 26.5,
+      "lon": 91.18
+    }
+  ],
+  "social": []
+}

@@ -1,0 +1,27 @@
+{
+  "image": "/images/app-shower-enclosures.webp",
+  "slug": "shower-enclosures",
+  "name": "Shower enclosures",
+  "order": 5,
+  "alt": "A frameless glass shower in a bright bathroom",
+  "demand": "Shower glass is wet, slippery and knocked every day. It has to be safety glass, sealed against leaks and easy to keep clean.",
+  "recommended": [
+    {
+      "product": "shower-enclosures",
+      "buildup": "Typically 8 to 12 mm toughened for frameless enclosures"
+    },
+    {
+      "product": "frosted-sandblasted-glass",
+      "buildup": "Frosted toughened glass, where privacy is needed"
+    },
+    {
+      "product": "hinges-and-fittings",
+      "buildup": "Stainless steel or brass hinges, handles and seals"
+    }
+  ],
+  "safety": [
+    "Shower glass should always be toughened safety glass.",
+    "Holes for hinges and handles are drilled before toughening, so the hardware is chosen first.",
+    "A floor that slopes to the drain and good seals keep the water inside the enclosure."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "doors",
+  "name": "Doors",
+  "summary": "Sliding, hinged and slim-profile aluminium doors, with wardrobe and partition systems, glazed with Spectrum glass.",
+  "image": "/images/alu-doors.webp",
+  "alt": "A slim aluminium sliding door opening onto a terrace",
+  "drawing": "door",
+  "openingTypes": [
+    { "name": "Sliding doors", "text": "Large glazed panels slide aside to open a room to a balcony or terrace." },
+    { "name": "Hinged doors", "text": "A door leaf hinged at the side, for entrances, balconies and interiors." },
+    { "name": "Slim-profile doors", "text": "Narrow aluminium sections that keep the frame thin and the glass large." },
+    { "name": "Wardrobe and partition systems", "text": "Aluminium-framed glass for wardrobes, walk-in closets and room partitions." }
+  ],
+  "series": [
+    { "name": "Residential series", "items": ["French doors", "Lift and slide doors"] },
+    { "name": "Premium series", "items": ["Slimline systems", "Large opening systems", "Luxury villa systems"] },
+    { "name": "Commercial series", "items": ["Commercial doors", "Office partitions"] }
+  ],
+  "glass": ["toughened-glass", "double-glazed-units", "eva-laminated-glass", "frosted-sandblasted-glass"],
+  "finishes": [],
+  "sizes": "",
+  "order": 1
+}

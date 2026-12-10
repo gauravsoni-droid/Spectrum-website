@@ -1,0 +1,50 @@
+{
+  "image": "/images/p-large-panel-toughened-glass.webp",
+  "facts": {
+    "maxSize": "Up to 2.8 x 5.0 m (furnace bed)"
+  },
+  "options": {
+    "tints": [
+      "Clear",
+      "Tinted",
+      "Reflective"
+    ],
+    "coatings": [
+      "Low-E"
+    ]
+  },
+  "slug": "large-panel-toughened-glass",
+  "family": "toughened",
+  "order": 2,
+  "name": "Large-panel toughened glass",
+  "summary": "Toughened glass in large panels for facades, shopfronts and tall windows, made at our Pathsala plant.",
+  "alt": "A large toughened glass panel standing upright on a factory rack",
+  "about": "Modern facades and shopfronts use fewer, bigger panes. A large panel needs a toughening furnace big enough to heat and cool the whole sheet evenly, or it comes out warped. Our furnace at Pathsala has a bed of 2.8 by 5.0 metres, so large panels can be toughened in the Northeast instead of being trucked in from outside the region. The process is the same as for any toughened glass: cut, edge, drill, wash, heat to over 600 °C and cool quickly with air.",
+  "applications": [
+    "facades",
+    "shopfronts",
+    "windows-and-doors"
+  ],
+  "faqs": [
+    {
+      "q": "What is the largest panel you can toughen?",
+      "a": "The toughening furnace at our Pathsala plant has a bed of 2.8 by 5.0 metres. Tell us the panel size and thickness you need and we will confirm whether it can be made."
+    },
+    {
+      "q": "Why toughen large panels locally?",
+      "a": "Large panels are heavy and easily damaged in transport. Toughening them in Assam means a shorter journey to site, shorter lead times and lower freight than glass trucked in from outside the region."
+    },
+    {
+      "q": "Do large panels need thicker glass?",
+      "a": "Usually, yes. The thickness depends on the panel size, how it is supported, the wind load at the site and whether people can lean on or walk into it. Your architect or facade consultant sets it, and we can help with typical options."
+    },
+    {
+      "q": "Can large toughened panels go into double-glazed units?",
+      "a": "Yes. Large toughened panes are often made into double-glazed units for facades, to keep heat and noise out."
+    },
+    {
+      "q": "How should large panels be handled on site?",
+      "a": "Carry them upright on proper stands or A-frames, never flat, and lift them with suction lifters. Protect the edges: edge damage is the most common cause of breakage."
+    }
+  ]
+}

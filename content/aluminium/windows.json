@@ -1,0 +1,20 @@
+{
+  "slug": "windows",
+  "name": "Windows",
+  "summary": "Sliding and casement aluminium windows, made by Matrix Aluminium and glazed with Spectrum glass.",
+  "image": "/images/alu-windows.webp",
+  "alt": "An aluminium sliding window frame with clear glass",
+  "drawing": "sliding",
+  "openingTypes": [
+    { "name": "Sliding windows", "text": "Sashes slide past each other on a track, so the window opens without taking up room inside or outside." },
+    { "name": "Casement windows", "text": "The sash is hinged at the side and swings open, for a full opening and a tight seal when closed." }
+  ],
+  "series": [
+    { "name": "Residential series", "items": ["Sliding windows", "Casement windows"] },
+    { "name": "Premium series", "items": ["Slimline systems", "Large opening systems", "Corner sliding systems"] }
+  ],
+  "glass": ["toughened-glass", "double-glazed-units", "eva-laminated-glass"],
+  "finishes": [],
+  "sizes": "",
+  "order": 2
+}

@@ -1,0 +1,56 @@
+{
+  "image": "/images/p-eva-laminated-glass.webp",
+  "facts": {
+    "thickness": "6.38, 8.38, 10.38, 12.38 and 16.38 mm"
+  },
+  "options": {},
+  "slug": "eva-laminated-glass",
+  "family": "laminated",
+  "order": 1,
+  "name": "EVA laminated glass",
+  "summary": "Glass bonded to an EVA interlayer, so it holds together if it breaks.",
+  "alt": "The edge of an EVA laminated glass panel showing the interlayer between two panes",
+  "about": "EVA laminated glass bonds layers of glass to a sheet of ethylene vinyl acetate, heated in a laminating oven until the layers fuse. If the glass breaks, the pieces stay stuck to the interlayer and the panel stays in place, protecting people below or behind it. EVA handles moisture well, so it suits exposed edges and humid rooms, and it can carry fabrics, papers or coloured films between the panes for decorative work. The interlayer also blocks most UV light and damps sound.",
+  "layers": [
+    {
+      "label": "Glass",
+      "kind": "glass"
+    },
+    {
+      "label": "EVA interlayer",
+      "kind": "interlayer"
+    },
+    {
+      "label": "Glass",
+      "kind": "glass"
+    }
+  ],
+  "applications": [
+    "railings",
+    "canopies",
+    "partitions",
+    "windows-and-doors"
+  ],
+  "faqs": [
+    {
+      "q": "What do thicknesses like 6.38 mm mean?",
+      "a": "The whole number is the total glass and the .38 is the interlayer, 0.38 mm thick. So 6.38 mm is usually two 3 mm panes with a 0.38 mm interlayer between them."
+    },
+    {
+      "q": "What is the difference between EVA and PVB laminated glass?",
+      "a": "Both hold broken glass together. EVA handles moisture better and suits exposed edges, humid rooms and decorative inserts. PVB, cured in an autoclave, is the long-established choice for windows, facades and structural glazing."
+    },
+    {
+      "q": "Does laminated glass block UV light?",
+      "a": "Yes. The interlayer blocks most ultraviolet light, which helps protect floors, furniture and fabrics from fading."
+    },
+    {
+      "q": "Is laminated glass stronger than toughened glass?",
+      "a": "Not on its own. Its value is in what happens after it breaks: it stays in one piece. For strength and safety together, the panes can be toughened first and then laminated."
+    },
+    {
+      "q": "Can laminated glass be cut after it is made?",
+      "a": "Laminated glass made from ordinary glass can be cut. If it is made from toughened panes, all cutting and drilling has to be done before they are toughened."
+    }
+  ]
+}

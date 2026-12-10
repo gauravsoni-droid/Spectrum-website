@@ -1,0 +1,33 @@
+{
+  "image": "/images/p-glass-railings.webp",
+  "facts": {},
+  "options": {},
+  "slug": "glass-railings",
+  "family": "systems",
+  "order": 2,
+  "name": "Glass railings",
+  "summary": "Frameless, semi-frameless and stainless steel glass railings for balconies, staircases, terraces and mezzanines.",
+  "alt": "A frameless glass railing along a balcony",
+  "about": "A glass railing guards a drop without blocking the view. Frameless railings hold the glass in a base channel or on spigots, with no posts. Semi-frameless railings use slim posts between the panels, and stainless steel glass railings pair steel posts and handrails with glass infill. Railing glass is toughened, and laminated toughened glass is used where a broken panel must stay in place. Holes and edge work are done before toughening.",
+  "applications": [
+    "railings"
+  ],
+  "faqs": [
+    {
+      "q": "Which railing types do you make?",
+      "a": "Frameless glass railings, semi-frameless railings and stainless steel glass railings."
+    },
+    {
+      "q": "Which glass should a railing use?",
+      "a": "Toughened glass at least, and laminated toughened glass wherever a broken panel would leave a drop unguarded, such as a frameless balcony above the ground floor. IS 16231 and your structural engineer set what each case needs."
+    },
+    {
+      "q": "Does a glass railing need a handrail?",
+      "a": "A handrail along the top ties the panels together and gives a hand-hold on stairs. Some frameless railings with laminated glass go without one; your engineer decides."
+    },
+    {
+      "q": "How do I keep an outdoor railing clean?",
+      "a": "Rinse off dust and wipe the glass with a mild glass cleaner. A water-repellent coating helps rain run off during the monsoon."
+    }
+  ]
+}

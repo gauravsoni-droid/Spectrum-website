@@ -1,0 +1,28 @@
+{
+  "image": "/images/app-facades.webp",
+  "slug": "facades",
+  "name": "Facades",
+  "order": 1,
+  "alt": "A glazed office facade reflecting the sky",
+  "demand": "A facade has to keep out wind and rain, control heat and glare, and look even across a whole building. That calls for strong, flat glass in large panels, often made into insulating units.",
+  "recommended": [
+    {
+      "product": "large-panel-toughened-glass",
+      "buildup": "Typically 8 to 12 mm toughened, sized by the engineer for wind load"
+    },
+    {
+      "product": "double-glazed-units",
+      "buildup": "Typically 6 mm toughened + 12 mm air or argon gap + 6 mm toughened, with Low-E or solar control on one pane"
+    },
+    {
+      "product": "pvb-laminated-glass",
+      "buildup": "Typically 6 mm + 1.52 mm PVB + 6 mm, where glass is overhead or above public areas"
+    }
+  ],
+  "safety": [
+    "Facade glass is sized by an engineer for the wind at the site, the panel size and how the glass is fixed.",
+    "Use toughened or laminated safety glass wherever people could walk into the glass, or broken glass could fall on a street or an entrance.",
+    "Solar control and Low-E glass reduce the heat coming in, which lowers air-conditioning costs.",
+    "India’s code of practice for glass in buildings, IS 16231, sets out where safety glass is needed. Your architect or engineer confirms what applies to your building."
+  ]
+}

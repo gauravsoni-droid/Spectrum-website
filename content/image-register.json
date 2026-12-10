@@ -1,0 +1,294 @@
+{
+  "items": [
+    {
+      "file": "/images/hero.webp",
+      "subject": "Curved glass facade of diamond-shaped panels against a blue sky (160 Front Street West, Toronto)",
+      "source": "Wikimedia Commons",
+      "author": "Maksim Sokolov",
+      "licence": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Fragment_of_160_Front_Street_West,_Toronto.jpg",
+      "generated": false,
+      "note": "Cropped to 16:9 with a light colour grade. Credit required. Shown as an example of glass architecture, not a Spectrum project."
+    },
+    {
+      "file": "/images/fam-toughened.webp",
+      "subject": "Polished edge of a clear toughened glass panel",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/fam-insulating.webp",
+      "subject": "Corner of a double-glazed unit with spacer and sealant",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/fam-laminated.webp",
+      "subject": "Edge of a laminated glass panel",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/fam-decorative.webp",
+      "subject": "Sandblasted glass with clear and frosted stripes",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/fam-systems.webp",
+      "subject": "Stainless steel hinge on a frameless glass shower door",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/fam-aluminium.webp",
+      "subject": "Corner joint of a grey aluminium window frame",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/p-toughened-glass.webp",
+      "subject": "Clear, grey tinted and blue reflective glass samples",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/p-large-panel-toughened-glass.webp",
+      "subject": "Tall frameless glass panels in a facade",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/p-double-glazed-units.webp",
+      "subject": "A double-glazed unit standing upright",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/p-eva-laminated-glass.webp",
+      "subject": "A stack of laminated glass sheets seen edge-on",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/p-pvb-laminated-glass.webp",
+      "subject": "Cracked laminated glass holding together in its frame",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/p-frosted-sandblasted-glass.webp",
+      "subject": "Frosted glass door with a clear band",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/p-glass-processing.webp",
+      "subject": "Glass panel with drilled holes, a corner notch and polished edges",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/p-shower-enclosures.webp",
+      "subject": "Frameless glass shower enclosure",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/p-glass-railings.webp",
+      "subject": "Frameless glass balcony railing",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/p-glass-partitions.webp",
+      "subject": "Frameless glass office partition with a door",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/p-canopies-and-spider-glazing.webp",
+      "subject": "Stainless steel spider fitting holding glass canopy panels",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/p-hinges-and-fittings.webp",
+      "subject": "Stainless steel glass hinges, patch fitting, spigot and clamp",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/app-facades.webp",
+      "subject": "Office building with a glass curtain wall facade",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/app-windows-and-doors.webp",
+      "subject": "Living room with aluminium sliding glass doors",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/app-shopfronts.webp",
+      "subject": "Frameless glass shopfront",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/app-railings.webp",
+      "subject": "Frameless glass railing on a hillside terrace",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/app-shower-enclosures.webp",
+      "subject": "Bathroom with a walk-in glass shower screen",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/app-partitions.webp",
+      "subject": "Office with glass partition meeting rooms",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/app-canopies.webp",
+      "subject": "Glass entrance canopy on spider fittings",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/alu-doors.webp",
+      "subject": "Slim aluminium sliding glass doors to a terrace",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/alu-windows.webp",
+      "subject": "Grey aluminium sliding window in a white wall",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/alu-facades.webp",
+      "subject": "Aluminium curtain wall mullions and transoms",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    }
+  ]
+}

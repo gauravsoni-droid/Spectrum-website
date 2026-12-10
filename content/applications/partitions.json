@@ -1,0 +1,32 @@
+{
+  "image": "/images/app-partitions.webp",
+  "slug": "partitions",
+  "name": "Partitions",
+  "order": 6,
+  "alt": "Glass meeting room partitions in an office",
+  "demand": "A partition divides a room without losing the light. The glass must be safe where people walk past it, and may need to give privacy or keep sound in.",
+  "recommended": [
+    {
+      "product": "glass-partitions",
+      "buildup": "Frameless or slim-framed partitions, with hinged or sliding doors"
+    },
+    {
+      "product": "toughened-glass",
+      "buildup": "Typically 10 or 12 mm toughened for frameless partitions"
+    },
+    {
+      "product": "eva-laminated-glass",
+      "buildup": "Typically 10.38 or 12.38 mm laminated, for quieter meeting rooms"
+    },
+    {
+      "product": "frosted-sandblasted-glass",
+      "buildup": "A frosted band or full frosting, for privacy"
+    }
+  ],
+  "safety": [
+    "Full-height glass partitions should be toughened or laminated safety glass.",
+    "Mark clear glass at eye level so nobody walks into it.",
+    "Laminated glass keeps sound in better than a single toughened pane.",
+    "India’s code of practice for glass in buildings, IS 16231, sets out where safety glass is needed. Your architect or engineer confirms what applies to your building."
+  ]
+}

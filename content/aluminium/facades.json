@@ -1,0 +1,19 @@
+{
+  "slug": "facades",
+  "name": "Facades",
+  "summary": "Curtain walling and shopfronts in aluminium, glazed with Spectrum toughened, laminated and insulating glass.",
+  "image": "/images/alu-facades.webp",
+  "alt": "Aluminium curtain wall framing on a glazed building",
+  "drawing": "facade",
+  "openingTypes": [
+    { "name": "Curtain walling", "text": "A light aluminium grid hung on the building, holding the glass across whole storeys, with opening vents where needed." },
+    { "name": "Shopfronts", "text": "Glazed fronts and entrance doors for shops and showrooms, framed to show the interior." }
+  ],
+  "series": [
+    { "name": "Commercial series", "items": ["Curtain wall systems", "Shopfronts"] }
+  ],
+  "glass": ["toughened-glass", "double-glazed-units", "pvb-laminated-glass"],
+  "finishes": [],
+  "sizes": "",
+  "order": 3
+}

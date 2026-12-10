@@ -1,0 +1,28 @@
+{
+  "image": "/images/app-railings.webp",
+  "slug": "railings",
+  "name": "Railings",
+  "order": 4,
+  "alt": "A glass railing on a staircase landing",
+  "demand": "A railing must stop people falling, and keep doing so if a panel breaks, while leaving the view open.",
+  "recommended": [
+    {
+      "product": "glass-railings",
+      "buildup": "Frameless, semi-frameless or stainless steel glass railing systems"
+    },
+    {
+      "product": "pvb-laminated-glass",
+      "buildup": "Typically two panes of 8 mm toughened laminated with a 1.52 mm interlayer, for frameless balconies"
+    },
+    {
+      "product": "toughened-glass",
+      "buildup": "Typically 10 or 12 mm toughened, for railings with posts and a top handrail"
+    }
+  ],
+  "safety": [
+    "Where a broken panel would leave a drop unguarded, use laminated toughened glass.",
+    "A handrail along the top ties the panels together and gives a hand-hold on stairs.",
+    "Railing height, loads and fixings are set by local building rules and your structural engineer.",
+    "India’s code of practice for glass in buildings, IS 16231, sets out where safety glass is needed. Your architect or engineer confirms what applies to your building."
+  ]
+}

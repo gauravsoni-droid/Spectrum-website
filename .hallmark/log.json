@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "narrative scroll",
+  "theme": "midnight",
+  "axes": "dark/grotesk-sans/cool",
+  "hero": "takeover, pinned, two planes",
+  "nav": "edge-aligned bar",
+  "footer": "colophon block",
+  "imagery": "generated stills (Gemini), moonlight grade",
+  "photos": [],
+  "entry": "settle + pinned clip",
+  "fingerprint": "spectrum-glass-midnight",
+  "sections": [
+   "hero",
+   "about",
+   "machinery",
+   "products",
+   "hospitality",
+   "why",
+   "presence",
+   "contact"
+  ],
+  "signature": "blue-hour tower closing into one framed glass pane",
+  "waived": [
+   "39b"
+  ],
+  "prompt": "Spectrum Industries glass & aluminium parallax site",
+  "date": "2026-12-10",
+  "mode": "build"
+ }
+]

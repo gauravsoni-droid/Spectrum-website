@@ -1,0 +1,58 @@
+{
+  "image": "/images/p-toughened-glass.webp",
+  "facts": {},
+  "options": {
+    "tints": [
+      "Clear",
+      "Tinted",
+      "Reflective"
+    ],
+    "coatings": [
+      "Low-E"
+    ],
+    "holes": [
+      "Holes, notches and cut-outs to your drawing, made before toughening"
+    ]
+  },
+  "slug": "toughened-glass",
+  "family": "toughened",
+  "order": 1,
+  "name": "Toughened glass",
+  "summary": "Safety glass that is four to five times stronger than ordinary glass and breaks into small, blunt pieces.",
+  "alt": "A clear toughened glass panel with a polished edge",
+  "about": "Toughened glass starts as ordinary float glass, cut to size and finished at the edges. It is heated to over 600 °C and then cooled quickly with jets of air. The outer surfaces set first and are locked in compression, which makes the glass four to five times stronger than ordinary glass of the same thickness and better at handling heat. If it does break, it falls into small, blunt pieces instead of long, sharp shards. All cutting, drilling and edge work is done before toughening, because toughened glass cannot be cut afterwards.",
+  "applications": [
+    "facades",
+    "windows-and-doors",
+    "shopfronts",
+    "railings",
+    "shower-enclosures",
+    "partitions"
+  ],
+  "faqs": [
+    {
+      "q": "How much stronger is toughened glass than ordinary glass?",
+      "a": "Toughened glass is four to five times stronger than ordinary glass of the same thickness, and it copes much better with sudden changes in temperature."
+    },
+    {
+      "q": "What happens if toughened glass breaks?",
+      "a": "It breaks into many small, blunt pieces instead of large, sharp shards, so injuries are much less likely. The whole panel breaks at once and does not stay in the frame."
+    },
+    {
+      "q": "Can toughened glass be cut or drilled after it is made?",
+      "a": "No. Cutting, drilling, notching and edge work all have to be done before the glass is toughened. That is why we need final sizes and a drawing showing every hole and cut-out."
+    },
+    {
+      "q": "Is toughened glass the same as safety glass?",
+      "a": "Toughened glass is one kind of safety glass; laminated glass is the other. Where broken glass must stay in place, such as overhead glazing, laminated or toughened laminated glass is used."
+    },
+    {
+      "q": "Can toughened glass break on its own?",
+      "a": "Rarely, toughened glass breaks with no obvious cause, usually from a tiny impurity in the glass or damage to an edge. Good edge work and careful handling during installation reduce the risk."
+    },
+    {
+      "q": "Can tinted or reflective glass be toughened?",
+      "a": "Yes. Clear, tinted and reflective glass can all be toughened, and so can glass with a Low-E coating."
+    }
+  ]
+}

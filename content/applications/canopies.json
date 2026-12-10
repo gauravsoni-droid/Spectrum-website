@@ -1,0 +1,28 @@
+{
+  "image": "/images/app-canopies.webp",
+  "slug": "canopies",
+  "name": "Canopies",
+  "order": 7,
+  "alt": "A glass canopy over a building entrance",
+  "demand": "A canopy is glass overhead. It has to carry rain, wind and its own weight, and must not fall if a panel breaks.",
+  "recommended": [
+    {
+      "product": "pvb-laminated-glass",
+      "buildup": "Typically toughened laminated, for example 8 mm + 1.52 mm PVB + 8 mm"
+    },
+    {
+      "product": "canopies-and-spider-glazing",
+      "buildup": "Spider-fitted or bracket-supported canopy systems"
+    },
+    {
+      "product": "hinges-and-fittings",
+      "buildup": "Stainless steel spider fittings and brackets"
+    }
+  ],
+  "safety": [
+    "Overhead glass must be laminated, so a broken panel stays in place.",
+    "Canopy glass and its fixings are designed by an engineer for the span, the wind and any water or debris that collects on it.",
+    "A slight slope lets rain run off and keeps the glass cleaner.",
+    "India’s code of practice for glass in buildings, IS 16231, sets out where safety glass is needed. Your architect or engineer confirms what applies to your building."
+  ]
+}

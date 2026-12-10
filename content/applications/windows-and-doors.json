@@ -1,0 +1,28 @@
+{
+  "image": "/images/app-windows-and-doors.webp",
+  "slug": "windows-and-doors",
+  "name": "Windows and doors",
+  "order": 2,
+  "alt": "Large glazed sliding doors opening onto a terrace",
+  "demand": "Windows and doors are where people touch, lean on and walk into glass, and where most heat and noise gets into a building. The glass has to be safe at low level and insulate well.",
+  "recommended": [
+    {
+      "product": "double-glazed-units",
+      "buildup": "Typically 5 or 6 mm + 12 mm gap + 5 or 6 mm, toughened where safety glass is needed"
+    },
+    {
+      "product": "toughened-glass",
+      "buildup": "Typically 5 to 12 mm toughened, depending on the size of the pane"
+    },
+    {
+      "product": "pvb-laminated-glass",
+      "buildup": "Typically 6.38 mm laminated, for security or a quieter room"
+    }
+  ],
+  "safety": [
+    "Glass in doors, in panels beside doors and close to the floor should be safety glass.",
+    "Large clear panes in doors and full-height windows need markings at eye level so people see them.",
+    "Laminated glass stays in the frame when broken, which helps keep a home secure.",
+    "India’s code of practice for glass in buildings, IS 16231, sets out where safety glass is needed. Your architect or engineer confirms what applies to your building."
+  ]
+}

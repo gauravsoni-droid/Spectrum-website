@@ -1,0 +1,35 @@
+{
+  "image": "/images/p-canopies-and-spider-glazing.webp",
+  "facts": {},
+  "options": {},
+  "slug": "canopies-and-spider-glazing",
+  "family": "systems",
+  "order": 4,
+  "name": "Canopies and spider glazing",
+  "summary": "Glass canopies and spider-fitted glazing for entrances, walkways and glass walls.",
+  "alt": "A glass entrance canopy held by stainless steel spider fittings",
+  "about": "A glass canopy shelters an entrance without darkening it. Spider glazing holds glass panels at their corners with stainless steel fittings, called spiders, so canopies and walls can be built with almost no visible frame. Canopy glass is overhead, so it must be laminated, usually laminated toughened glass, so that a broken panel stays up. The holes for each fitting are drilled before the glass is toughened.",
+  "applications": [
+    "canopies",
+    "facades",
+    "shopfronts"
+  ],
+  "faqs": [
+    {
+      "q": "Why must canopy glass be laminated?",
+      "a": "Glass overhead must not fall if it breaks. The interlayer in laminated glass holds the broken pieces together and keeps the panel in place until it is replaced."
+    },
+    {
+      "q": "What is a spider fitting?",
+      "a": "A stainless steel bracket with arms that holds glass at its corners through drilled holes. It lets walls and canopies be glazed without a frame."
+    },
+    {
+      "q": "What should I send for a canopy quotation?",
+      "a": "The canopy width and how far it projects, how it fixes to the building, the number of panels and the fittings you want. A sketch or a photo of the entrance helps."
+    },
+    {
+      "q": "Do glass canopies need cleaning?",
+      "a": "Yes, a few times a year to keep them clear. A slight slope helps rain wash dust away."
+    }
+  ]
+}

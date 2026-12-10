@@ -1,0 +1,28 @@
+{
+  "image": "/images/app-shopfronts.webp",
+  "slug": "shopfronts",
+  "name": "Shopfronts",
+  "order": 3,
+  "alt": "A glass shopfront with frameless doors at street level",
+  "demand": "A shopfront needs big, clear panes that show off the shop, survive knocks from the street and keep the shop secure after closing time.",
+  "recommended": [
+    {
+      "product": "large-panel-toughened-glass",
+      "buildup": "Typically 10 or 12 mm toughened"
+    },
+    {
+      "product": "pvb-laminated-glass",
+      "buildup": "Typically 6 mm + 1.52 mm PVB + 6 mm, for security"
+    },
+    {
+      "product": "glass-processing",
+      "buildup": "Holes and cut-outs for patch fittings, handles and locks"
+    }
+  ],
+  "safety": [
+    "Glass at street level should be safety glass, because people, bags and trolleys knock into it.",
+    "Laminated glass keeps a broken pane in place, which slows down a break-in.",
+    "Frameless glass doors need their hardware holes drilled before toughening, so choose the door hardware early.",
+    "India’s code of practice for glass in buildings, IS 16231, sets out where safety glass is needed. Your architect or engineer confirms what applies to your building."
+  ]
+}

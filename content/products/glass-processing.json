@@ -1,0 +1,47 @@
+{
+  "image": "/images/p-glass-processing.webp",
+  "facts": {},
+  "options": {
+    "edges": [
+      "Ground edges",
+      "Polished edges"
+    ],
+    "holes": [
+      "Drilled holes",
+      "Notches",
+      "Cut-outs"
+    ]
+  },
+  "slug": "glass-processing",
+  "family": "decorative",
+  "order": 2,
+  "name": "Drilling, cut-outs and edge work",
+  "summary": "Holes, notches, cut-outs and finished edges made to your drawing, before the glass is toughened.",
+  "alt": "A glass panel with drilled holes and a polished edge",
+  "about": "Most architectural glass needs work before it can be fitted: holes for hinges, patch fittings and handles, notches and cut-outs for locks and services, and edges ground and polished so they are safe and strong. Edges are finished on an automatic double edger. All of this is done before the glass is toughened, because toughened glass cannot be cut or drilled. Send us a drawing with the sizes and the position of every hole and cut-out, and we process the glass to match.",
+  "applications": [
+    "shower-enclosures",
+    "railings",
+    "partitions",
+    "canopies",
+    "shopfronts"
+  ],
+  "faqs": [
+    {
+      "q": "Why must holes and cut-outs be made before toughening?",
+      "a": "Toughened glass holds balanced stresses through its whole thickness. Cutting or drilling it afterwards releases them and the panel shatters. So every hole and notch is made first, then the glass is toughened."
+    },
+    {
+      "q": "What do you need from me to process glass?",
+      "a": "A drawing with the overall size, glass type and thickness, and the size and position of every hole, notch and cut-out, measured from a fixed edge. Hardware details help us match hinges and fittings."
+    },
+    {
+      "q": "What is the difference between ground and polished edges?",
+      "a": "A ground edge is smoothed and safe to handle, for edges hidden in a frame. A polished edge is smooth and clear, for exposed edges such as frameless doors, railings and tabletops."
+    },
+    {
+      "q": "How close to the edge can a hole be?",
+      "a": "As a general guide, a hole should be at least as wide as the glass is thick, and sit at least twice the glass thickness from the edge. Send us your drawing and we will check it."
+    }
+  ]
+}

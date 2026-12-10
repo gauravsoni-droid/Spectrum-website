@@ -1,0 +1,36 @@
+{
+  "image": "/images/p-frosted-sandblasted-glass.webp",
+  "facts": {},
+  "options": {},
+  "slug": "frosted-sandblasted-glass",
+  "family": "decorative",
+  "order": 1,
+  "name": "Frosted and sandblasted glass",
+  "summary": "Glass with a frosted or patterned finish that lets light through and gives privacy.",
+  "alt": "A sandblasted glass panel with a frosted pattern and clear lines",
+  "about": "Sandblasting fires fine abrasive at the glass surface and leaves a soft, frosted finish. Areas can be masked to keep clear patterns, lines, logos or lettering. The frosted glass lets light through but blurs the view, so it gives privacy to bathrooms, offices and meeting rooms without making them dark. Designs can also be laser engraved or digitally printed. Decorative glass can be toughened afterwards, so it is safe in doors, partitions and showers.",
+  "applications": [
+    "partitions",
+    "shower-enclosures",
+    "windows-and-doors",
+    "shopfronts"
+  ],
+  "faqs": [
+    {
+      "q": "Is frosted glass private enough for a bathroom?",
+      "a": "Yes. Sandblasted glass blurs shapes so people cannot be seen clearly, while still letting light through. For privacy at night with the lights on, choose a dense, even frost."
+    },
+    {
+      "q": "Can you make a custom design or logo?",
+      "a": "Yes. Send us your artwork, pattern or lettering. We mask the glass and sandblast around it, or laser engrave or digitally print the design."
+    },
+    {
+      "q": "How do I clean sandblasted glass?",
+      "a": "Wipe it with a soft cloth and mild soapy water. Oily cleaners and greasy fingers can mark the frosted side, so avoid them."
+    },
+    {
+      "q": "Can frosted glass be toughened?",
+      "a": "Yes. Decorative glass is often toughened after sandblasting, so it can be used safely in doors, partitions and showers."
+    }
+  ]
+}

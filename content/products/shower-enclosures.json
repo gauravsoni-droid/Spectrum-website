@@ -1,0 +1,42 @@
+{
+  "image": "/images/p-shower-enclosures.webp",
+  "facts": {},
+  "options": {
+    "tints": [
+      "Clear",
+      "Frosted or patterned"
+    ]
+  },
+  "slug": "shower-enclosures",
+  "family": "systems",
+  "order": 1,
+  "name": "Shower enclosures",
+  "summary": "Shower enclosures in toughened safety glass, made to measure, with stainless steel or brass hardware.",
+  "alt": "A frameless glass shower enclosure with a stainless steel hinge",
+  "about": "Our shower enclosures are made from toughened safety glass with stainless steel or brass hardware. Choose a pivot or hinged door, a sliding door, a corner enclosure or an open walk-in screen. Each is cut and drilled to measure, so it fits your bathroom even where the walls are not quite straight. Clear glass keeps a small bathroom feeling open; frosted or patterned glass adds privacy.",
+  "applications": [
+    "shower-enclosures"
+  ],
+  "faqs": [
+    {
+      "q": "Which shower enclosures do you make?",
+      "a": "Pivot door, hinged door, sliding door, corner enclosures and walk-in showers, all made to measure."
+    },
+    {
+      "q": "Will a frameless shower leak?",
+      "a": "A well-fitted enclosure with the right seals, on a floor that slopes to the drain, keeps the water in. Seals and sweeps go along the door and the glass joints."
+    },
+    {
+      "q": "What thickness of glass is used for showers?",
+      "a": "Frameless enclosures typically use 8, 10 or 12 mm toughened glass; framed and sliding units can use thinner glass. We confirm the thickness for your size and type."
+    },
+    {
+      "q": "Why toughened glass in a shower?",
+      "a": "Bathrooms are hard, wet places where slips happen. If toughened glass breaks, it falls into small, blunt pieces instead of sharp shards."
+    },
+    {
+      "q": "How do I keep the glass clean?",
+      "a": "Squeegee the glass after each shower and clean it weekly with a mild, non-abrasive cleaner. Hard water leaves marks if it dries on the glass."
+    }
+  ]
+}

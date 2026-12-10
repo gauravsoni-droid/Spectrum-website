@@ -1,0 +1,54 @@
+import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
+
+// A small history router. Every route is also prerendered to its own HTML file at build time,
+// so this only takes over after the first page has loaded.
+// ponytail: no nested routes or loaders; swap in react-router if the site ever needs them.
+
+const Ctx = createContext({ path: '/', go: (_to: string) => {} })
+
+export const usePath = () => useContext(Ctx).path
+export const useNavigate = () => useContext(Ctx).go
+
+const clean = (p: string) => p.replace(/\/+$/, '') || '/'
+
+export function Router({ initial, children }: { initial: string; children: ReactNode }) {
+  const [path, setPath] = useState(clean(initial))
+
+  useEffect(() => {
+    const onPop = () => setPath(clean(location.pathname))
+    addEventListener('popstate', onPop)
+    return () => removeEventListener('popstate', onPop)
+  }, [])
+
+  const go = (to: string) => {
+    const url = new URL(to, location.href)
+    const next = clean(url.pathname)
+    if (next !== path || url.search !== location.search) history.pushState(null, '', url.pathname + url.search + url.hash)
+    setPath(next)
+    requestAnimationFrame(() => {
+      const target = url.hash && document.getElementById(url.hash.slice(1))
+      if (target) target.scrollIntoView()
+      else scrollTo(0, 0)
+      // Move focus to the new page so keyboard and screen reader users land at its start.
+      if (!target) document.getElementById('main')?.focus({ preventScroll: true })
+    })
+  }
+
+  return <Ctx.Provider value={{ path, go }}>{children}</Ctx.Provider>
+}
+
+type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }
+
+export function Link({ to, onClick, ...rest }: LinkProps) {
+  const go = useNavigate()
+  const handle = (e: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(e)
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    if (!to.startsWith('/') || rest.target || rest.download !== undefined) return
+    const samePageHash = to.startsWith('/#') && location.pathname === '/'
+    if (samePageHash) return
+    e.preventDefault()
+    go(to)
+  }
+  return <a href={to} onClick={handle} {...rest} />
+}
