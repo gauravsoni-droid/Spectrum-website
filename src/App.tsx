@@ -29,6 +29,19 @@ function Shell() {
 
   useReveal(path)
 
+  if (route.standalone) {
+    return (
+      <>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <main id="main" tabIndex={-1} key={path} className="outline-none">
+          {route.render()}
+        </main>
+      </>
+    )
+  }
+
   return (
     <>
       <a className="skip" href="#main">

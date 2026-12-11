@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "file": "/images/dgu-objects.webp",
+      "subject": "Four architectural glass hardware pieces: spider fitting, aluminium corner extrusion, patch clamp and standoff fixings",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail hardware sprite sheet for the 3D showcase."
+    },
+    {
       "file": "/images/hero.webp",
       "subject": "Curved glass facade of diamond-shaped panels against a blue sky (160 Front Street West, Toronto)",
       "source": "Wikimedia Commons",

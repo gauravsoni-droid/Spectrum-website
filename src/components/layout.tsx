@@ -2,21 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, usePath } from '../lib/router'
 import { families, familyHref, glassFamilies, phoneHref, settings, whatsappHref } from '../lib/content'
 import { Chevron, Img, PhoneIcon, WhatsAppIcon } from './ui'
+import { SpectrumLogo } from './spectrum-logo'
 
 export const NAV = [
   { to: '/applications', label: 'Applications' },
-  { to: '/aluminium', label: 'Aluminium systems' },
+  { to: '/aluminium', label: 'Aluminium' },
   { to: '/projects', label: 'Projects' },
-  { to: '/professionals', label: 'For professionals' },
+  { to: '/professionals', label: 'Professionals' },
   { to: '/company', label: 'Company' },
 ]
-
-const Logo = ({ height }: { height?: number }) => (
-  <picture>
-    <source srcSet="/brand/spectrum-logo.webp" type="image/webp" />
-    <img src="/brand/spectrum-logo.png" alt={settings.brand} width={482} height={240} style={height ? { height } : undefined} />
-  </picture>
-)
 
 export function Header({ clear }: { clear?: boolean }) {
   const path = usePath()
@@ -72,7 +66,7 @@ export function Header({ clear }: { clear?: boolean }) {
     >
       <div className="container header__inner">
         <Link to="/" className="header__logo" aria-label={`${settings.brand}, home`}>
-          <Logo />
+          <SpectrumLogo variant="header" />
         </Link>
         <nav className="header__nav" aria-label="Main">
           <button
@@ -83,7 +77,7 @@ export function Header({ clear }: { clear?: boolean }) {
             onClick={() => setPanel((v) => !v)}
             onMouseEnter={() => hoverable() && setPanel(true)}
           >
-            Glass products <Chevron />
+            Glass <Chevron />
           </button>
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className="header__link" aria-current={isOn(n.to) ? 'page' : undefined} onMouseEnter={() => hoverable() && setPanel(false)}>
@@ -221,8 +215,8 @@ export function Footer() {
       <div className="container grid gap-12">
         <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
           <div className="grid gap-5 content-start">
-            <Link to="/" aria-label={`${settings.brand}, home`} className="w-fit">
-              <Logo height={84} />
+            <Link to="/" aria-label={`${settings.brand}, home`} className="w-fit no-underline">
+              <SpectrumLogo variant="footer" />
             </Link>
             <p className="muted max-w-[34ch]">Architectural glass from two Assam plants, with {settings.matrixName} doors, windows and facades.</p>
             <ul>

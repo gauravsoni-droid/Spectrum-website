@@ -1,13 +1,13 @@
 /* Aluminium, projects, professionals and manufacturing pages. Tokens come from site.css. */
 
 /* frame drawing */
-.frame-drawing { padding: clamp(20px, 4vw, 40px); background: var(--color-paper-2); border-radius: var(--radius); }
+.frame-drawing { padding: clamp(20px, 4vw, 40px); border: 1px solid var(--color-rule); background: var(--color-paper-2); border-radius: var(--radius); }
 .frame-drawing svg { width: 100%; max-width: 480px; margin-inline: auto; overflow: visible; }
 .fd-line { fill: none; stroke: var(--color-ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .fd-pane { fill: color-mix(in oklab, var(--color-accent) 9%, transparent); stroke-width: 2; }
 
 /* service area map */
-.smap { background: var(--color-paper-2); border-radius: var(--radius); padding: clamp(12px, 3vw, 32px); }
+.smap { border: 1px solid var(--color-rule); background: var(--color-paper-2); border-radius: var(--radius); padding: clamp(12px, 3vw, 32px); }
 .smap svg { width: 100%; height: auto; }
 .smap-region { stroke-width: 70; stroke-linejoin: round; opacity: 0.16; }
 .smap-region--0 { fill: var(--color-accent); stroke: var(--color-accent); }
@@ -22,10 +22,10 @@
 
 /* plain text tiles that link somewhere */
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
-.tile { position: relative; display: grid; gap: 12px; align-content: start; padding: 24px; border-radius: var(--radius); background: var(--color-paper-2); transition: background-color 0.18s var(--ease-out); }
+.tile { position: relative; display: grid; gap: 12px; align-content: start; padding: 24px; border-radius: var(--radius); border: 1px solid var(--color-rule); background: var(--color-paper-2); transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out); }
 .tile:hover { background: var(--color-paper-3); }
 .tile:has(a:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-.tile a { font-weight: 600; text-decoration: none; }
+.tile a { font-family: var(--font-display); font-size: 1.375rem; font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; text-decoration: none; }
 .tile a::after { content: ""; position: absolute; inset: 0; }
 .tile a:focus-visible { outline: none; }
 .tile p { color: var(--color-ink-2); font-size: var(--text-small); }
@@ -53,7 +53,7 @@
 .g-card button img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s var(--ease-out); }
 .g-card button:hover img { transform: scale(1.03); }
 .g-card p { font-size: var(--text-small); color: var(--color-ink-2); }
-.g-card strong { color: var(--color-ink); font-weight: 600; }
+.g-card strong { color: var(--color-ink); font-family: var(--font-label); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .lightbox { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-night); color: var(--color-on-night); }
 .lightbox::backdrop { background: var(--color-night); }
 .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
@@ -69,3 +69,19 @@
 
 /* photo slot waiting for the client's own photographs */
 .slot { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 24px; border-radius: var(--radius); background: var(--color-paper-2); border: 1px dashed var(--color-field); color: var(--color-ink-2); text-align: center; font-size: var(--text-small); }
+
+/* manufacturing six-step process */
+.process { position: relative; }
+.process__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; position: relative; }
+.process__step { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 20px; row-gap: 4px; }
+.process__step h3, .process__step p { grid-column: 2; }
+.process__icon { grid-row: span 2; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-night); border: 1px solid var(--color-on-night-2); color: var(--color-on-night); position: relative; z-index: 1; }
+.process__line { position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px; background: var(--hairline-night); }
+.process__line span { display: block; width: 100%; height: 100%; background: var(--color-accent); transform-origin: top left; }
+@media (min-width: 64rem) {
+  .process__steps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+  .process__step { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .process__step h3, .process__step p { grid-column: 1; }
+  .process__icon { grid-row: auto; margin-bottom: 12px; }
+  .process__line { left: 28px; right: calc((100% - 5 * 24px) / 6 - 28px); top: 27px; bottom: auto; width: auto; height: 2px; }
+}

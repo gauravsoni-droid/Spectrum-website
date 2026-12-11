@@ -11,7 +11,7 @@ function MatrixMark() {
   return settings.matrixLogo ? (
     <img src={settings.matrixLogo} alt={settings.matrixName} className="h-12 w-auto" />
   ) : (
-    <p className="text-xl font-bold tracking-tight">{settings.matrixName}</p>
+    <p className="text-2xl uppercase tracking-[0.02em]" style={{ fontFamily: 'var(--font-display)' }}>{settings.matrixName}</p>
   )
 }
 

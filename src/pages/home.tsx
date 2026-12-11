@@ -1,217 +1,280 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from '../lib/router'
-import { applications, clients, projects, settings } from '../lib/content'
-import { useCountUp } from '../lib/motion'
-import { FamilyCards, Img } from '../components/ui'
-import { QuoteSection } from '../components/quote-section'
-import { Process } from '../components/process'
+import { phoneHref, whatsappHref } from '../lib/content'
+import { STAGE_COLORS, STAGE_THEMES, getMetrics, measureAnton, type AntonMetrics, type Metrics, type StageTheme } from '../lib/stage-layout'
+import { GlassStage } from '../components/glass-stage'
+import { SpectrumLogo } from '../components/spectrum-logo'
 import '../styles/home.css'
 
-function Hero() {
-  // The video only loads on a fast connection; everyone else keeps the still photograph.
-  const [video, setVideo] = useState(false)
+export function Home() {
+  const [m, setM] = useState<Metrics>(() => getMetrics(1440, 900))
+  const [anton, setAnton] = useState<AntonMetrics>({ capRatio: 0.735, topToCapTop: 0.14 })
+  const [theme, setTheme] = useState<StageTheme>(STAGE_THEMES.CLEAR)
+  const [delays, setDelays] = useState<number[]>([0, 0, 0, 0, 0, 0, 0])
+  const [ready, setReady] = useState(false)
+  const switchRef = useRef<() => void>(() => {})
+
   useEffect(() => {
-    const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
-    const slow = c && (c.saveData || (c.effectiveType && c.effectiveType !== '4g'))
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (settings.heroVideo && !slow && !still) setVideo(true)
+    const sync = () => setM(getMetrics(innerWidth, innerHeight))
+    sync()
+    addEventListener('resize', sync)
+    Promise.all([
+      document.fonts.load('400 48px Anton'),
+      document.fonts.load('400 24px Newsreader'),
+      document.fonts.load('600 16px "Archivo Narrow"'),
+    ]).then(() => setAnton(measureAnton()))
+    return () => removeEventListener('resize', sync)
   }, [])
 
-  return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero__media">
-        <Img src={settings.heroImage} alt={settings.heroAlt} eager sizes="100vw" />
-        {video && <video src={settings.heroVideo} poster={settings.heroImage} autoPlay muted loop playsInline aria-hidden="true" />}
-      </div>
-      <div className="hero__shade" />
-      <div className="container hero__copy">
-        <h1 id="hero-title" className="hero-line sweep">
-          Glass and aluminium, made in the Northeast.
-        </h1>
-        <p className="hero__sub hero-line" style={{ '--i': 1 } as React.CSSProperties}>
-          Safety glass from two Assam plants, and the aluminium it goes into.
-        </p>
-        <div className="hero__actions hero-line" style={{ '--i': 2 } as React.CSSProperties}>
-          <Link to="/quote" className="btn btn--primary">
-            Get a quote
-          </Link>
-          <Link to="/glass" className="btn btn--ghost">
-            View products
-          </Link>
-        </div>
-      </div>
-    </section>
-  )
-}
+  const onThemeChange = useCallback((next: StageTheme, nextDelays: number[]) => {
+    setTheme(next)
+    setDelays(nextDelays)
+  }, [])
 
-function Figure({ value, decimals = 0 }: { value: number; decimals?: number }) {
-  const [ref, shown] = useCountUp(value, decimals)
-  return <span ref={ref}>{shown}</span>
-}
+  const onReady = useCallback(() => setReady(true), [])
+  const registerSwitch = useCallback((fn: () => void) => {
+    switchRef.current = fn
+  }, [])
 
-function Why() {
-  return (
-    <section className="section" aria-labelledby="why-title">
-      <div className="container">
-        <div className="section-head" data-reveal>
-          <h2 id="why-title">Why builders choose Spectrum</h2>
-        </div>
-        <ul className="why" data-stagger>
-          <li data-reveal>
-            <p className="why__fig figure">
-              <Figure value={1} /> group
-            </p>
-            <h3>Glass and frames together</h3>
-            <p className="muted">{settings.matrixName} frames and Spectrum glass, one supplier.</p>
-          </li>
-          <li data-reveal>
-            <p className="why__fig figure">
-              <Figure value={2.8} decimals={1} /> x <Figure value={5.0} decimals={1} /> m
-            </p>
-            <h3>Large facade panels</h3>
-            <p className="muted">Toughened locally on our Pathsala furnace.</p>
-          </li>
-          <li data-reveal>
-            <p className="why__fig figure">
-              <Figure value={2} /> plants
-            </p>
-            <h3>Closer to your site</h3>
-            <p className="muted">Faster delivery and lower freight across the Northeast.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-  )
-}
+  const x = (px: number) => m.ox + px * m.s
+  const y = (px: number) => m.oy + px * m.s
+  const sz = (px: number) => px * m.s
 
-function ApplicationsStrip() {
+  // Places an Anton element so its visual cap-centre lands on capCenterY.
+  const antonPos = (capPx: number, capCenterY: number, opts: { left?: number; right?: number }) => {
+    const fs = sz(capPx) / anton.capRatio
+    const capH = sz(capPx)
+    const top = y(capCenterY) - capH / 2 - fs * anton.topToCapTop
+    return {
+      fontSize: fs,
+      top,
+      ...(opts.left !== undefined ? { left: x(opts.left) } : {}),
+      ...(opts.right !== undefined ? { right: m.vw - x(opts.right) } : {}),
+    }
+  }
+
+  const pillPos = (cx: number, cy: number, w: number, h: number, capPx: number) => ({
+    left: x(cx) - sz(w) / 2,
+    top: y(cy) - sz(h) / 2,
+    width: sz(w),
+    height: sz(h),
+    fontSize: sz(capPx) / anton.capRatio,
+  })
+
   return (
-    <section className="section" aria-labelledby="apps-title">
-      <div className="container">
-        <div className="section-head flex flex-wrap items-end justify-between gap-6" data-reveal>
-          <div className="grid gap-3">
-            <h2 id="apps-title">Where our glass goes</h2>
-            <p>See which glass suits each part of a building, and why.</p>
-          </div>
-          <Link to="/applications" className="link">
-            All applications
+    <div className="gl-root">
+      <GlassStage onThemeChange={onThemeChange} onReady={onReady} registerSwitch={registerSwitch} />
+      <div className={`gl-veil ${ready ? 'is-gone' : ''}`} aria-hidden="true" />
+
+      <div className="gl-sections">
+        {/* Section 0: Hero (CLEAR <-> SOLAR liquid wipe) */}
+        <section className="gl-sec" style={{ height: m.vh }} aria-label="Spectrum Safety Glass showcase">
+          <h1 className="visually-hidden">
+            {theme.word} Double-Glazed Units, Spectrum Safety Glass. {theme.lines.join(' ')}
+          </h1>
+
+          <Link
+            to="/"
+            aria-label="Spectrum Safety Glass, home"
+            style={{
+              position: 'absolute',
+              left: x(m.mobile ? 20 : 56),
+              top: y(m.mobile ? 34 : 58),
+              transform: 'translateY(-50%)',
+              pointerEvents: 'auto',
+              textDecoration: 'none',
+            }}
+          >
+            <SpectrumLogo
+              variant="header"
+              scale={m.s * (m.mobile ? 0.78 : 1.12)}
+              inkColor={theme.logoColor}
+              subColor={theme.navColor}
+              transitionDelay={`${delays[0] ?? 0}s`}
+            />
           </Link>
-        </div>
-      </div>
-      <ul className="apps-strip" data-stagger>
-        {applications
-          .filter((a) => a.slug !== 'canopies')
-          .map((a) => (
-            <li key={a.slug} className="card app-tile" data-reveal>
-              <div className="card__media">
-                <Img src={a.image} alt={a.alt} sizes="(min-width: 64rem) 320px, 70vw" />
-              </div>
-              <Link to={`/applications/${a.slug}`} className="card__title">
-                {a.name}
+
+          {!m.mobile && (
+            <nav aria-label="Main">
+              {[
+                { to: '/glass', label: 'GLASS', x: 430, idx: 1 },
+                { to: '/applications', label: 'APPLICATIONS', x: 520, idx: 1 },
+                { to: '/aluminium', label: 'ALUMINIUM', x: 660, idx: 2 },
+                { to: '/projects', label: 'PROJECTS', x: 785, idx: 3 },
+                { to: '/professionals', label: 'PROFESSIONALS', x: 900, idx: 4 },
+                { to: '/company', label: 'COMPANY', x: 1055, idx: 4 },
+              ].map((n) => (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  className="gl-nav"
+                  style={{
+                    ...antonPos(16, 58, { left: n.x }),
+                    color: theme.navColor,
+                    transitionDelay: `${delays[n.idx] ?? 0}s`,
+                  }}
+                >
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+
+          <Link
+            to="/glass"
+            className="gl-pill"
+            style={{
+              ...pillPos(m.mobile ? 320 : 1270, m.mobile ? 34 : 58, m.mobile ? 96 : 124, m.mobile ? 34 : 48, m.mobile ? 12 : 14),
+              backgroundColor: theme.pillBg,
+              color: theme.pillText,
+              transitionDelay: `${delays[5] ?? 0}s`,
+            }}
+          >
+            CATALOGUE
+          </Link>
+
+          <button
+            type="button"
+            className="gl-switch"
+            aria-label={`Switch glass specification from ${theme.word} to ${theme.id === 'CLEAR' ? 'SOLAR' : 'CLEAR'}`}
+            onClick={() => switchRef.current()}
+            style={
+              m.mobile
+                ? { left: x(20), top: y(470) - sz(160) / 2, width: sz(350), height: sz(160) }
+                : { left: x(725) - sz(1209) / 2, top: y(453) - (sz(1209) * 0.4) / 2, width: sz(1209), height: sz(1209) * 0.4 }
+            }
+          />
+
+          <span
+            className="gl-hint"
+            style={{
+              left: m.mobile ? x(20) : x(56),
+              top: m.mobile ? y(726) : y(734),
+              fontSize: sz(m.mobile ? 11 : 12),
+              color: theme.navColor,
+              transitionDelay: `${delays[0] ?? 0}s`,
+            }}
+          >
+            CLICK WORD TO SWITCH · SCROLL TO INSPECT GLASS
+          </span>
+
+          {m.mobile ? (
+            <>
+              <Link
+                to="/quote"
+                className="gl-pill"
+                style={{
+                  ...pillPos(82, 775, 124, 40, 13),
+                  backgroundColor: theme.pillBg,
+                  color: theme.pillText,
+                  transitionDelay: `${delays[6] ?? 0}s`,
+                }}
+              >
+                GET A QUOTE
               </Link>
-            </li>
-          ))}
-      </ul>
-    </section>
-  )
-}
-
-function FeaturedProjects() {
-  if (!projects.length) return null
-  return (
-    <section className="section section--tint" aria-labelledby="projects-title">
-      <div className="container">
-        <div className="section-head flex flex-wrap items-end justify-between gap-6" data-reveal>
-          <h2 id="projects-title">Featured projects</h2>
-          <Link to="/projects" className="link">
-            All projects
-          </Link>
-        </div>
-        <ul className="grid-cards list-none p-0 m-0" data-stagger>
-          {projects.slice(0, 6).map((p) => (
-            <li key={p.slug} className="card" data-reveal>
-              <div className="card__media">
-                <Img src={p.images[0]} alt={p.alt} sizes="(min-width: 64rem) 400px, 100vw" />
-              </div>
-              <Link to={`/projects/${p.slug}`} className="card__title">
-                {p.name}
+              <a
+                href={phoneHref}
+                className="gl-pill"
+                style={{
+                  ...pillPos(202, 775, 92, 40, 12),
+                  backgroundColor: '#ffffff',
+                  color: '#0d1117',
+                  border: '1px solid #cfd6e0',
+                }}
+              >
+                CALL
+              </a>
+              <a
+                href={whatsappHref('Home')}
+                target="_blank"
+                rel="noopener"
+                className="gl-pill"
+                style={{
+                  ...pillPos(312, 775, 108, 40, 12),
+                  backgroundColor: '#0d1117',
+                  color: '#ffffff',
+                }}
+              >
+                WHATSAPP
+              </a>
+            </>
+          ) : (
+            <>
+              <a
+                href={whatsappHref('Home')}
+                target="_blank"
+                rel="noopener"
+                className="gl-pill"
+                style={{
+                  ...pillPos(1062, 775, 136, 52, 14),
+                  backgroundColor: '#ffffff',
+                  color: '#0d1117',
+                  border: '1px solid #cfd6e0',
+                }}
+              >
+                WHATSAPP
+              </a>
+              <Link
+                to="/quote"
+                className="gl-pill"
+                style={{
+                  ...pillPos(1225, 775, 159, 52, 15),
+                  backgroundColor: theme.pillBg,
+                  color: theme.pillText,
+                  transitionDelay: `${delays[6] ?? 0}s`,
+                }}
+              >
+                GET A QUOTE
               </Link>
-              <p>{p.city}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
+            </>
+          )}
+        </section>
 
-function AluminiumBand() {
-  return (
-    <section className="section" aria-labelledby="alu-title">
-      <div className="container alu-band">
-        <div className="alu-band__media" data-reveal>
-          <Img src="/images/alu-windows.webp" alt="An aluminium sliding window frame with clear glass" sizes="(min-width: 64rem) 640px, 100vw" />
-        </div>
-        <div className="grid gap-6 content-center" data-reveal>
-          {settings.matrixLogo ? <img src={settings.matrixLogo} alt={settings.matrixName} className="h-12 w-auto" /> : <p className="alu-band__brand">{settings.matrixName}</p>}
-          <h2 id="alu-title">Aluminium doors, windows and facades</h2>
-          <p className="muted max-w-[46ch]">Our sister brand makes sliding and casement windows, sliding, hinged and slim-profile doors, partitions, curtain walling and shopfronts, glazed with our own glass.</p>
-          <p>
-            <Link to="/aluminium" className="btn btn--quiet">
-              Explore {settings.matrixName}
-            </Link>
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Clients() {
-  if (!clients.length) return null
-  return (
-    <section className="section section--tint" aria-labelledby="clients-title">
-      <div className="container">
-        <h2 id="clients-title" className="mb-10">
-          Clients and partners
-        </h2>
-        <ul className="clients">
-          {clients.map((c) => (
-            <li key={c.name}>
-              <img src={c.image} alt={c.name} loading="lazy" />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-export function Home() {
-  return (
-    <>
-      <Hero />
-      <section className="section" aria-labelledby="families-title">
-        <div className="container">
-          <div className="section-head flex flex-wrap items-end justify-between gap-6" data-reveal>
-            <div className="grid gap-3">
-              <h2 id="families-title">Our products</h2>
-              <p>Six families of glass and aluminium, all processed in Assam.</p>
-            </div>
-            <Link to="/find-your-glass" className="link">
-              Help me choose
-            </Link>
+        {/* Section 1: Solid headlines & pill sit IN FRONT of the 3D optical glass */}
+        <section className="gl-sec" style={{ height: m.vh }} aria-label="Double-glazed performance">
+          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 64 : 155, m.mobile ? 585 : 222, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
+            DOUBLE
           </div>
-          <FamilyCards />
-        </div>
-      </section>
-      <Why />
-      <Process />
-      <ApplicationsStrip />
-      <FeaturedProjects />
-      <AluminiumBand />
-      <Clients />
-      <QuoteSection pageName="Home" />
-    </>
+          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 64 : 155, m.mobile ? 662 : 417, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
+            GLAZED
+          </div>
+          <Link
+            to="/glass/insulating/double-glazed-units"
+            className="gl-pill"
+            style={{
+              ...pillPos(m.mobile ? 95 : 840, m.mobile ? 800 : 676, m.mobile ? 148 : 172, m.mobile ? 40 : 52, m.mobile ? 13 : 15),
+              backgroundColor: STAGE_COLORS.accent,
+              color: '#ffffff',
+            }}
+          >
+            DGU SPECS
+          </Link>
+        </section>
+
+        {/* Section 2: Outline copy & facade photo sit BEHIND the 3D optical glass */}
+        <section className="gl-sec" style={{ height: m.vh }} aria-label="Made in Assam" />
+
+        {/* Section 3: Front headlines + final 3D cross-section turn */}
+        <section className="gl-sec" style={{ height: m.vh }} aria-label="Manufacturing capacity">
+          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 52 : 128, m.mobile ? 330 : 244, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
+            2.8 × 5.0M
+          </div>
+          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 52 : 128, m.mobile ? 392 : 401, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
+            FURNACE
+          </div>
+          <Link
+            to="/quote"
+            className="gl-pill"
+            style={{
+              ...pillPos(m.mobile ? 95 : 1226, m.mobile ? 795 : 616, m.mobile ? 148 : 158, m.mobile ? 40 : 50, m.mobile ? 13 : 15),
+              backgroundColor: STAGE_COLORS.accent,
+              color: '#ffffff',
+            }}
+          >
+            GET A QUOTE
+          </Link>
+        </section>
+      </div>
+    </div>
   )
 }

@@ -39,6 +39,8 @@ export type Route = {
   isLoaded: () => boolean
   /** The header sits clear over a full-bleed hero until the page scrolls. */
   clearHeader?: boolean
+  /** Full-viewport standalone layout without the standard header/footer shell. */
+  standalone?: boolean
   status?: number
 }
 
@@ -57,6 +59,7 @@ const fixed: Record<string, Route> = {
       return <Home />
     },
     clearHeader: true,
+    standalone: true,
   },
   '/glass': {
     title: t('Glass products'),
