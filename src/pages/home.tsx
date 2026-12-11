@@ -12,6 +12,7 @@ export function Home() {
   const [delays, setDelays] = useState<number[]>([0, 0, 0, 0, 0, 0, 0])
   const [ready, setReady] = useState(false)
   const switchRef = useRef<() => void>(() => {})
+  const sectionsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     let lastW = 0
@@ -71,12 +72,15 @@ export function Home() {
     fontSize: sz(capPx) / anton.capRatio,
   })
 
+  const totalH = m.secTops[3] + m.secH[3]
+
   return (
     <div className="gl-root">
-      <GlassStage onThemeChange={onThemeChange} onReady={onReady} registerSwitch={registerSwitch} />
+      <GlassStage onThemeChange={onThemeChange} onReady={onReady} registerSwitch={registerSwitch} sectionsRef={sectionsRef} />
       <div className={`gl-veil ${ready ? 'is-gone' : ''}`} aria-hidden="true" />
+      <div className="gl-spacer" style={{ height: totalH }} aria-hidden="true" />
 
-      <div className="gl-sections">
+      <div ref={sectionsRef} className="gl-sections" style={{ height: totalH }}>
         {/* Section 0: Hero (CLEAR <-> SOLAR liquid wipe) */}
         <section className="gl-sec" style={{ height: m.secH[0] }} aria-label="Spectrum Safety Glass showcase">
           <h1 className="visually-hidden">

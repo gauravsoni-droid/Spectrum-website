@@ -29,8 +29,19 @@
 .gl-veil.is-gone { opacity: 0; visibility: hidden; }
 
 .gl-sections {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
   z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.gl-spacer {
+  width: 100%;
+  pointer-events: none;
 }
 
 .gl-sec {
@@ -80,6 +91,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: auto;
+  touch-action: pan-y;
   transition: color 0.35s ease-out, background-color 0.35s ease-out, transform 0.18s var(--ease-out);
 }
 .gl-pill:active { transform: translateY(1px); }
@@ -91,6 +103,7 @@
   padding: 0;
   cursor: pointer;
   pointer-events: auto;
+  touch-action: pan-y;
 }
 
 .gl-hint {

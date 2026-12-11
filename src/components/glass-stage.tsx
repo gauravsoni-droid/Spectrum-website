@@ -1,6 +1,6 @@
 // Square architectural glass engine inspired by vercel-labs/vgpu (MIT License) optics,
 // adapted to a fillet-rounded square glass block on Spectrum's 4-section WebGL stage.
-import { useEffect, useRef } from 'react'
+import { type RefObject, useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import Lenis from 'lenis'
 import {
@@ -587,9 +587,10 @@ export type GlassStageProps = {
   onThemeChange: (theme: StageTheme, delays: number[]) => void
   onReady: () => void
   registerSwitch: (fn: () => void) => void
+  sectionsRef: RefObject<HTMLDivElement | null>
 }
 
-export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStageProps) {
+export function GlassStage({ onThemeChange, onReady, registerSwitch, sectionsRef }: GlassStageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -597,6 +598,9 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
     if (!canvas) return
     let dead = false
     let raf = 0
+    if (sectionsRef.current) {
+      sectionsRef.current.style.transform = `translate3d(0, ${-window.scrollY}px, 0)`
+    }
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
@@ -953,6 +957,10 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
 
         lenis?.raf(now)
         const scrollY = lenis ? lenis.animatedScroll : window.scrollY
+        // Lock fixed DOM headlines & pills to the exact WebGL scrollY on every frame (prevents iOS async scroll desync)
+        if (sectionsRef.current) {
+          sectionsRef.current.style.transform = `translate3d(0, ${-scrollY}px, 0)`
+        }
         const vh = Math.max(1, metrics.vh)
         const tops = metrics.secTops
         const totalH = tops[3] + metrics.secH[3]
@@ -1141,7 +1149,7 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
       heroMat.dispose()
       objTex?.dispose()
     }
-  }, [onReady, onThemeChange, registerSwitch])
+  }, [onReady, onThemeChange, registerSwitch, sectionsRef])
 
   return <canvas ref={canvasRef} className="gl-canvas" aria-hidden="true" />
 }
