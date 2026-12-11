@@ -1,10 +1,13 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from '../lib/router'
 import { findApplication, findProduct, gallery, productHref, projects, type Project } from '../lib/content'
-import { Flip, gsap, reducedMotion } from '../lib/motion'
+import { Flip } from 'gsap/Flip'
+import { gsap, reducedMotion } from '../lib/motion'
 import { Img, PageIntro } from '../components/ui'
 import { QuoteSection } from '../components/quote-section'
 import '../styles/sections.css'
+
+if (typeof window !== 'undefined') gsap.registerPlugin(Flip)
 
 type Item = {
   key: string

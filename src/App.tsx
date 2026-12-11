@@ -1,9 +1,14 @@
 import { useEffect } from 'react'
 import { Router, usePath } from './lib/router'
-import { matchRoute, notFound } from './routes'
+import { matchRoute, notFound, preloadRoute } from './routes'
 import { ContactBar, Footer, Header } from './components/layout'
 import { useReveal } from './lib/motion'
 import { settings } from './lib/content'
+import './styles/site.css'
+import './styles/home.css'
+import './styles/glass.css'
+import './styles/sections.css'
+import './styles/pages.css'
 
 function setMeta(selector: string, attr: string, value: string) {
   const el = document.head.querySelector(selector)
@@ -41,7 +46,7 @@ function Shell() {
 
 export function App({ url }: { url: string }) {
   return (
-    <Router initial={url}>
+    <Router initial={url} preload={preloadRoute}>
       <Shell />
     </Router>
   )

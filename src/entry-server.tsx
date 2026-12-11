@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
-import { allPaths, matchRoute, notFound } from './routes'
+import { allPaths, matchRoute, notFound, preloadRoute } from './routes'
 import { settings } from './lib/content'
 import { staticFormsHtml } from './components/forms'
 
@@ -25,7 +25,8 @@ const businessJson = () =>
     })),
   ).replace(/</g, '\\u003c')
 
-export function render(url: string) {
+export async function render(url: string) {
+  await preloadRoute(url)
   const route = (url === '/404' ? null : matchRoute(url)) ?? notFound
   const canonical = settings.siteUrl + (url === '/' ? '/' : url)
   const head = [

@@ -8,8 +8,8 @@ const dist = 'dist'
 const { render, paths, formsHtml, siteUrl } = await import(pathToFileURL(join('dist-ssr', 'entry-server.js')).href)
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 
-const page = (url) => {
-  const { html, head } = render(url)
+const page = async (url) => {
+  const { html, head } = await render(url)
   return template
     .replace(/<!--app-head-->[\s\S]*?<!--\/app-head-->/, head)
     .replace('<!--static-forms-->', formsHtml)
@@ -19,9 +19,9 @@ const page = (url) => {
 for (const url of paths) {
   const file = url === '/' ? join(dist, 'index.html') : join(dist, url, 'index.html')
   await mkdir(dirname(file), { recursive: true })
-  await writeFile(file, page(url))
+  await writeFile(file, await page(url))
 }
-await writeFile(join(dist, '404.html'), page('/404'))
+await writeFile(join(dist, '404.html'), await page('/404'))
 
 const today = new Date().toISOString().slice(0, 10)
 await writeFile(

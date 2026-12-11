@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from '../lib/router'
 import { applications, clients, projects, settings } from '../lib/content'
-import { gsap, useCountUp, useGsap } from '../lib/motion'
+import { useCountUp } from '../lib/motion'
 import { FamilyCards, Img } from '../components/ui'
 import { QuoteSection } from '../components/quote-section'
-import { ProcessIcon } from '../components/process-icons'
+import { Process } from '../components/process'
 import '../styles/home.css'
 
 function Hero() {
@@ -61,76 +61,24 @@ function Why() {
             <p className="why__fig figure">
               <Figure value={1} /> group
             </p>
-            <h3>One supplier for the whole opening</h3>
-            <p className="muted">Glass and {settings.matrixName} frames from one group, so one company answers for the finished opening.</p>
+            <h3>Glass and frames together</h3>
+            <p className="muted">{settings.matrixName} frames and Spectrum glass, one supplier.</p>
           </li>
           <li data-reveal>
             <p className="why__fig figure">
               <Figure value={2.8} decimals={1} /> x <Figure value={5.0} decimals={1} /> m
             </p>
-            <h3>Large facade panels, toughened here</h3>
-            <p className="muted">Our Pathsala furnace toughens glass up to 2.8 by 5.0 metres.</p>
+            <h3>Large facade panels</h3>
+            <p className="muted">Toughened locally on our Pathsala furnace.</p>
           </li>
           <li data-reveal>
             <p className="why__fig figure">
               <Figure value={2} /> plants
             </p>
-            <h3>Made close to your site</h3>
-            <p className="muted">Shorter lead times and lower freight than glass trucked in from outside the region.</p>
+            <h3>Closer to your site</h3>
+            <p className="muted">Faster delivery and lower freight across the Northeast.</p>
           </li>
         </ul>
-      </div>
-    </section>
-  )
-}
-
-export const STEPS = [
-  { name: 'Cutting', text: 'Cut to your sizes.' },
-  { name: 'Edging', text: 'Edges ground and polished.' },
-  { name: 'Drilling and cut-outs', text: 'Holes and notches, made before toughening.' },
-  { name: 'Washing', text: 'Washed and dried clean.' },
-  { name: 'Toughening', text: 'Heated past 600 °C, then cooled fast.' },
-  { name: 'Inspection and dispatch', text: 'Checked, packed and sent from the nearest plant.' },
-]
-
-/** The six steps from cutting to dispatch. A line draws along them with the scroll; each step appears as the line reaches it. */
-export function Process() {
-  const ref = useRef<HTMLElement>(null)
-  useGsap(ref, (el) => {
-    const steps = el.querySelectorAll('.process__step')
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el.querySelector('.process'), start: 'top 75%', end: 'bottom 55%', scrub: 0.5 } })
-    // The line is horizontal on wide screens and vertical on phones; scaling both axes covers either.
-    tl.fromTo(el.querySelector('.process__line span'), { scaleX: 0, scaleY: 0 }, { scaleX: 1, scaleY: 1, ease: 'none', duration: 1 }, 0)
-    steps.forEach((s, i) => tl.fromTo(s, { opacity: 0.2, y: 12 }, { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' }, (i / (steps.length - 1)) * 0.92))
-  })
-  return (
-    <section ref={ref} className="section section--night" aria-labelledby="process-title">
-      <div className="container">
-        <div className="section-head">
-          <h2 id="process-title">How our glass is made</h2>
-          <p>Six steps, from a cut sheet to finished safety glass.</p>
-        </div>
-        <div className="process">
-          <div className="process__line" aria-hidden="true">
-            <span />
-          </div>
-          <ol className="process__steps">
-            {STEPS.map((s, i) => (
-              <li key={s.name} className="process__step">
-                <span className="process__icon">
-                  <ProcessIcon step={i} />
-                </span>
-                <h3>{s.name}</h3>
-                <p className="muted small">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <p className="mt-12">
-          <Link to="/manufacturing/process" className="link">
-            Our process and machinery
-          </Link>
-        </p>
       </div>
     </section>
   )

@@ -202,14 +202,14 @@ export function ContactBar({ pageName }: { pageName: string }) {
 }
 
 const QUICK = [
-  { to: '/glass', label: 'All glass products' },
+  { to: '/glass', label: 'Glass catalogue' },
   { to: '/find-your-glass', label: 'Find your glass' },
   { to: '/applications', label: 'Applications' },
   { to: '/projects', label: 'Projects' },
   { to: '/professionals', label: 'For professionals' },
-  { to: '/manufacturing', label: 'Manufacturing and quality' },
+  { to: '/manufacturing', label: 'Manufacturing' },
   { to: '/knowledge', label: 'Knowledge centre' },
-  { to: '/faq', label: 'Questions and answers' },
+  { to: '/faq', label: 'FAQ' },
   { to: '/company', label: 'About us' },
   { to: '/company/careers', label: 'Careers' },
   { to: '/contact', label: 'Contact' },
@@ -224,7 +224,7 @@ export function Footer() {
             <Link to="/" aria-label={`${settings.brand}, home`} className="w-fit">
               <Logo height={84} />
             </Link>
-            <p className="muted max-w-[34ch]">Processed architectural glass from two plants in Assam, with aluminium doors, windows and facades from our sister brand {settings.matrixName}.</p>
+            <p className="muted max-w-[34ch]">Architectural glass from two Assam plants, with {settings.matrixName} doors, windows and facades.</p>
             <ul>
               <li>
                 <a href={phoneHref}>{settings.phone}</a>
@@ -256,7 +256,7 @@ export function Footer() {
             <ul>
               {families.map((f) => (
                 <li key={f.slug}>
-                  <Link to={familyHref(f)}>{f.name}</Link>
+                  <Link to={familyHref(f)}>{f.href ? 'Aluminium systems' : f.name}</Link>
                 </li>
               ))}
             </ul>
@@ -274,7 +274,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap gap-x-8 gap-y-3 pt-8 border-t border-[var(--hairline-night)] muted">
           <span>A brand of {settings.owner}</span>
-          <span>© {new Date().getFullYear()} {settings.owner}</span>
+          <span>© {new Date().getFullYear()}</span>
           {settings.social.map((s) => (
             <a key={s.url} href={s.url} target="_blank" rel="noopener">
               {s.label}

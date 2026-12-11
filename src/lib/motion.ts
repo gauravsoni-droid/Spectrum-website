@@ -1,13 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Flip } from 'gsap/Flip'
 
 // Motion rules from the brief: position and opacity only, ease out, play once,
 // never take over scrolling, and nothing moves for people who ask for reduced motion.
 
-if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger, Flip)
-export { gsap, ScrollTrigger, Flip }
+if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
+export { gsap, ScrollTrigger }
 
 export const reducedMotion = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 

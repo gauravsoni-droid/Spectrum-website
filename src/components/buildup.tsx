@@ -39,6 +39,8 @@ export function BuildUp({ layers, name }: { layers: Layer[]; name: string }) {
     // Closed, the stack sits in the middle of the space the exploded view takes.
     const closed = (i: number) => w() * (i * CLOSED + ((n - 1) * (SPREAD - CLOSED)) / 2)
     const open = (i: number) => w() * i * SPREAD
+    // Hide labels while the unit is closed; they appear once the layers separate.
+    gsap.set(labels, { opacity: 0, x: -8 })
     const tl = gsap.timeline({
       scrollTrigger: { trigger: el, start: 'top 65%', end: 'bottom 85%', scrub: 0.5, invalidateOnRefresh: true },
       defaults: { ease: 'power2.out' },

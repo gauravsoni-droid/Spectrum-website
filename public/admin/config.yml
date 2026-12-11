@@ -5,7 +5,7 @@
 # Netlify > Site configuration > Access & security > OAuth.
 backend:
   name: github
-  repo: OWNER/REPOSITORY # e.g. spectrum-glass/website
+  repo: gauravsoni-droid/Spectrum-website
   branch: main
 
 media_folder: public/uploads

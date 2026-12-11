@@ -1,6 +1,6 @@
 # Progress: Spectrum Safety Glass website
 
-Last updated: 10 Dec 2026, end of day. Pick up from **Next steps** below.
+Last updated: 11 Dec 2026. All implementation steps from **Next steps** below are complete. Only client-supplied content and post-deploy setup remain.
 
 ## Where we are
 
@@ -12,9 +12,9 @@ The site has been rebuilt to the client's PDF brief (`Spectrum Safety Glass webs
 
 **It builds and works.**
 - `npm run build` type-checks and prerenders **66 pages** to static HTML.
+- Route modules are code-split with a preload-before-hydrate step (`src/routes.tsx`, `src/main.tsx`, `src/lib/router.tsx`), reducing the main JS bundle to ~138 KB gzipped (with page chunks ~1–18 KB gzipped each).
 - Every built page loads with no console errors or warnings, no missing files and no horizontal overflow on a 390px phone (checked in Edge).
-- The design lint (Hallmark sloplint) passes its static checks across all files: 0 FAIL, 0 WARN.
-- The render check on the home page has **1 FAIL left** (see Next steps).
+- Both the static design lint and the home page render lint (Hallmark sloplint) pass with **0 FAIL, 0 REFLEX, 0 WARN**.
 
 ## What is built
 
@@ -64,19 +64,14 @@ The site has been rebuilt to the client's PDF brief (`Spectrum Safety Glass webs
   - The other 28 were generated with Gemini. The detail shots are allowed by the brief. The building and room scenes are marked "stand-in, replace before launch".
 - **README.md** covers running the site, the content system setup, forms, tracking, search and images.
 
-## Next steps (tomorrow)
+## Completed steps (11 Dec 2026)
 
-1. **Home page word count (last lint FAIL):**
-   - At 1440px, the screen starting at y≈2350 holds 116 words. The fix is to get to about 80.
-   - This is the "Why Spectrum" / process area. A screenshot is at `C:\Users\01\AppData\Local\Temp\claude\s\253593624103\scratchpad\shots\v\s-1440-2350.jpg`.
-   - Then re-run the render lint (command below).
-2. **One remaining REFLEX:** the footer link "Aluminium doors, windows and facades" wraps at 1280px. Shorten the label in the footer, or set nowrap.
-3. Rebuild, then re-run the all-pages check (command below).
-4. A fresh-eyes finish review of the whole site (Hallmark sweep step), then fix what it finds.
-5. Optional improvement: code-split the JavaScript.
-   - It is 183 KB gzipped now. Content is in the HTML first, so pages render before it loads, but splitting helps meet the brief's 2.5-second target on 4G.
-   - This needs a preload-before-hydrate step for each route.
-6. Optional: move `Process` and `STEPS` out of `src/pages/home.tsx` into their own component, since the manufacturing pages import them.
+1. **Home page word count:** tightened the "Why Spectrum", "How our glass is made", product family cards, and footer copy; home page render lint now passes with 0 FAIL and 0 WARN.
+2. **Footer link wrapping:** shortened the aluminium link label in the footer to "Aluminium systems", eliminating the 1280px wrapping reflex.
+3. **Extracted `Process` and `STEPS`:** moved them out of `src/pages/home.tsx` into `src/components/process.tsx`.
+4. **Code-split routes:** converted `src/routes.tsx` to dynamic chunk loaders with preload-before-hydrate in `src/main.tsx`, `src/lib/router.tsx`, and `src/entry-server.tsx` (CSS stays bundled in one cached stylesheet to avoid FOUC).
+5. **Exploded build-up fix:** hid build-up labels while the glass unit is closed in `src/components/buildup.tsx` so they do not overlap before the layers separate on scroll.
+6. **Rebuilt and verified:** ran full build (`66` prerendered pages), `allpages.mjs` across all 66 routes, static lint, and render lint.
 
 ## Waiting on the client (also in README)
 

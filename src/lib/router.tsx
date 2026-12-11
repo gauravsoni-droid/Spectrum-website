@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
 
 // A small history router. Every route is also prerendered to its own HTML file at build time,
 // so this only takes over after the first page has loaded.
@@ -11,27 +11,43 @@ export const useNavigate = () => useContext(Ctx).go
 
 const clean = (p: string) => p.replace(/\/+$/, '') || '/'
 
-export function Router({ initial, children }: { initial: string; children: ReactNode }) {
+export function Router({ initial, preload, children }: { initial: string; preload?: (path: string) => Promise<void> | undefined; children: ReactNode }) {
   const [path, setPath] = useState(clean(initial))
+  const navId = useRef(0)
 
   useEffect(() => {
-    const onPop = () => setPath(clean(location.pathname))
+    const onPop = () => {
+      const next = clean(location.pathname)
+      const id = ++navId.current
+      const wait = preload?.(next)
+      if (!wait) return setPath(next)
+      wait.then(() => {
+        if (navId.current === id) setPath(next)
+      })
+    }
     addEventListener('popstate', onPop)
     return () => removeEventListener('popstate', onPop)
-  }, [])
+  }, [preload])
 
   const go = (to: string) => {
     const url = new URL(to, location.href)
     const next = clean(url.pathname)
-    if (next !== path || url.search !== location.search) history.pushState(null, '', url.pathname + url.search + url.hash)
-    setPath(next)
-    requestAnimationFrame(() => {
-      const target = url.hash && document.getElementById(url.hash.slice(1))
-      if (target) target.scrollIntoView()
-      else scrollTo(0, 0)
-      // Move focus to the new page so keyboard and screen reader users land at its start.
-      if (!target) document.getElementById('main')?.focus({ preventScroll: true })
-    })
+    const id = ++navId.current
+    const commit = () => {
+      if (navId.current !== id) return
+      if (next !== path || url.search !== location.search) history.pushState(null, '', url.pathname + url.search + url.hash)
+      setPath(next)
+      requestAnimationFrame(() => {
+        const target = url.hash && document.getElementById(url.hash.slice(1))
+        if (target) target.scrollIntoView()
+        else scrollTo(0, 0)
+        // Move focus to the new page so keyboard and screen reader users land at its start.
+        if (!target) document.getElementById('main')?.focus({ preventScroll: true })
+      })
+    }
+    const wait = preload?.(next)
+    if (wait) wait.then(commit)
+    else commit()
   }
 
   return <Ctx.Provider value={{ path, go }}>{children}</Ctx.Provider>

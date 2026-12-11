@@ -3,37 +3,9 @@ import { certifications, phoneHref, settings, whatsappHref } from '../lib/conten
 import { PageIntro, PhoneIcon, WhatsAppIcon } from '../components/ui'
 import { QuoteSection } from '../components/quote-section'
 import { ServiceMap } from '../components/service-map'
-import { Process } from './home'
+import { Process } from '../components/process'
+import { MANUFACTURING, type Topic } from '../lib/sections'
 import '../styles/sections.css'
-
-export type Topic = { slug: 'plants' | 'machinery' | 'process' | 'certifications'; title: string; description: string; lead: string }
-
-export const MANUFACTURING: Topic[] = [
-  {
-    slug: 'plants',
-    title: 'Our plants',
-    description: 'Our glass processing plants at Sonai, near Silchar, and Pathsala, near Guwahati, and the parts of the Northeast each one serves.',
-    lead: 'Two glass processing plants in Assam, each serving its own part of the Northeast.',
-  },
-  {
-    slug: 'machinery',
-    title: 'Machinery',
-    description: 'The tempering furnace, edging machine and lamination lines our glass is processed on.',
-    lead: 'The machines our glass is cut, edged, toughened and laminated on.',
-  },
-  {
-    slug: 'process',
-    title: 'Our process',
-    description: 'The six steps every panel of Spectrum safety glass goes through, from cutting to dispatch.',
-    lead: 'Six steps take a sheet of glass to a finished, checked panel of safety glass.',
-  },
-  {
-    slug: 'certifications',
-    title: 'Certifications and test reports',
-    description: 'Test reports and certification documents for Spectrum Safety Glass products.',
-    lead: 'Test reports and certificates for our glass.',
-  },
-]
 
 // From the Spectrum reference sheets. The furnace size comes from the brief; which plant holds the
 // other machines is not yet confirmed, so no plant is named for them.
