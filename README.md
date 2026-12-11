@@ -119,4 +119,4 @@ The brief keeps a visualiser, Assamese and Hindi versions, and order tracking ou
 - Licensed photographs, or approval to buy them, and a hero video.
 - Project photos and names that can be published.
 - Client logos (with permission) and social links.
-- The domain, and legal review of the privacy policy and terms.
+- The domain, and legal review of the privacy policy and terms. 
