@@ -3,7 +3,6 @@ import { Link } from '../lib/router'
 import { phoneHref, whatsappHref } from '../lib/content'
 import { STAGE_COLORS, STAGE_THEMES, getMetrics, measureAnton, type AntonMetrics, type Metrics, type StageTheme } from '../lib/stage-layout'
 import { GlassStage } from '../components/glass-stage'
-import { SpectrumLogo } from '../components/spectrum-logo'
 import '../styles/home.css'
 
 export function Home() {
@@ -15,7 +14,18 @@ export function Home() {
   const switchRef = useRef<() => void>(() => {})
 
   useEffect(() => {
-    const sync = () => setM(getMetrics(innerWidth, innerHeight))
+    let lastW = 0
+    let lastH = 0
+    const sync = () => {
+      const vw = innerWidth
+      const vh = innerHeight
+      const mobile = vw < 820 || vw / Math.max(1, vh) < 0.9
+      // Ignore small height-only shifts on mobile caused by browser URL bar collapsing/expanding while scrolling
+      if (lastW > 0 && mobile && Math.abs(vw - lastW) < 2 && Math.abs(vh - lastH) < 160) return
+      lastW = vw
+      lastH = vh
+      setM(getMetrics(vw, vh))
+    }
     sync()
     addEventListener('resize', sync)
     Promise.all([
@@ -68,70 +78,10 @@ export function Home() {
 
       <div className="gl-sections">
         {/* Section 0: Hero (CLEAR <-> SOLAR liquid wipe) */}
-        <section className="gl-sec" style={{ height: m.vh }} aria-label="Spectrum Safety Glass showcase">
+        <section className="gl-sec" style={{ height: m.secH[0] }} aria-label="Spectrum Safety Glass showcase">
           <h1 className="visually-hidden">
             {theme.word} Double-Glazed Units, Spectrum Safety Glass. {theme.lines.join(' ')}
           </h1>
-
-          <Link
-            to="/"
-            aria-label="Spectrum Safety Glass, home"
-            style={{
-              position: 'absolute',
-              left: x(m.mobile ? 20 : 56),
-              top: y(m.mobile ? 34 : 58),
-              transform: 'translateY(-50%)',
-              pointerEvents: 'auto',
-              textDecoration: 'none',
-            }}
-          >
-            <SpectrumLogo
-              variant="header"
-              scale={m.s * (m.mobile ? 0.78 : 1.12)}
-              inkColor={theme.logoColor}
-              subColor={theme.navColor}
-              transitionDelay={`${delays[0] ?? 0}s`}
-            />
-          </Link>
-
-          {!m.mobile && (
-            <nav aria-label="Main">
-              {[
-                { to: '/glass', label: 'GLASS', x: 430, idx: 1 },
-                { to: '/applications', label: 'APPLICATIONS', x: 520, idx: 1 },
-                { to: '/aluminium', label: 'ALUMINIUM', x: 660, idx: 2 },
-                { to: '/projects', label: 'PROJECTS', x: 785, idx: 3 },
-                { to: '/professionals', label: 'PROFESSIONALS', x: 900, idx: 4 },
-                { to: '/company', label: 'COMPANY', x: 1055, idx: 4 },
-              ].map((n) => (
-                <Link
-                  key={n.to}
-                  to={n.to}
-                  className="gl-nav"
-                  style={{
-                    ...antonPos(16, 58, { left: n.x }),
-                    color: theme.navColor,
-                    transitionDelay: `${delays[n.idx] ?? 0}s`,
-                  }}
-                >
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
-          )}
-
-          <Link
-            to="/glass"
-            className="gl-pill"
-            style={{
-              ...pillPos(m.mobile ? 320 : 1270, m.mobile ? 34 : 58, m.mobile ? 96 : 124, m.mobile ? 34 : 48, m.mobile ? 12 : 14),
-              backgroundColor: theme.pillBg,
-              color: theme.pillText,
-              transitionDelay: `${delays[5] ?? 0}s`,
-            }}
-          >
-            CATALOGUE
-          </Link>
 
           <button
             type="button"
@@ -140,7 +90,7 @@ export function Home() {
             onClick={() => switchRef.current()}
             style={
               m.mobile
-                ? { left: x(20), top: y(470) - sz(160) / 2, width: sz(350), height: sz(160) }
+                ? { left: x(20), top: y(290) - sz(148) / 2, width: sz(350), height: sz(148) }
                 : { left: x(725) - sz(1209) / 2, top: y(453) - (sz(1209) * 0.4) / 2, width: sz(1209), height: sz(1209) * 0.4 }
             }
           />
@@ -149,8 +99,8 @@ export function Home() {
             className="gl-hint"
             style={{
               left: m.mobile ? x(20) : x(56),
-              top: m.mobile ? y(726) : y(734),
-              fontSize: sz(m.mobile ? 11 : 12),
+              top: m.mobile ? y(524) : y(712),
+              fontSize: sz(m.mobile ? 10.5 : 12),
               color: theme.navColor,
               transitionDelay: `${delays[0] ?? 0}s`,
             }}
@@ -164,7 +114,7 @@ export function Home() {
                 to="/quote"
                 className="gl-pill"
                 style={{
-                  ...pillPos(82, 775, 124, 40, 13),
+                  ...pillPos(82, 576, 124, 40, 13),
                   backgroundColor: theme.pillBg,
                   color: theme.pillText,
                   transitionDelay: `${delays[6] ?? 0}s`,
@@ -176,7 +126,7 @@ export function Home() {
                 href={phoneHref}
                 className="gl-pill"
                 style={{
-                  ...pillPos(202, 775, 92, 40, 12),
+                  ...pillPos(202, 576, 92, 40, 12),
                   backgroundColor: '#ffffff',
                   color: '#0d1117',
                   border: '1px solid #cfd6e0',
@@ -190,7 +140,7 @@ export function Home() {
                 rel="noopener"
                 className="gl-pill"
                 style={{
-                  ...pillPos(312, 775, 108, 40, 12),
+                  ...pillPos(312, 576, 108, 40, 12),
                   backgroundColor: '#0d1117',
                   color: '#ffffff',
                 }}
@@ -231,18 +181,18 @@ export function Home() {
         </section>
 
         {/* Section 1: Solid headlines & pill sit IN FRONT of the 3D optical glass */}
-        <section className="gl-sec" style={{ height: m.vh }} aria-label="Double-glazed performance">
-          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 64 : 155, m.mobile ? 585 : 222, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
+        <section className="gl-sec" style={{ height: m.secH[1] }} aria-label="Double-glazed performance">
+          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 52 : 155, m.mobile ? 248 : 222, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
             DOUBLE
           </div>
-          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 64 : 155, m.mobile ? 662 : 417, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
+          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 52 : 155, m.mobile ? 308 : 417, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
             GLAZED
           </div>
           <Link
             to="/glass/insulating/double-glazed-units"
             className="gl-pill"
             style={{
-              ...pillPos(m.mobile ? 95 : 840, m.mobile ? 800 : 676, m.mobile ? 148 : 172, m.mobile ? 40 : 52, m.mobile ? 13 : 15),
+              ...pillPos(m.mobile ? 95 : 840, m.mobile ? 446 : 676, m.mobile ? 148 : 172, m.mobile ? 40 : 52, m.mobile ? 13 : 15),
               backgroundColor: STAGE_COLORS.accent,
               color: '#ffffff',
             }}
@@ -252,21 +202,21 @@ export function Home() {
         </section>
 
         {/* Section 2: Outline copy & facade photo sit BEHIND the 3D optical glass */}
-        <section className="gl-sec" style={{ height: m.vh }} aria-label="Made in Assam" />
+        <section className="gl-sec" style={{ height: m.secH[2] }} aria-label="Made in Assam" />
 
         {/* Section 3: Front headlines + final 3D cross-section turn */}
-        <section className="gl-sec" style={{ height: m.vh }} aria-label="Manufacturing capacity">
-          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 52 : 128, m.mobile ? 330 : 244, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
+        <section className="gl-sec" style={{ height: m.secH[3] }} aria-label="Manufacturing capacity">
+          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 44 : 128, m.mobile ? 216 : 244, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
             2.8 × 5.0M
           </div>
-          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 52 : 128, m.mobile ? 392 : 401, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
+          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 44 : 128, m.mobile ? 268 : 401, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
             FURNACE
           </div>
           <Link
             to="/quote"
             className="gl-pill"
             style={{
-              ...pillPos(m.mobile ? 95 : 1226, m.mobile ? 795 : 616, m.mobile ? 148 : 158, m.mobile ? 40 : 50, m.mobile ? 13 : 15),
+              ...pillPos(m.mobile ? 95 : 1226, m.mobile ? 536 : 616, m.mobile ? 148 : 158, m.mobile ? 40 : 50, m.mobile ? 13 : 15),
               backgroundColor: STAGE_COLORS.accent,
               color: '#ffffff',
             }}

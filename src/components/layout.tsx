@@ -89,6 +89,9 @@ export function Header({ clear }: { clear?: boolean }) {
           <a className="header__phone" href={phoneHref}>
             {settings.phone}
           </a>
+          <Link to="/glass" className="btn btn--quiet header__catalogue">
+            Catalogue
+          </Link>
           <Link to="/quote" className="btn btn--primary header__quote">
             Get a quote
           </Link>

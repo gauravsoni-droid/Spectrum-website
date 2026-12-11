@@ -393,7 +393,7 @@ function drawStarburst(ctx: CanvasRenderingContext2D, cx: number, cy: number, r:
 
 function makeHeroLayers(theme: StageTheme, m: Metrics, anton: AntonMetrics, dpr: number) {
   const W = Math.max(1, Math.round(m.vw * dpr))
-  const H = Math.max(1, Math.round(m.vh * dpr))
+  const H = Math.max(1, Math.round(m.secH[0] * dpr))
   const scale = m.s * dpr
   const ox = m.ox * dpr
   const oy = m.oy * dpr
@@ -411,11 +411,11 @@ function makeHeroLayers(theme: StageTheme, m: Metrics, anton: AntonMetrics, dpr:
   sCtx.textBaseline = 'alphabetic'
   if (m.mobile) {
     sCtx.font = `400 ${Z(17)}px Newsreader`
-    sCtx.fillText(theme.lines[0], X(20), Y(650))
+    sCtx.fillText(theme.lines[0], X(20), Y(436))
     const words = theme.lines[1].split(' ')
     const half = Math.ceil(words.length / 2)
-    sCtx.fillText(words.slice(0, half).join(' '), X(20), Y(676))
-    sCtx.fillText(words.slice(half).join(' '), X(20), Y(702))
+    sCtx.fillText(words.slice(0, half).join(' '), X(20), Y(462))
+    sCtx.fillText(words.slice(half).join(' '), X(20), Y(488))
   } else {
     sCtx.font = `400 ${Z(23)}px Newsreader`
     sCtx.fillText(theme.lines[0], X(55), Y(770))
@@ -428,7 +428,7 @@ function makeHeroLayers(theme: StageTheme, m: Metrics, anton: AntonMetrics, dpr:
   const wCtx = cWord.getContext('2d')!
   const targetW = m.mobile ? Z(340) : Z(1180)
   const cx = m.mobile ? X(195) : X(725)
-  const cy = m.mobile ? Y(470) : Y(453)
+  const cy = m.mobile ? Y(290) : Y(453)
   const { fontSize, capHeight } = fitAntonText(wCtx, theme.word, targetW, anton.capRatio)
   wCtx.font = `400 ${fontSize}px Anton`
   wCtx.fillStyle = '#ffffff'
@@ -441,9 +441,9 @@ function makeHeroLayers(theme: StageTheme, m: Metrics, anton: AntonMetrics, dpr:
   cOver.width = W
   cOver.height = H
   const oCtx = cOver.getContext('2d')!
-  const bx = m.mobile ? X(300) : X(137)
-  const by = m.mobile ? Y(300) : Y(252)
-  const br = m.mobile ? Z(40) : Z(70)
+  const bx = m.mobile ? X(312) : X(137)
+  const by = m.mobile ? Y(158) : Y(252)
+  const br = m.mobile ? Z(36) : Z(70)
   drawStarburst(oCtx, bx, by, br, theme.badgeFill, theme.badgeText, theme.badgeLabel, anton.capRatio)
 
   const toTex = (canvas: HTMLCanvasElement, srgb: boolean) => {
@@ -476,7 +476,7 @@ function drawOutlineLines(ctx: CanvasRenderingContext2D, lines: string[], x: num
 
 function makeSectionTexture(sectionIndex: number, m: Metrics, anton: AntonMetrics, dpr: number, facadeImg: HTMLImageElement | null) {
   const W = Math.max(1, Math.round(m.vw * dpr))
-  const H = Math.max(1, Math.round(m.vh * dpr))
+  const H = Math.max(1, Math.round(m.secH[sectionIndex] * dpr))
   const scale = m.s * dpr
   const ox = m.ox * dpr
   const oy = m.oy * dpr
@@ -493,11 +493,11 @@ function makeSectionTexture(sectionIndex: number, m: Metrics, anton: AntonMetric
 
   if (sectionIndex === 1) {
     if (m.mobile) {
-      drawOutlineLines(ctx, ['BUILT TO', 'HOLD', 'HEAT OUT.'], X(20), [Y(190), Y(270), Y(350)], Z(66), 1.4 * dpr * m.s, anton)
+      drawOutlineLines(ctx, ['BUILT TO', 'HOLD', 'HEAT OUT.'], X(20), [Y(58), Y(122), Y(186)], Z(54), 1.4 * dpr * m.s, anton)
       ctx.fillStyle = STAGE_COLORS.ink
       ctx.font = `400 ${Z(15)}px Newsreader`
-      ctx.fillText('Toughened, laminated & insulating glass.', X(20), Y(730))
-      ctx.fillText('Processed in Assam for Northeast India.', X(20), Y(754))
+      ctx.fillText('Toughened, laminated & insulating glass.', X(20), Y(366))
+      ctx.fillText('Processed in Assam for Northeast India.', X(20), Y(390))
     } else {
       drawOutlineLines(ctx, ['BUILT TO', 'HOLD', 'HEAT OUT.'], X(55), [Y(222), Y(412), Y(603)], Z(155), 1.7 * dpr * m.s, anton)
       ctx.fillStyle = STAGE_COLORS.ink
@@ -507,11 +507,11 @@ function makeSectionTexture(sectionIndex: number, m: Metrics, anton: AntonMetric
     }
   } else if (sectionIndex === 2) {
     if (m.mobile) {
-      drawOutlineLines(ctx, ['MADE IN ASSAM,', 'SIZED FOR', 'FACADES.'], X(20), [Y(120), Y(180), Y(240)], Z(50), 1.4 * dpr * m.s, anton)
+      drawOutlineLines(ctx, ['MADE IN ASSAM,', 'SIZED FOR', 'FACADES.'], X(20), [Y(54), Y(104), Y(154)], Z(44), 1.4 * dpr * m.s, anton)
       ctx.fillStyle = STAGE_COLORS.ink
       ctx.font = `400 ${Z(15)}px Newsreader`
-      ctx.fillText('Sonai and Pathsala glass plants.', X(20), Y(300))
-      ctx.fillText('Shorter lead times and lower freight.', X(20), Y(324))
+      ctx.fillText('Sonai and Pathsala glass plants.', X(20), Y(198))
+      ctx.fillText('Shorter lead times and lower freight.', X(20), Y(222))
     } else {
       drawOutlineLines(ctx, ['MADE IN ASSAM,', 'SIZED FOR', 'FACADES.'], X(55), [Y(203), Y(354), Y(506)], Z(120), 1.7 * dpr * m.s, anton)
       ctx.fillStyle = STAGE_COLORS.ink
@@ -522,9 +522,9 @@ function makeSectionTexture(sectionIndex: number, m: Metrics, anton: AntonMetric
     if (facadeImg && facadeImg.complete && facadeImg.naturalWidth > 0) {
       const rx = m.mobile ? X(20) : X(763)
       const rw = m.mobile ? Z(350) : Z(622)
-      const rh = m.mobile ? Z(300) : Z(555)
-      const ry = (m.mobile ? Y(610) : Y(453)) - rh / 2
-      const rad = m.mobile ? Z(26) : Z(40)
+      const rh = m.mobile ? Z(240) : Z(555)
+      const ry = (m.mobile ? Y(365) : Y(453)) - rh / 2
+      const rad = m.mobile ? Z(22) : Z(40)
       ctx.save()
       ctx.beginPath()
       ctx.roundRect(rx, ry, rw, rh, rad)
@@ -540,11 +540,11 @@ function makeSectionTexture(sectionIndex: number, m: Metrics, anton: AntonMetric
     }
   } else if (sectionIndex === 3) {
     if (m.mobile) {
-      drawOutlineLines(ctx, ['ONE GROUP,', 'WHOLE', 'OPENING.'], X(20), [Y(120), Y(180), Y(240)], Z(50), 1.4 * dpr * m.s, anton)
+      drawOutlineLines(ctx, ['ONE GROUP,', 'WHOLE', 'OPENING.'], X(20), [Y(54), Y(104), Y(154)], Z(44), 1.4 * dpr * m.s, anton)
       const items = [
-        ['SPECTRUM GLASS', 'Toughened, laminated and insulating glass.', 600, 620],
-        ['MATRIX ALUMINIUM', 'Doors, windows and facades from one group.', 660, 680],
-        ['ASSAM PLANTS', 'Sonai and Pathsala serving all eight NE states.', 720, 740],
+        ['SPECTRUM GLASS', 'Toughened, laminated and insulating glass.', 338, 356],
+        ['MATRIX ALUMINIUM', 'Doors, windows and facades from one group.', 394, 412],
+        ['ASSAM PLANTS', 'Sonai and Pathsala serving all eight NE states.', 450, 468],
       ] as const
       for (const [title, body, ty, by] of items) {
         ctx.fillStyle = STAGE_COLORS.label
@@ -611,7 +611,10 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
     const copyCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
 
     const camera = new THREE.PerspectiveCamera(18, innerWidth / Math.max(1, innerHeight), 10, 20000)
-    const lenis = reduced ? null : new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true })
+    const initMobile = innerWidth < 820 || innerWidth / Math.max(1, innerHeight) < 0.9
+    const isCoarse = matchMedia('(pointer: coarse)').matches
+    // Native touch scrolling on mobile/coarse pointers eliminates Lenis vs browser momentum lag
+    const lenis = reduced || initMobile || isCoarse ? null : new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true })
 
     // HalfFloat render target for exact optical refraction of the background canvas
     let bgRT = new THREE.WebGLRenderTarget(innerWidth, innerHeight, {
@@ -641,8 +644,8 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
       bevelEnabled: true,
       bevelThickness: BEVEL_R,
       bevelSize: BEVEL_R,
-      bevelSegments: 16,
-      curveSegments: 24,
+      bevelSegments: initMobile ? 8 : 16,
+      curveSegments: initMobile ? 12 : 24,
     })
     glassGeo.translate(0, 0, -(DEPTH_UNIT - 2 * BEVEL_R) / 2)
     glassGeo.computeVertexNormals()
@@ -771,8 +774,8 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
     }
 
     const rebuildTextures = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       metrics = getMetrics(innerWidth, innerHeight)
+      const dpr = Math.min(window.devicePixelRatio || 1, metrics.mobile ? 1.25 : 2)
       renderer.setPixelRatio(dpr)
       renderer.setSize(metrics.vw, metrics.vh, false)
 
@@ -787,11 +790,11 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
       kz = (camZ + 1100) / camZ
       objKz = (camZ + 1082) / camZ
       shKz = (camZ + 1094) / camZ
-      glassScale = ((metrics.mobile ? 215 : 430) / S_UNIT) * metrics.s
+      glassScale = ((metrics.mobile ? 210 : 430) / S_UNIT) * metrics.s
       applyThemeToGlass(STAGE_THEMES[switching && swappedMaterial ? nextId : currentId])
 
       secMeshes.forEach((mesh, i) => {
-        mesh.scale.set(metrics.vw * kz, metrics.vh * kz, 1)
+        mesh.scale.set(metrics.vw * kz, metrics.secH[i] * kz, 1)
         mesh.position.z = -1100
         if (i > 0) {
           secMats[i - 1].map?.dispose()
@@ -928,10 +931,19 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
         objTex.colorSpace = THREE.SRGBColorSpace
         objTex.needsUpdate = true
       }
+      let builtW = innerWidth
+      let builtH = innerHeight
       rebuildTextures()
       onThemeChange(STAGE_THEMES[currentId], [0, 0, 0, 0, 0, 0, 0])
 
-      const onResize = () => rebuildTextures()
+      const onResize = () => {
+        const nextMobile = innerWidth < 820 || innerWidth / Math.max(1, innerHeight) < 0.9
+        // Ignore browser URL-bar height changes on mobile scroll so text/canvas never glitched or resize mid-scroll
+        if (nextMobile && Math.abs(innerWidth - builtW) < 2 && Math.abs(innerHeight - builtH) < 160) return
+        builtW = innerWidth
+        builtH = innerHeight
+        rebuildTextures()
+      }
       addEventListener('resize', onResize)
 
       const loop = (now: number) => {
@@ -942,7 +954,17 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
         lenis?.raf(now)
         const scrollY = lenis ? lenis.animatedScroll : window.scrollY
         const vh = Math.max(1, metrics.vh)
-        const sc = Math.max(0, Math.min(3, scrollY / vh))
+        const tops = metrics.secTops
+        const totalH = tops[3] + metrics.secH[3]
+        const maxScroll = Math.max(1, totalH - vh)
+        let sc = 0
+        if (metrics.mobile) {
+          if (scrollY <= tops[1]) sc = scrollY / Math.max(1, tops[1])
+          else if (scrollY <= tops[2]) sc = 1 + (scrollY - tops[1]) / Math.max(1, tops[2] - tops[1])
+          else sc = 2 + Math.min(1, (scrollY - tops[2]) / Math.max(1, maxScroll - tops[2]))
+        } else {
+          sc = Math.max(0, Math.min(3, scrollY / vh))
+        }
 
         if (!reduced && sc < 0.25 && document.visibilityState === 'visible') {
           if (!switching && now - lastAuto > 4000) {
@@ -954,15 +976,16 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
         }
 
         for (let i = 0; i < 4; i++) {
-          secMeshes[i].position.y = -(i * vh - scrollY) * kz
+          secMeshes[i].position.y = -(tops[i] + metrics.secH[i] / 2 - scrollY - vh / 2) * kz
         }
 
         const tSec = now / 1000
         for (const item of objMeshes) {
           const { mesh, spec, phase } = item
-          const d = scrollY - spec.section * vh
+          const secTop = tops[spec.section]
+          const d = scrollY - secTop
           const screenX = metrics.ox + spec.x * metrics.s
-          let screenY = metrics.oy + spec.y * metrics.s + spec.section * vh - scrollY - d * (spec.parallax - 1)
+          let screenY = metrics.oy + spec.y * metrics.s + secTop - scrollY - d * (spec.parallax - 1)
           let rot = spec.rot + (spec.parallax > 1 ? d * 0.00045 : 0)
           if (spec.idle && !reduced) {
             screenY += Math.sin(tSec * 0.9 + phase) * 3 * metrics.s
@@ -1027,7 +1050,7 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
         const camOrbitY = metrics.mobile ? 0 : orbitCurr.y * maxRad
 
         const centerX = (metrics.mobile ? metrics.ox + 195 * metrics.s : metrics.ox + 735 * metrics.s) + xSlide
-        const centerY = metrics.mobile ? metrics.oy + 455 * metrics.s : metrics.oy + 450 * metrics.s
+        const centerY = metrics.mobile ? Math.min(290 * metrics.s, vh * 0.36) : metrics.oy + 450 * metrics.s
         const zPos = (DEPTH_UNIT / 2) * glassScale + 36
         const perspScale = (camZ - zPos) / camZ
 
@@ -1070,11 +1093,13 @@ export function GlassStage({ onThemeChange, onReady, registerSwitch }: GlassStag
         renderer.clear()
         renderer.render(copyScene, copyCam)
 
-        // Pass 3: Render back faces + front faces of square optical glass refracting bgRT
+        // Pass 3: Render back faces (desktop) + front faces of square optical glass refracting bgRT
         if (glassVisible) {
-          glassFrontMesh.visible = false
-          glassBackMesh.visible = true
-          renderer.render(glassScene, camera)
+          if (!metrics.mobile) {
+            glassFrontMesh.visible = false
+            glassBackMesh.visible = true
+            renderer.render(glassScene, camera)
+          }
 
           glassBackMesh.visible = false
           glassFrontMesh.visible = true

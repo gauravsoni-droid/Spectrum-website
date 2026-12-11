@@ -35,6 +35,7 @@ function Shell() {
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <Header />
         <main id="main" tabIndex={-1} key={path} className="outline-none">
           {route.render()}
         </main>

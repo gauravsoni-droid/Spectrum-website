@@ -150,18 +150,25 @@
   .header__link { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: 999px; font-family: var(--font-display); font-size: 0.9375rem; letter-spacing: 0.03em; text-transform: uppercase; font-weight: 400; color: var(--color-ink-2); text-decoration: none; background: none; border: 0; transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out); }
   .header__link:hover, .header__link[aria-expanded="true"] { background: var(--color-paper-3); color: var(--color-ink); }
   .header__link[aria-current="page"] { color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.35em; }
-  .header__actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .header__actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
   .header__phone { white-space: nowrap; display: none; font-family: var(--font-label); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; padding: 0 12px; min-height: 44px; align-items: center; color: var(--color-ink-2); }
   .header__phone:hover { color: var(--color-ink); text-decoration: underline; }
-  .menu-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--color-field); background: transparent; color: var(--color-ink); font-family: var(--font-display); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.875rem; }
+  .header__catalogue { min-height: 40px; padding: 0 14px; font-size: 0.875rem; }
+  .menu-btn { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--color-field); background: transparent; color: var(--color-ink); font-family: var(--font-display); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.8125rem; }
   .menu-btn:hover { background: var(--color-paper-3); }
   @media (min-width: 72rem) {
     .header__nav { display: flex; }
-    .header__actions { margin-left: 8px; }
+    .header__actions { margin-left: 8px; gap: 8px; }
+    .header__catalogue { min-height: 44px; padding: 0 18px; }
     .menu-btn { display: none; }
   }
   @media (min-width: 96rem) { .header__phone { display: inline-flex; } }
-  @media (max-width: 40rem) { .header__quote { display: none; } }
+  @media (max-width: 40rem) {
+    .header__quote { display: none; }
+    .header__catalogue { min-height: 36px; padding: 0 12px; font-size: 0.8125rem; }
+    .menu-btn { min-height: 36px; padding: 0 12px; font-size: 0.8125rem; }
+    .header__logo svg { width: 32px !important; height: 24px !important; }
+  }
 
   /* glass products panel */
   .panel { position: absolute; left: 0; right: 0; top: var(--header-h); background: var(--color-paper-2); color: var(--color-ink); border-bottom: 1px solid var(--color-rule); box-shadow: 0 24px 48px -24px var(--shadow-ink); animation: panel-drop 0.2s var(--ease-out); }

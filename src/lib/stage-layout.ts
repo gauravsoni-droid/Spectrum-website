@@ -80,16 +80,27 @@ export type Metrics = {
   s: number
   ox: number
   oy: number
+  secH: [number, number, number, number]
+  secTops: [number, number, number, number]
 }
 
 export function getMetrics(vw: number, vh: number): Metrics {
   const mobile = vw < 820 || vw / Math.max(1, vh) < 0.9
   const fw = mobile ? 390 : 1440
-  const fh = mobile ? 844 : 900
-  const s = Math.min(vw / fw, vh / fh)
-  const ox = (vw - fw * s) / 2
-  const oy = (vh - fh * s) / 2
-  return { vw, vh, mobile, fw, fh, s, ox, oy }
+  const fh = mobile ? 620 : 900
+  const s = mobile ? vw / fw : Math.min(vw / fw, vh / fh)
+  const ox = mobile ? 0 : (vw - fw * s) / 2
+  const oy = mobile ? 0 : (vh - fh * s) / 2
+  const secH: [number, number, number, number] = mobile
+    ? [Math.round(620 * s), Math.round(520 * s), Math.round(530 * s), Math.round(620 * s)]
+    : [vh, vh, vh, vh]
+  const secTops: [number, number, number, number] = [
+    0,
+    secH[0],
+    secH[0] + secH[1],
+    secH[0] + secH[1] + secH[2],
+  ]
+  return { vw, vh, mobile, fw, fh, s, ox, oy, secH, secTops }
 }
 
 /** Exact measured UV rectangles on public/images/dgu-objects.webp (2048x2048). */
@@ -127,11 +138,11 @@ export const DESKTOP_OBJECTS: FloatingItem[] = [
 ]
 
 export const MOBILE_OBJECTS: FloatingItem[] = [
-  { section: 0, cell: 0, x: 96, y: 278, width: 88, rot: -0.25, parallax: 1.0, idle: true },
-  { section: 1, cell: 1, x: 300, y: 165, width: 86, rot: 0.12, parallax: 1.5 },
-  { section: 1, cell: 2, x: 74, y: 605, width: 52, rot: 0.45, parallax: 1.5 },
-  { section: 2, cell: 3, x: 315, y: 295, width: 72, rot: 0.25, parallax: 1.5 },
-  { section: 3, cell: 0, x: 72, y: 375, width: 82, rot: 0.3, parallax: 1.5 },
+  { section: 0, cell: 0, x: 84, y: 148, width: 86, rot: -0.25, parallax: 1.0, idle: true },
+  { section: 1, cell: 1, x: 308, y: 74, width: 78, rot: 0.12, parallax: 1.5 },
+  { section: 1, cell: 2, x: 60, y: 295, width: 48, rot: 0.45, parallax: 1.5 },
+  { section: 2, cell: 3, x: 315, y: 206, width: 68, rot: 0.25, parallax: 1.5 },
+  { section: 3, cell: 0, x: 316, y: 515, width: 76, rot: 0.3, parallax: 1.5 },
 ]
 
 export type AntonMetrics = { capRatio: number; topToCapTop: number }
