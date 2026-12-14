@@ -63,7 +63,7 @@ function Plants() {
             <h2 id="tour-title">Inside the plants</h2>
             <p className="muted">
               Want to see the plant for yourself?{' '}
-              <Link to="/contact" className="link">
+              <Link to="/contact" className="link link--inline">
                 Book a visit
               </Link>
               .

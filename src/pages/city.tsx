@@ -85,7 +85,7 @@ export function CityPage({ city }: { city: City }) {
             </ul>
             <p className="muted mt-4">
               Not sure which glass you need?{' '}
-              <Link to="/find-your-glass" className="link">
+              <Link to="/find-your-glass" className="link link--inline">
                 Find your glass
               </Link>
             </p>

@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Router, usePath } from './lib/router'
 import { matchRoute, notFound, preloadRoute } from './routes'
 import { ContactBar, Footer, Header } from './components/layout'
-import { useReveal } from './lib/motion'
+import { useFluidMotion, useReveal } from './lib/motion'
 import { settings } from './lib/content'
 import './styles/site.css'
 import './styles/home.css'
@@ -14,6 +14,9 @@ function setMeta(selector: string, attr: string, value: string) {
   const el = document.head.querySelector(selector)
   if (el) el.setAttribute(attr, value)
 }
+
+/** The short page name shown in the menu dock, from the first part of the address. */
+const pageLabel = (path: string) => (path === '/' ? 'Home' : path.split('/')[1].replace(/-/g, ' '))
 
 function Shell() {
   const path = usePath()
@@ -28,27 +31,14 @@ function Shell() {
   }, [path, route])
 
   useReveal(path)
-
-  if (route.standalone) {
-    return (
-      <>
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main" tabIndex={-1} key={path} className="outline-none">
-          {route.render()}
-        </main>
-      </>
-    )
-  }
+  useFluidMotion(path)
 
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <Header clear={route.clearHeader} />
+      <Header clear={route.clearHeader} title={pageLabel(path)} />
       <main id="main" tabIndex={-1} key={path} className="outline-none">
         {route.render()}
       </main>

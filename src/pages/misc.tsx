@@ -16,18 +16,18 @@ export function QuotePage() {
             <h2 className="text-xl">Prefer to talk?</h2>
             <p className="muted">
               Call{' '}
-              <a className="link" href={phoneHref}>
+              <a className="link link--inline" href={phoneHref}>
                 {settings.phone}
               </a>{' '}
               or{' '}
-              <a className="link" href={whatsappHref('Get a quote')} target="_blank" rel="noopener">
+              <a className="link link--inline" href={whatsappHref('Get a quote')} target="_blank" rel="noopener">
                 message us on WhatsApp
               </a>
               .
             </p>
             <p className="muted">
               Dealers and fabricators can use the{' '}
-              <Link to="/professionals/dealers-and-fabricators" className="link">
+              <Link to="/professionals/dealers-and-fabricators" className="link link--inline">
                 trade enquiry form
               </Link>
               .

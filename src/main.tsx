@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
 import { preloadRoute } from './routes'
 import { loadAnalytics, rememberSource, trackContactTaps } from './lib/track'
+import { startSmoothScroll } from './lib/motion'
 
 rememberSource()
 trackContactTaps()
@@ -19,6 +20,7 @@ async function start() {
   )
   if (root.firstElementChild) hydrateRoot(root, app)
   else createRoot(root).render(app)
+  startSmoothScroll()
 }
 
 start()

@@ -87,7 +87,7 @@ export function GlassIndex() {
           )}
           <p className="mt-16 muted">
             Looking for aluminium doors, windows and facades?{' '}
-            <Link to="/aluminium" className="link">
+            <Link to="/aluminium" className="link link--inline">
               See {settings.matrixName}
             </Link>
           </p>

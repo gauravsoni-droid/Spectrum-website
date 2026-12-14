@@ -1,234 +1,325 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { Link } from '../lib/router'
-import { phoneHref, whatsappHref } from '../lib/content'
-import { STAGE_COLORS, STAGE_THEMES, getMetrics, measureAnton, type AntonMetrics, type Metrics, type StageTheme } from '../lib/stage-layout'
-import { GlassStage } from '../components/glass-stage'
-import '../styles/home.css'
+import { applications, clients, families, familyHref, findProduct, projects, settings } from '../lib/content'
+import { gsap, reducedMotion, useGsap } from '../lib/motion'
+import { Img } from '../components/ui'
+import { Process } from '../components/process'
+import { QuoteSection } from '../components/quote-section'
 
-export function Home() {
-  const [m, setM] = useState<Metrics>(() => getMetrics(1440, 900))
-  const [anton, setAnton] = useState<AntonMetrics>({ capRatio: 0.735, topToCapTop: 0.14 })
-  const [theme, setTheme] = useState<StageTheme>(STAGE_THEMES.CLEAR)
-  const [delays, setDelays] = useState<number[]>([0, 0, 0, 0, 0, 0, 0])
-  const [ready, setReady] = useState(false)
-  const switchRef = useRef<() => void>(() => {})
-  const sectionsRef = useRef<HTMLDivElement>(null)
+// The home page after https://fluid.glass/ (section by section), with Spectrum's own content.
 
+/** Video only on a fast connection and without reduced motion; everyone else keeps the still. */
+function useVideoOk() {
+  const [ok, setOk] = useState(false)
   useEffect(() => {
-    let lastW = 0
-    let lastH = 0
-    const sync = () => {
-      const vw = innerWidth
-      const vh = innerHeight
-      const mobile = vw < 820 || vw / Math.max(1, vh) < 0.9
-      // Ignore small height-only shifts on mobile caused by browser URL bar collapsing/expanding while scrolling
-      if (lastW > 0 && mobile && Math.abs(vw - lastW) < 2 && Math.abs(vh - lastH) < 160) return
-      lastW = vw
-      lastH = vh
-      setM(getMetrics(vw, vh))
-    }
-    sync()
-    addEventListener('resize', sync)
-    Promise.all([
-      document.fonts.load('400 48px Anton'),
-      document.fonts.load('400 24px Newsreader'),
-      document.fonts.load('600 16px "Archivo Narrow"'),
-    ]).then(() => setAnton(measureAnton()))
-    return () => removeEventListener('resize', sync)
+    const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    const slow = c && (c.saveData || (c.effectiveType && c.effectiveType !== '4g'))
+    if (!slow && !reducedMotion()) setOk(true)
   }, [])
+  return ok
+}
 
-  const onThemeChange = useCallback((next: StageTheme, nextDelays: number[]) => {
-    setTheme(next)
-    setDelays(nextDelays)
-  }, [])
+/** True once the element comes within a screen of the viewport, so below-the-fold video loads late. */
+function useNear(ref: RefObject<HTMLElement | null>) {
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    if (!ref.current) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '100% 0px' })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [ref])
+  return near
+}
 
-  const onReady = useCallback(() => setReady(true), [])
-  const registerSwitch = useCallback((fn: () => void) => {
-    switchRef.current = fn
-  }, [])
-
-  const x = (px: number) => m.ox + px * m.s
-  const y = (px: number) => m.oy + px * m.s
-  const sz = (px: number) => px * m.s
-
-  // Places an Anton element so its visual cap-centre lands on capCenterY.
-  const antonPos = (capPx: number, capCenterY: number, opts: { left?: number; right?: number }) => {
-    const fs = sz(capPx) / anton.capRatio
-    const capH = sz(capPx)
-    const top = y(capCenterY) - capH / 2 - fs * anton.topToCapTop
-    return {
-      fontSize: fs,
-      top,
-      ...(opts.left !== undefined ? { left: x(opts.left) } : {}),
-      ...(opts.right !== undefined ? { right: m.vw - x(opts.right) } : {}),
-    }
-  }
-
-  const pillPos = (cx: number, cy: number, w: number, h: number, capPx: number) => ({
-    left: x(cx) - sz(w) / 2,
-    top: y(cy) - sz(h) / 2,
-    width: sz(w),
-    height: sz(h),
-    fontSize: sz(capPx) / anton.capRatio,
-  })
-
-  const totalH = m.secTops[3] + m.secH[3]
-
+/** Section opening: a hairline that draws in, a "• label" on the left, the heading and actions on the right. */
+function Head({ label, id, title, children }: { label: string; id: string; title: string; children?: ReactNode }) {
   return (
-    <div className="gl-root">
-      <GlassStage onThemeChange={onThemeChange} onReady={onReady} registerSwitch={registerSwitch} sectionsRef={sectionsRef} />
-      <div className={`gl-veil ${ready ? 'is-gone' : ''}`} aria-hidden="true" />
-      <div className="gl-spacer" style={{ height: totalH }} aria-hidden="true" />
-
-      <div ref={sectionsRef} className="gl-sections" style={{ height: totalH }}>
-        {/* Section 0: Hero (CLEAR <-> SOLAR liquid wipe) */}
-        <section className="gl-sec" style={{ height: m.secH[0] }} aria-label="Spectrum Safety Glass showcase">
-          <h1 className="visually-hidden">
-            {theme.word} Double-Glazed Units, Spectrum Safety Glass. {theme.lines.join(' ')}
-          </h1>
-
-          <button
-            type="button"
-            className="gl-switch"
-            aria-label={`Switch glass specification from ${theme.word} to ${theme.id === 'CLEAR' ? 'SOLAR' : 'CLEAR'}`}
-            onClick={() => switchRef.current()}
-            style={
-              m.mobile
-                ? { left: x(20), top: y(290) - sz(148) / 2, width: sz(350), height: sz(148) }
-                : { left: x(725) - sz(1209) / 2, top: y(453) - (sz(1209) * 0.4) / 2, width: sz(1209), height: sz(1209) * 0.4 }
-            }
-          />
-
-          <span
-            className="gl-hint"
-            style={{
-              left: m.mobile ? x(20) : x(56),
-              top: m.mobile ? y(524) : y(712),
-              fontSize: sz(m.mobile ? 10.5 : 12),
-              color: theme.navColor,
-              transitionDelay: `${delays[0] ?? 0}s`,
-            }}
-          >
-            CLICK WORD TO SWITCH · SCROLL TO INSPECT GLASS
-          </span>
-
-          {m.mobile ? (
-            <>
-              <Link
-                to="/quote"
-                className="gl-pill"
-                style={{
-                  ...pillPos(82, 576, 124, 40, 13),
-                  backgroundColor: theme.pillBg,
-                  color: theme.pillText,
-                  transitionDelay: `${delays[6] ?? 0}s`,
-                }}
-              >
-                GET A QUOTE
-              </Link>
-              <a
-                href={phoneHref}
-                className="gl-pill"
-                style={{
-                  ...pillPos(202, 576, 92, 40, 12),
-                  backgroundColor: '#ffffff',
-                  color: '#0d223f',
-                  border: '1px solid #d3dce6',
-                }}
-              >
-                CALL
-              </a>
-              <a
-                href={whatsappHref('Home')}
-                target="_blank"
-                rel="noopener"
-                className="gl-pill"
-                style={{
-                  ...pillPos(312, 576, 108, 40, 12),
-                  backgroundColor: '#0d223f',
-                  color: '#ffffff',
-                }}
-              >
-                WHATSAPP
-              </a>
-            </>
-          ) : (
-            <>
-              <a
-                href={whatsappHref('Home')}
-                target="_blank"
-                rel="noopener"
-                className="gl-pill"
-                style={{
-                  ...pillPos(1062, 775, 136, 52, 14),
-                  backgroundColor: '#ffffff',
-                  color: '#0d223f',
-                  border: '1px solid #d3dce6',
-                }}
-              >
-                WHATSAPP
-              </a>
-              <Link
-                to="/quote"
-                className="gl-pill"
-                style={{
-                  ...pillPos(1225, 775, 159, 52, 15),
-                  backgroundColor: theme.pillBg,
-                  color: theme.pillText,
-                  transitionDelay: `${delays[6] ?? 0}s`,
-                }}
-              >
-                GET A QUOTE
-              </Link>
-            </>
-          )}
-        </section>
-
-        {/* Section 1: Solid headlines & pill sit IN FRONT of the 3D optical glass */}
-        <section className="gl-sec" style={{ height: m.secH[1] }} aria-label="Double-glazed performance">
-          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 52 : 155, m.mobile ? 248 : 222, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
-            DOUBLE
-          </div>
-          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 52 : 155, m.mobile ? 308 : 417, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
-            GLAZED
-          </div>
-          <Link
-            to="/glass/insulating/double-glazed-units"
-            className="gl-pill"
-            style={{
-              ...pillPos(m.mobile ? 95 : 840, m.mobile ? 446 : 676, m.mobile ? 148 : 172, m.mobile ? 40 : 52, m.mobile ? 13 : 15),
-              backgroundColor: STAGE_COLORS.accent,
-              color: '#ffffff',
-            }}
-          >
-            DGU SPECS
-          </Link>
-        </section>
-
-        {/* Section 2: Outline copy & facade photo sit BEHIND the 3D optical glass */}
-        <section className="gl-sec" style={{ height: m.secH[2] }} aria-label="Made in Assam" />
-
-        {/* Section 3: Front headlines + final 3D cross-section turn */}
-        <section className="gl-sec" style={{ height: m.secH[3] }} aria-label="Manufacturing capacity">
-          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 44 : 128, m.mobile ? 216 : 244, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
-            2.8 × 5.0M
-          </div>
-          <div className="gl-anton" style={{ ...antonPos(m.mobile ? 44 : 128, m.mobile ? 268 : 401, { right: m.mobile ? 370 : 1384 }), color: STAGE_COLORS.accent }}>
-            FURNACE
-          </div>
-          <Link
-            to="/quote"
-            className="gl-pill"
-            style={{
-              ...pillPos(m.mobile ? 95 : 1226, m.mobile ? 536 : 616, m.mobile ? 148 : 158, m.mobile ? 40 : 50, m.mobile ? 13 : 15),
-              backgroundColor: STAGE_COLORS.accent,
-              color: '#ffffff',
-            }}
-          >
-            GET A QUOTE
-          </Link>
-        </section>
+    <div className="fhead">
+      <div className="rule-line fhead__rule" data-draw />
+      <p className="eyebrow">{label}</p>
+      <div className="fhead__body">
+        <h2 id={id}>{title}</h2>
+        {children}
       </div>
     </div>
+  )
+}
+
+function Hero() {
+  const ref = useRef<HTMLElement>(null)
+  const video = useVideoOk() && !!settings.heroVideo
+  // Our own encode comes in two widths; phones take the 960px one. A video uploaded in the CMS is used as it is.
+  const [src, setSrc] = useState(settings.heroVideo)
+  useEffect(() => {
+    if (innerWidth < 768) setSrc(settings.heroVideo.replace('-1920.mp4', '-960.mp4'))
+  }, [])
+  useGsap(ref, (el) => {
+    gsap.to(el.querySelector('.hh__media'), { yPercent: 28, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
+  })
+
+  return (
+    <section ref={ref} className="hh on-night" aria-labelledby="hero-title">
+      <div className="hh__media">
+        <Img src={settings.heroImage} alt={settings.heroAlt} eager sizes="100vw" />
+        {video && <video src={src} poster={settings.heroImage} autoPlay muted loop playsInline aria-hidden="true" />}
+      </div>
+      <div className="container hh__title">
+        <h1 id="hero-title">Safety glass for those who build the Northeast.</h1>
+      </div>
+      <div className="container hh__intro">
+        <div className="rule-line" data-draw />
+        <p className="eyebrow">Glass specialists</p>
+        <div className="hh__intro-body">
+          <p>
+            Toughened, laminated and insulating glass, processed at two plants in Assam, with {settings.matrixName} frames from the same group.
+          </p>
+          <Link to="/glass" className="btn btn--light">
+            View products
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function About() {
+  return (
+    <section className="section" aria-labelledby="about-title">
+      <div className="container statement">
+        <p className="eyebrow">About Spectrum</p>
+        <h2 id="about-title">One group for the glass and the frame, processed close to your site.</h2>
+        <Link to="/company" className="btn btn--primary">
+          Who we are
+        </Link>
+      </div>
+      <ul className="container why" data-stagger>
+        <li data-reveal>
+          <div className="rule-line" data-draw />
+          <p className="why__fig figure">1 group</p>
+          <h3>Glass and frames together</h3>
+          <p className="muted">{settings.matrixName} frames and Spectrum glass, from one supplier.</p>
+        </li>
+        <li data-reveal>
+          <div className="rule-line" data-draw />
+          <p className="why__fig figure">2.8 × 5.0 m</p>
+          <h3>Large facade panels</h3>
+          <p className="muted">Toughened locally on our Pathsala furnace.</p>
+        </li>
+        <li data-reveal>
+          <div className="rule-line" data-draw />
+          <p className="why__fig figure">2 plants</p>
+          <h3>Closer to your site</h3>
+          <p className="muted">Faster delivery and lower freight across the Northeast.</p>
+        </li>
+      </ul>
+    </section>
+  )
+}
+
+// Each card drifts at its own speed, as on Fluid Glass's collection.
+const DRIFT = [0.04, 0.12, -0.03, 0.16, 0.08, -0.05]
+
+function Collection() {
+  return (
+    <section className="section" aria-labelledby="collection-title">
+      <div className="container">
+        <div className="rule-line" data-draw />
+        <p className="eyebrow mt-5">Product collection</p>
+        <h2 id="collection-title" className="visually-hidden">
+          Product collection
+        </h2>
+        <div className="coll">
+          <div className="coll__text" data-reveal>
+            <p>
+              Our <strong>product collection</strong>: six families of glass and aluminium, all processed in Assam.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link to="/glass" className="btn btn--primary">
+                Product overview
+              </Link>
+              <Link to="/find-your-glass" className="link">
+                Help me choose
+              </Link>
+            </div>
+          </div>
+          {families.map((f, i) => (
+            <Link key={f.slug} to={familyHref(f)} className="coll__item" style={{ '--n': i } as CSSProperties} data-speed={DRIFT[i % DRIFT.length]}>
+              <Img src={f.image} alt="" sizes="(min-width: 64rem) 300px, 50vw" />
+              <span>{f.name}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Fluid Glass's showroom banner, for our plants: the film grows from an inset frame to the full screen as it scrolls in. */
+function Plants() {
+  const ref = useRef<HTMLElement>(null)
+  const near = useNear(ref)
+  const video = useVideoOk()
+  useGsap(ref, (el) => {
+    gsap.fromTo(el.querySelector('.sr__media'), { scale: 0.55 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top top', scrub: true } })
+  })
+  return (
+    <section ref={ref} className="sr on-night" aria-labelledby="plants-title">
+      <div className="sr__sticky">
+        <div className="sr__media">
+          <Img src="/images/facade-dusk.webp" alt="" sizes="100vw" />
+          {video && near && <video src="/video/facade-1280.mp4" autoPlay muted loop playsInline aria-hidden="true" />}
+        </div>
+        <div className="container sr__top">
+          <p className="eyebrow">Our plants</p>
+        </div>
+        <div className="container sr__copy">
+          <h2 id="plants-title">Two plants in Assam, close to the sites we supply.</h2>
+          <div className="sr__side">
+            <p className="sr__label">Locations</p>
+            <ul>
+              {settings.plants.map((p) => (
+                <li key={p.slug}>
+                  {p.name}, {p.place}
+                </li>
+              ))}
+            </ul>
+            <Link to="/manufacturing" className="btn btn--light">
+              Manufacturing
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Applications() {
+  const productNames = (slugs: string[]) => [...new Set(slugs.map((s) => findProduct(s)?.name).filter((n) => n !== undefined))]
+  return (
+    <section className="section" aria-labelledby="apps-title">
+      <div className="container">
+        <Head label="Where our glass goes" id="apps-title" title="Each part of a building asks something different of its glass.">
+          <p>
+            <Link to="/applications" className="btn btn--primary">
+              All applications
+            </Link>
+          </p>
+        </Head>
+        <ul className="arows">
+          {applications.map((a) => (
+            <li key={a.slug}>
+              <div className="rule-line" data-draw />
+              <Link to={`/applications/${a.slug}`} className="arow">
+                <span className="arow__name">{a.name}</span>
+                <ul className="pills" aria-label={`Recommended for ${a.name.toLowerCase()}`}>
+                  {productNames(a.recommended.map((r) => r.product)).map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+                <span className="arow__img" aria-hidden="true">
+                  <Img src={a.image} alt="" sizes="200px" />
+                </span>
+                <span className="arow__go" aria-hidden="true">
+                  ↳
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function FeaturedProjects() {
+  if (!projects.length) return null
+  return (
+    <section className="section" aria-labelledby="projects-title">
+      <div className="container">
+        <Head label="Featured projects" id="projects-title" title="Our glass at work across the Northeast.">
+          <p>
+            <Link to="/projects" className="btn btn--primary">
+              View projects
+            </Link>
+          </p>
+        </Head>
+        <ul className="grid-cards list-none p-0 m-0" data-stagger>
+          {projects.slice(0, 6).map((p) => (
+            <li key={p.slug} className="card" data-reveal>
+              <div className="card__media">
+                <Img src={p.images[0]} alt={p.alt} sizes="(min-width: 64rem) 400px, 100vw" />
+              </div>
+              <Link to={`/projects/${p.slug}`} className="card__title">
+                {p.name}
+              </Link>
+              <p>{p.city}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/** Fluid Glass's pair of photographs moving against each other, for the aluminium range. */
+function Aluminium() {
+  return (
+    <section className="section" aria-labelledby="alu-title">
+      <div className="container">
+        <Head label={settings.matrixName} id="alu-title" title="Aluminium doors, windows and facades.">
+          <p className="muted max-w-[46ch]">
+            Our sister brand makes sliding and casement windows, sliding, hinged and slim-profile doors, partitions, curtain walling and shopfronts, glazed with our own glass.
+          </p>
+          <p>
+            <Link to="/aluminium" className="btn btn--primary">
+              Explore {settings.matrixName}
+            </Link>
+          </p>
+        </Head>
+        <div className="duo">
+          <div className="duo__a" data-speed="0.1">
+            <Img src="/images/alu-windows.webp" alt="An aluminium sliding window frame with clear glass" sizes="(min-width: 64rem) 400px, 50vw" />
+          </div>
+          <div className="duo__b" data-speed="-0.06">
+            <Img src="/images/alu-facades.webp" alt="" sizes="(min-width: 64rem) 640px, 50vw" />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Clients() {
+  if (!clients.length) return null
+  return (
+    <section className="section" aria-labelledby="clients-title">
+      <div className="container">
+        <Head label="Clients and partners" id="clients-title" title="Trusted on sites across the Northeast." />
+        <ul className="clients">
+          {clients.map((c) => (
+            <li key={c.name}>
+              <img src={c.image} alt={c.name} loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+export function Home() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <Collection />
+      <Plants />
+      <Process />
+      <Applications />
+      <FeaturedProjects />
+      <Aluminium />
+      <Clients />
+      <QuoteSection pageName="Home" />
+    </>
   )
 }

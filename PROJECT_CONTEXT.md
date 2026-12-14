@@ -27,13 +27,19 @@ Last updated: 14 Dec 2026
 ## 2. Stack and commands
 
 - React 19, TypeScript, Vite 8 and Tailwind 4 (`@theme` tokens at the top of `src/styles/site.css`).
-- **Palette** (from the new logo, 14 Dec 2026):
-  - ink and night `#0d223f` (wordmark navy; text, footer, dark sections)
-  - accent `#1d4b87` (S-mark blue; buttons, links, focus), hover `#133a6b`
-  - teal `#22acae` (glass edge), used only on dark backgrounds: the process line
-  - paper `#f3f5f8`
-  - The 3D stage can't read CSS variables, so it repeats these values in `src/lib/stage-layout.ts`, `src/pages/home.tsx` and the shadow in `glass-stage.tsx`. Change them together.
-- GSAP (ScrollTrigger, Flip) drives page motion. **three.js** runs the 3D home stage. **Lenis** does smooth scroll on the home page, on desktop only.
+- **Site style** (after https://fluid.glass/, 14 Dec 2026, on `staging`, uncommitted). It covers every page, the home page included:
+  - Geist for headings and body: normal case, tracking -0.035em on h1 and h2. Geist Mono for uppercase labels, buttons, breadcrumbs, header links and pills. Both load from Google Fonts in `index.html`. Fluid's own fonts (Aeonik Pro and Mono) are paid.
+  - Square corners (`--radius: 0`). Buttons start with "↳" (CSS `::before`, empty alt). Primary buttons are ink, turning accent on hover; `.btn--light` is the white button used on photos.
+  - `.eyebrow` is the "• LABEL" section label. Breadcrumbs also start with "•".
+  - `.link--inline` marks a link inside a sentence: no arrow and no mono capitals. Use it for any new inline link.
+  - **Navigation is Fluid's:** a slim top bar that scrolls away (phone, centred logo, "Get a quote") and a dark **dock** fixed to the bottom centre (mark, page name, menu button). The menu opens upwards from the dock. There is no top nav, glass mega-panel or phone drawer any more. WhatsApp is a small dark button beside the dock.
+  - The footer is a full-bleed photo (`facade-dusk.webp`) with the links over it and "Spectrum" set very large.
+  - The closing quote section (`QuoteSection`, every page) sits in a hairline box (`.qbox`).
+- **Palette** (Fluid's neutrals, 14 Dec 2026): paper `#f3f0ec`, ink and night `#212325`, primary buttons `#0b1012`. The logo navy `#1d4b87` stays as the accent (hover, focus); teal `#22acae` only on the dark process line.
+- **Motion** (`src/lib/motion.ts`), after Fluid:
+  - Lenis eased wheel scrolling (`startSmoothScroll()` in `main.tsx`; touch stays native). The router jumps through `lenis.scrollTo` on navigation. The menu stops Lenis while open.
+  - `useFluidMotion(path)` in `App.tsx`: every text-only `h1`/`h2` in `main` rises line by line from a mask (split, animated, then the original text is put back); `[data-draw]` hairlines draw in; `[data-speed]` elements drift against the scroll.
+  - All of it is off with reduced motion. GSAP ScrollTrigger runs it.
 - `marked` renders article bodies.
 - There is no router library: `src/lib/router.tsx` is a small hand-written history router.
 
@@ -49,21 +55,21 @@ npm run preview   # http://localhost:4173; use trailing slashes (/glass/) or you
 
 | Concern | Where | Notes |
 |---|---|---|
-| Routes, titles and meta descriptions | `src/routes.tsx` | Each page module is a lazy `mod()` chunk. `matchRoute()` handles collections. `allPaths()` feeds the prerender. The route flags are `clearHeader` and `standalone`. |
-| App shell | `src/App.tsx` | Sets the title and meta on navigation. Standalone routes (only the home page) get the Header but **no Footer or ContactBar**. |
+| Routes, titles and meta descriptions | `src/routes.tsx` | Each page module is a lazy `mod()` chunk. `matchRoute()` handles collections. `allPaths()` feeds the prerender. The only route flag is `clearHeader`, which the home page uses so the header sits clear over the hero. |
+| App shell | `src/App.tsx` | Sets the title and meta on navigation. Every route gets the Header, Footer and ContactBar. |
 | Hydration | `src/main.tsx` | Calls `preloadRoute(path)` before `hydrateRoot`, so the first render matches the prerendered HTML. |
 | Prerender (SSG) | `src/entry-server.tsx` and `scripts/prerender.mjs` | Writes one `index.html` per path, plus `404.html`, `sitemap.xml` and `robots.txt`. Injects the static form HTML so Netlify can detect the forms. Adds LocalBusiness JSON-LD to `/` and `/contact`. |
 | Content | `content/**/*.json`, loaded in `src/lib/content.ts` | **Rule: never invent facts.** Leave an unknown value empty and the page hides that row. Staff edit content through Decap CMS at `/admin` (`public/admin/config.yml`, repo already set). |
-| Header, footer, contact bar | `src/components/layout.tsx` | `NAV` lists the nav items. The header has a "Catalogue" button (added in d66cec9). The contact bar shows Call, WhatsApp and Quote on phones. |
+| Header, footer, contact bar | `src/components/layout.tsx` | `Header` renders the top bar, the dock and the menu; `NAV` (big menu links) and `MORE` (small links) list the items. App passes the dock's page name (first part of the path). `ContactBar` is now only the WhatsApp button. |
 | Logo | `src/components/spectrum-logo.tsx` | Uses `new-logo.png` (repo root, **transparent background**, supplied 14 Dec 2026). Two variants: `header` is `public/brand/logo-horizontal.{png,webp}` (mark beside the wordmark; 44 px tall, 34 px on phones). `footer` is `logo-on-dark.{png,webp}` (the stacked logo recoloured for the navy footer: navy S and wordmark turned white, panes see-through, teal slightly lifted; 180 px wide). `spectrum-logo.{png,webp}` (the full logo on white) is still used as the logo in the search-engine data. `favicon.png`, `apple-touch-icon.png` and `mark-512.png` are made from the mark. To regenerate them, crop the mark and wordmark bands; the script was a one-off in the session scratchpad. |
 | Forms | `src/components/forms.tsx` | Netlify Forms: quote (2-step, with upload), trade, visit, sample and download. Each has a honeypot plus lead fields (source page, landing page, UTM, referrer) from `src/lib/track.ts`. |
 | Analytics | `src/lib/track.ts` | Loads GA4 only when `gaId` is set. Events: `form_submit`, `whatsapp_tap`, `call_tap`, `download`. |
-| Motion helpers | `src/lib/motion.ts` | `useReveal`, `useGsap`, `useCountUp`. All respect reduced motion. |
+| Motion helpers | `src/lib/motion.ts` | `startSmoothScroll`, `lenis`, `useFluidMotion`, `useReveal`, `useGsap`, `useCountUp`. All respect reduced motion. |
 | Static section data | `src/lib/sections.ts` | `AUDIENCES` (professionals pages) and `MANUFACTURING` topics. |
 | Images | `public/images/*.webp` (1600 px plus `-800` copies) | Every image is listed in `content/image-register.json`, which also builds `/image-credits`. `generated: true` marks a Gemini stand-in. |
 
 **Pages** (`src/pages/`):
-- `home` is the 3D stage, see section 4.
+- `home` is the landing page, see section 4.
 - `glass` covers the index, 5 family pages and 12 product pages.
 - `applications` covers 7 application pages; `finder` is "Find your glass".
 - `aluminium` covers the index plus doors, windows and facades.
@@ -76,59 +82,29 @@ npm run preview   # http://localhost:4173; use trailing slashes (/glass/) or you
 - `city` covers 12 pages at `/locations/<city>`.
 - `misc` covers the quote page and the 404.
 
-## 4. The 3D home page (most of the recent work)
+## 4. The home page
 
-Commit `8a8d756` ("redesign the website to 3d according to the examples") replaced the brief-style home page with a full-screen WebGL showcase. The other pages kept the light editorial design, with some type changes: Anton headings, Archivo Narrow labels, and borders on tiles and cards.
+The home page (`src/pages/home.tsx`, `src/styles/home.css`) follows https://fluid.glass/ section by section (studied with Playwright on 14 Dec 2026), with Spectrum's content. Fluid's client reviews section is left out on purpose.
 
-- **`src/components/glass-stage.tsx`** (~1150 lines) is the three.js engine. Its optics are adapted from vercel-labs/vgpu (MIT).
-  - **The glass slab:** one rounded-square slab (`ExtrudeGeometry`) with custom shaders.
-    - Analytic studio environment.
-    - Schlick Fresnel reflection.
-    - Refraction by ray-marching a 6-plane box.
-    - Beer-Lambert absorption.
-    - Back faces get an internal-bounce pass on desktop only.
-  - **Render passes:**
-    1. Render the background scene (4 section planes plus floating hardware sprites) into a HalfFloat render target.
-    2. Copy that target to the screen.
-    3. Render the glass, which samples the target to show refraction.
-  - **Hero:** two themes, `CLEAR` and `SOLAR`, switch with a "liquid S-bend" wipe shader. The switch runs every 4 s near the top of the page, or when the big word is clicked. During the switch the glass slides out and back in.
-  - **Section text:** the hero copy and the copy for sections 1–3 are **drawn into canvases** (`makeHeroLayers`, `makeSectionTexture`). Section 2 also draws the image `app-facades.webp`.
-  - **Floating hardware:** sprites cut from `public/images/dgu-objects.webp` (Gemini-generated) using `OBJECT_CELLS`.
-  - **Movement:** the slab yaws as you scroll, the camera orbits with the pointer (±3.5°), and it drifts in an idle circle after 6 s without input.
-- **`src/lib/stage-layout.ts`** holds the shared layout data:
-  - the two themes
-  - `getMetrics()`: the design frame is 1440×900 on desktop and 390×620 on mobile, with mobile section heights of 620/520/530/620 × scale
-  - the object placements
-  - Anton font measurement
-- **`src/pages/home.tsx`** holds the DOM layer, positioned in the same design-frame coordinates:
-  - a hidden `<h1>`
-  - the invisible switch button over the word
-  - the hint text, pills (quote, call, WhatsApp, DGU specs) and the solid Anton headlines that sit in front of the glass
-  - a loading veil that fades out once the first frame is drawn
-- **Mobile:**
-  - Mobile means `vw < 820` or aspect ratio `< 0.9`.
-  - Lenis is off on mobile and coarse-pointer devices, so scrolling is native.
-  - `.gl-sections` is `position: fixed`. The render loop moves it with `translate3d(-scrollY)` every frame (000fe6b). This fixed the DOM text drifting out of sync with the canvas on real phones.
-  - A `.gl-spacer` element provides the scroll height.
-  - Resize events that only change the height by less than 160 px (the URL bar showing or hiding) are ignored.
-  - Device pixel ratio is capped at 1.25 on mobile and 2 on desktop.
-- **Bundle:** the home chunk is ~137 KB gzipped (three.js) and the main chunk ~139 KB gzipped.
+1. **Hero** (Fluid's home header): the video `public/video/hero-1920.mp4` (`hero-960.mp4` on phones), with the poster `hero-video.webp` (`settings.heroImage`). The headline is centred low; an intro row ("• Glass specialists", text, View products) sits over the foot of the film; the film drifts with the scroll. The video is skipped on slow connections and with reduced motion. The source is `background_spectrum.mp4` (repo root, 34 MB, gitignored), re-encoded with no audio.
+2. **About** (Fluid's text CTA): centred statement, then three facts on drawn hairlines.
+3. **Product collection:** the six family cards scattered over a 12-column grid, each drifting at its own speed (`DRIFT`), with the intro text and buttons beside the first card.
+4. **Our plants** (Fluid's showroom banner): a 180vh dark section; the clip `public/video/facade-1280.mp4` grows from 55 % to full screen as it scrolls in, then holds. Plant names come from `settings.plants`.
+5. **Process:** the existing six-step section.
+6. **Applications** (Fluid's featured projects): one row each with glass tags; on desktop the other rows dim and a photo appears on hover.
+7. **Featured projects** and **client logos:** shown only once content exists.
+8. **Aluminium** (Fluid's pair of photos): heading row, then two photos moving against each other.
+9. **Quote box**, then the photo footer.
 
-### Deliberate deviations from the brief (made in the 3D redesign; confirm with the client)
+There are no reviews or testimonials, because none exist; don't invent any.
 
-| Brief says | Now |
-|---|---|
-| Avoid computer-generated glass | The hero is a CG refractive glass slab |
-| No scroll that is taken over or slowed | Lenis smooth scroll on desktop |
-| No loading screen | A white veil until the first WebGL frame |
-| No floating particles or tilting 3D | Floating hardware sprites, and the slab tilts with the pointer |
-| The home page has product families, Why Spectrum, featured projects, client logos and a quote form | The home page has 4 stage sections only, and no footer or contact bar |
+**History:** from 11 to 14 Dec 2026 the home page was a three.js 3D glass stage (`8a8d756`, removed on 14 Dec); a first, calmer Fluid-style home replaced it the same day, then this full version. Its code is in git history: `glass-stage.tsx`, `stage-layout.ts` and the old `home.css`.
 
 ## 5. Current state (14 Dec 2026)
 
 - `npm run build` passes and prerenders 66 pages.
 - **Branches:**
-  - `staging` is at `31e0aae` (logo v1) and pushed. Logo v2, the palette change and the footer logo are **uncommitted**.
+  - `staging` is at `6d4de88` (logo v2, logo palette, light footer logo). On top of that, the Fluid Glass restyle, navigation, motion and home page are **uncommitted**.
   - `main` is still at `000fe6b`. The live site has not changed since 11 Dec.
   - `staging` is ahead of `main` with the docs, the logo and the palette. None of it is released to the live site yet.
 - The QA scripts from the first build are still in the old scratchpad, `C:/Users/01/AppData/Local/Temp/claude/s/253593624103/scratchpad/pup/` (`allpages.mjs`, `errs.mjs`, `b1test.mjs`). They will be lost on a reboot. The `PROGRESS.md` "Useful commands" section shows how to run them.
@@ -136,14 +112,10 @@ Commit `8a8d756` ("redesign the website to 3d according to the examples") replac
 ## 6. Open issues and tech debt
 
 **Home page**
-- **Accessibility and SEO:** the home copy for sections 1–3 exists only as canvas pixels. Screen readers and search engines see just the hidden h1, the Anton headlines and the pills. Fix by adding visually-hidden text, or by moving the copy into the DOM.
-- **Content system:** the home copy and figures are hard-coded in `stage-layout.ts` and `glass-stage.tsx`, not in `content/`, so Decap cannot edit them. Examples are "2.8×5M", "LOW-E", "all eight NE states" and "Low-E coating. Solar control.".
-  - The 2.8 × 5.0 m furnace is backed by `settings.json`.
-  - "Low-E" and the "eight states" claim are not in the content. Check them against the brief's no-invention rule.
-- **No-JS / no-WebGL:** without JS or WebGL the home page shows almost nothing. There is no fallback.
-
-**Dependencies**
-- `@types/three` (0.187) does not match the `three` version (0.160), and it sits in `dependencies`.
+- The brief asks for a single light sweep across the hero headline. It isn't implemented yet.
+- The hero video (`background_spectrum.mp4`, supplied by the user) needs its source and licence confirmed; its frames are in the image register as "To confirm".
+- The brief said motion must never take over scrolling; the user asked for Fluid's smooth scroll on 14 Dec 2026, so Lenis is back (wheel only, off with reduced motion).
+- Wheel scrolling inside a scrollable box (a long textarea) moves the page; add `data-lenis-prevent` to such boxes if it matters.
 
 **Waiting on the client** (full list in `README.md`)
 - the fact sheet (thicknesses, sizes, standards, lead times, BIS)
@@ -163,8 +135,12 @@ Commit `8a8d756` ("redesign the website to 3d according to the examples") replac
 
 | Date | Commit(s) | What changed |
 |---|---|---|
-| 14 Dec 2026 | (staging, uncommitted) | **Footer logo.** Replaced the white tile, which looked odd, with `logo-on-dark`, a light recolour of the logo for the navy footer. Checked at 1440 px and 390 px. |
-| 14 Dec 2026 | (staging, uncommitted) | **Logo v2 and logo palette.** Swapped in the transparent `new-logo.png` and regenerated all brand assets. Recoloured the site from the logo: navy ink and night, logo-blue accent, teal on the process line, `theme-color`, and the 3D stage themes. Removed the unused `--color-glint`. The build passes (66 pages). Glass, home (desktop and phone), process and footer were checked in Edge with no console errors. |
+| 14 Dec 2026 | (staging, uncommitted) | **Fluid Glass look and motion, hero video.** Studied fluid.glass with Playwright (Lenis, line reveals, drawn hairlines, parallax, growing showroom film, bottom dock menu, photo footer) and rebuilt to match, keeping our content and leaving out reviews. Added Lenis back, `useFluidMotion`, the top bar plus dock menu (replaces the header nav, glass panel, drawer and phone contact bar), the photo footer, the `.qbox` quote box, and Fluid's neutral palette. Home restructured (section 4). The supplied 34 MB video became `hero-1920.mp4` (2.0 MB), `hero-960.mp4` (0.6 MB) and `facade-1280.mp4` (0.4 MB), plus stills `hero-video.webp` and `facade-dusk.webp`, and `brand/mark-on-dark.png` for the dock. The build passes (66 pages). Checked home, glass, applications and the menu at 1440 px, and home and the menu at 390 px, with no console errors. |
+| 14 Dec 2026 | (staging, uncommitted) | **New home page.** Replaced the 3D stage with a Fluid Glass-style landing page in the brief's order (see section 4). Removed `glass-stage.tsx`, `stage-layout.ts`, `dgu-objects.webp` and its image-register entry, the `standalone` route flag, the Anton, Newsreader and Archivo fonts, and the `three`, `@types/three` and `lenis` packages. Added the clear header over the hero, `.eyebrow`, `.btn--light` and `.link--inline`. The home chunk dropped from ~137 KB to ~2 KB gzipped. The build passes (66 pages). Home was checked at 1440 px and 390 px with no console errors. |
+| 14 Dec 2026 | (staging, uncommitted) | **Fluid Glass styling.** Restyled every page except the 3D home through shared CSS: Geist and Geist Mono, sentence-case headings, square corners, "↳" mono buttons, square chips, a floating phone contact bar, and links inside sentences left as plain text. Colours are unchanged. The build passes (66 pages). Glass, projects, manufacturing, quote, company, footer, home and the phone drawer were checked with no console errors. |
+| 14 Dec 2026 | none | **Design inspiration.** Browsed Awwwards with the Playwright plugin and shortlisted reference sites for the user to review. Top picks: fluid.glass, oknoplast.com.pl/pilar, sanwa-fl.co.jp/en, materiallibrary.irisceramicagroup.com, ceragres.ca, loopindustries.com, q-industrial.com. The user also sent capezzonearchitecture.com; I advised borrowing its typography, project slides and alternating light and dark sections for the inner pages, but not its intro video (the brief forbids a loading screen). Nothing adopted yet. The Playwright plugin writes to `.playwright-mcp/` in the repo; delete it after use. |
+| 14 Dec 2026 | `6d4de88` (staging) | **Footer logo.** Replaced the white tile, which looked odd, with `logo-on-dark`, a light recolour of the logo for the navy footer. Checked at 1440 px and 390 px. |
+| 14 Dec 2026 | `6d4de88` (staging) | **Logo v2 and logo palette.** Swapped in the transparent `new-logo.png` and regenerated all brand assets. Recoloured the site from the logo: navy ink and night, logo-blue accent, teal on the process line, `theme-color`, and the 3D stage themes. Removed the unused `--color-glint`. The build passes (66 pages). Glass, home (desktop and phone), process and footer were checked in Edge with no console errors. |
 | 14 Dec 2026 | `31e0aae` (staging) | **New logo v1.** Replaced the hand-drawn SVG logo with the supplied `new-logo.png`. Covers the header lockup, the footer white tile, the favicon, the touch icon and the JSON-LD logo. The build passes (66 pages). Header and footer were checked in Edge at 1440 px and 390 px. |
 | 14 Dec 2026 | `db15197` (staging) | Committed `PROJECT_CONTEXT.md` and `STAGING_GUIDE.md`, and deleted the 5.5 MB screen recording `.mov`. Not merged to `main` yet. |
 | 14 Dec 2026 | `b429fd1` (staging) | **Staging is live.** The user created the `staging` branch on GitHub, set Netlify Branch previews to `staging` and pushed the first staging deploy. I verified that the staging URL returns 200 with the real site, publicly. The step-2 wording in `STAGING_GUIDE.md` was updated to match the new Netlify "Versions and previews" screen. |

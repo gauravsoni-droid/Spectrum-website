@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
+import { lenis } from './motion'
 
 // A small history router. Every route is also prerendered to its own HTML file at build time,
 // so this only takes over after the first page has loaded.
@@ -39,7 +40,9 @@ export function Router({ initial, preload, children }: { initial: string; preloa
       setPath(next)
       requestAnimationFrame(() => {
         const target = url.hash && document.getElementById(url.hash.slice(1))
-        if (target) target.scrollIntoView()
+        // Lenis keeps its own scroll position, so jump through it when smooth scrolling is on.
+        if (lenis) lenis.scrollTo(target || 0, { immediate: true, force: true })
+        else if (target) target.scrollIntoView()
         else scrollTo(0, 0)
         // Move focus to the new page so keyboard and screen reader users land at its start.
         if (!target) document.getElementById('main')?.focus({ preventScroll: true })

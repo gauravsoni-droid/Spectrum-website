@@ -121,7 +121,7 @@ export function CareersPage() {
         <div className="container grid gap-6 max-w-[760px] mx-0">
           <p>
             We do not have open positions listed here right now. If you would like to work with us, in production, sales or the office, send your CV and a few lines about yourself to{' '}
-            <a className="link" href={`mailto:${settings.email}?subject=${encodeURIComponent('Job application')}`}>
+            <a className="link link--inline" href={`mailto:${settings.email}?subject=${encodeURIComponent('Job application')}`}>
               {settings.email}
             </a>
             . Tell us which plant you would prefer.

@@ -1,14 +1,98 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 
-// Motion rules from the brief: position and opacity only, ease out, play once,
-// never take over scrolling, and nothing moves for people who ask for reduced motion.
+// Motion after https://fluid.glass/: eased (Lenis) wheel scrolling, headings that rise line by line,
+// hairlines that draw in and photographs that drift at their own speed.
+// Nothing moves, and scrolling stays native, for people who ask for reduced motion.
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
 export { gsap, ScrollTrigger }
 
 export const reducedMotion = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** The page's Lenis instance, null until started (and always null with reduced motion). */
+export let lenis: Lenis | null = null
+
+/** Eased wheel scrolling, driven by GSAP's ticker so ScrollTrigger stays in step. Touch scrolling stays native. */
+export function startSmoothScroll() {
+  if (lenis || reducedMotion()) return
+  lenis = new Lenis({ lerp: 0.09 })
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add((t) => lenis?.raf(t * 1000))
+  gsap.ticker.lagSmoothing(0)
+}
+
+/** Wraps each rendered line of a text-only heading in a mask; returns a function that puts the original text back. */
+function splitLines(el: HTMLElement) {
+  const original = [...el.childNodes]
+  const words = (el.textContent ?? '').trim().split(/\s+/)
+  const spans = words.map((w) => Object.assign(document.createElement('span'), { textContent: w }))
+  el.replaceChildren(...spans.flatMap((s, i) => (i ? [document.createTextNode(' '), s] : [s])))
+  const lines: string[][] = []
+  let top = -1
+  for (const s of spans) {
+    if (s.offsetTop !== top) lines.push([])
+    top = s.offsetTop
+    lines[lines.length - 1].push(s.textContent!)
+  }
+  el.replaceChildren(
+    ...lines.map((l) => {
+      const mask = Object.assign(document.createElement('span'), { className: 'ln' })
+      mask.append(Object.assign(document.createElement('span'), { textContent: l.join(' ') }))
+      return mask
+    }),
+  )
+  el.setAttribute('aria-label', words.join(' '))
+  return () => {
+    el.replaceChildren(...original)
+    el.removeAttribute('aria-label')
+  }
+}
+
+/**
+ * Site-wide scroll motion, re-run on every page:
+ * - h1 and h2 in the page (and anything with data-lines) rise line by line from a mask as they enter;
+ * - [data-draw] hairlines draw from the left;
+ * - [data-speed="0.1"] elements drift against the scroll (positive is slower than the page).
+ */
+export function useFluidMotion(dep: unknown) {
+  useEffect(() => {
+    if (reducedMotion()) return
+    const restores: (() => void)[] = []
+    const ctx = gsap.context(() => {
+      document.querySelectorAll<HTMLElement>('main :is(h1, h2), [data-lines]').forEach((el) => {
+        if (el.children.length || !el.textContent?.trim() || el.closest('[data-no-lines]')) return
+        const restore = splitLines(el)
+        restores.push(restore)
+        gsap.from(el.querySelectorAll('.ln > span'), {
+          yPercent: 115,
+          duration: 1.3,
+          ease: 'expo.out',
+          stagger: 0.09,
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          onComplete: restore,
+        })
+      })
+      document.querySelectorAll<HTMLElement>('[data-draw]').forEach((el) => {
+        gsap.from(el, { scaleX: 0, transformOrigin: '0 50%', duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 95%', once: true } })
+      })
+      document.querySelectorAll<HTMLElement>('[data-speed]').forEach((el) => {
+        const d = Number(el.dataset.speed) * 100
+        gsap.fromTo(el, { yPercent: -d }, { yPercent: d, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
+      })
+    })
+    // Late images change the page height; measure again once they have settled.
+    const t = setTimeout(() => ScrollTrigger.refresh(), 800)
+    return () => {
+      clearTimeout(t)
+      ctx.revert()
+      restores.forEach((r) => r())
+    }
+  }, [dep])
+}
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 

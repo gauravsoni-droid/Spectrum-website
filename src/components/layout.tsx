@@ -1,200 +1,137 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, usePath } from '../lib/router'
-import { families, familyHref, glassFamilies, phoneHref, settings, whatsappHref } from '../lib/content'
-import { Chevron, Img, PhoneIcon, WhatsAppIcon } from './ui'
+import { families, familyHref, phoneHref, settings, whatsappHref } from '../lib/content'
+import { lenis } from '../lib/motion'
+import { Img, WhatsAppIcon } from './ui'
 import { SpectrumLogo } from './spectrum-logo'
 
 export const NAV = [
-  { to: '/applications', label: 'Applications' },
+  { to: '/glass', label: 'Glass' },
   { to: '/aluminium', label: 'Aluminium' },
+  { to: '/applications', label: 'Applications' },
   { to: '/projects', label: 'Projects' },
-  { to: '/professionals', label: 'Professionals' },
-  { to: '/company', label: 'Company' },
+  { to: '/company', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ]
 
-export function Header({ clear }: { clear?: boolean }) {
+const MORE = [
+  { to: '/find-your-glass', label: 'Find your glass' },
+  { to: '/professionals', label: 'Professionals' },
+  { to: '/manufacturing', label: 'Manufacturing' },
+  { to: '/knowledge', label: 'Knowledge' },
+  { to: '/faq', label: 'FAQ' },
+]
+
+/**
+ * After https://fluid.glass/: a slim top bar that scrolls away with the page (phone, logo, Get a quote),
+ * and a dark dock fixed to the bottom of the screen that opens the menu above it.
+ */
+export function Header({ clear, title }: { clear?: boolean; title: string }) {
   const path = usePath()
-  const [panel, setPanel] = useState(false)
-  const [drawer, setDrawer] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const ref = useRef<HTMLElement>(null)
-  const panelBtn = useRef<HTMLButtonElement>(null)
-  const menuBtn = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    const on = () => setScrolled(scrollY > 24)
-    on()
-    addEventListener('scroll', on, { passive: true })
-    return () => removeEventListener('scroll', on)
-  }, [])
-
-  useEffect(() => {
-    setPanel(false)
-    setDrawer(false)
-  }, [path])
-
-  useEffect(() => {
-    if (!panel && !drawer) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      if (panel) panelBtn.current?.focus()
-      if (drawer) menuBtn.current?.focus()
-      setPanel(false)
-      setDrawer(false)
-    }
-    const onDown = (e: PointerEvent) => {
-      if (panel && !ref.current?.contains(e.target as Node)) setPanel(false)
-    }
-    addEventListener('keydown', onKey)
-    addEventListener('pointerdown', onDown)
-    document.body.style.overflow = drawer ? 'hidden' : ''
-    return () => {
-      removeEventListener('keydown', onKey)
-      removeEventListener('pointerdown', onDown)
-      document.body.style.overflow = ''
-    }
-  }, [panel, drawer])
-
-  const hoverable = () => matchMedia('(hover: hover) and (pointer: fine)').matches
+  const [open, setOpen] = useState(false)
+  const burger = useRef<HTMLButtonElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
   const isOn = (to: string) => path === to || path.startsWith(to + '/')
 
+  useEffect(() => setOpen(false), [path])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      burger.current?.focus()
+    }
+    addEventListener('keydown', onKey)
+    menu.current?.querySelector('a')?.focus()
+    lenis?.stop()
+    return () => {
+      removeEventListener('keydown', onKey)
+      lenis?.start()
+    }
+  }, [open])
+
   return (
-    <header
-      ref={ref}
-      className={`header ${clear ? 'header--clear' : ''} ${scrolled ? 'is-scrolled' : ''} ${panel ? 'is-open' : ''}`}
-      onMouseLeave={() => hoverable() && setPanel(false)}
-    >
-      <div className="container header__inner">
-        <Link to="/" className="header__logo" aria-label={`${settings.brand}, home`}>
-          <SpectrumLogo variant="header" />
-        </Link>
-        <nav className="header__nav" aria-label="Main">
-          <button
-            ref={panelBtn}
-            className="header__link"
-            aria-expanded={panel}
-            aria-controls="glass-panel"
-            onClick={() => setPanel((v) => !v)}
-            onMouseEnter={() => hoverable() && setPanel(true)}
-          >
-            Glass <Chevron />
-          </button>
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="header__link" aria-current={isOn(n.to) ? 'page' : undefined} onMouseEnter={() => hoverable() && setPanel(false)}>
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="header__actions">
-          <a className="header__phone" href={phoneHref}>
+    <>
+      <header className={`topbar ${clear ? 'topbar--clear' : ''}`}>
+        <div className="container topbar__inner">
+          <a className="topbar__phone" href={phoneHref}>
             {settings.phone}
           </a>
-          <Link to="/glass" className="btn btn--quiet header__catalogue">
-            Catalogue
+          <Link to="/" className="topbar__logo" aria-label={`${settings.brand}, home`}>
+            <SpectrumLogo variant="header" />
           </Link>
-          <Link to="/quote" className="btn btn--primary header__quote">
+          <Link to="/quote" className="topbar__quote">
             Get a quote
           </Link>
-          <button ref={menuBtn} className="menu-btn" aria-expanded={drawer} aria-controls="drawer" onClick={() => setDrawer(true)}>
-            Menu
-          </button>
         </div>
-      </div>
+      </header>
 
-      {panel && (
-        <div className="panel" id="glass-panel">
-          <div className="container">
-            <ul className="panel__grid list-none m-0">
-              {families.map((f) => (
-                <li key={f.slug}>
-                  <Link to={familyHref(f)} className="panel__item">
-                    <Img src={f.image} alt="" sizes="72px" />
-                    <span>
-                      <strong className="font-semibold">{f.name}</strong>
-                      <small>{f.line}</small>
-                    </span>
+      {open && <div className="menu-scrim" onClick={() => setOpen(false)} />}
+      {open && (
+        <div ref={menu} className="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
+          <p className="menu__label">Menu</p>
+          <nav aria-label="Main">
+            <ul className="menu__main">
+              {NAV.map((n, i) => (
+                <li key={n.to} style={{ '--i': i } as CSSProperties}>
+                  <Link to={n.to} aria-current={isOn(n.to) ? 'page' : undefined}>
+                    {n.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="panel__foot">
-              <Link to="/glass" className="link">
-                All glass products
-              </Link>
-              <Link to="/find-your-glass" className="link">
-                Help me choose a glass
-              </Link>
+            <div className="menu__more">
+              <ul>
+                {MORE.map((n) => (
+                  <li key={n.to}>
+                    <Link to={n.to}>{n.label}</Link>
+                  </li>
+                ))}
+              </ul>
+              <ul>
+                <li>
+                  <a href={phoneHref}>{settings.phone}</a>
+                </li>
+                <li>
+                  <a href={whatsappHref(title)} target="_blank" rel="noopener">
+                    WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${settings.email}`}>Email us</a>
+                </li>
+              </ul>
             </div>
-          </div>
+          </nav>
+          <Link to="/quote" className="btn btn--light menu__quote">
+            Get a quote
+          </Link>
         </div>
       )}
 
-      {drawer && (
-        <>
-          <div className="drawer-scrim" onClick={() => setDrawer(false)} />
-          <div className="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-            <div className="drawer__top">
-              <button className="drawer__close" onClick={() => setDrawer(false)} autoFocus>
-                Close
-              </button>
-            </div>
-            <nav aria-label="Main">
-              <details>
-                <summary>
-                  Glass products <Chevron />
-                </summary>
-                <div className="sub">
-                  {glassFamilies.map((f) => (
-                    <Link key={f.slug} to={familyHref(f)}>
-                      {f.name}
-                    </Link>
-                  ))}
-                  <Link to="/glass">All glass products</Link>
-                  <Link to="/find-your-glass">Help me choose a glass</Link>
-                </div>
-              </details>
-              {NAV.map((n) => (
-                <Link key={n.to} to={n.to}>
-                  {n.label}
-                </Link>
-              ))}
-              <Link to="/manufacturing">Manufacturing and quality</Link>
-              <Link to="/contact">Contact</Link>
-            </nav>
-            <div className="mt-8 grid gap-3">
-              <Link to="/quote" className="btn btn--primary">
-                Get a quote
-              </Link>
-              <a className="btn btn--quiet" href={phoneHref}>
-                <PhoneIcon /> {settings.phone}
-              </a>
-            </div>
-          </div>
-        </>
-      )}
-    </header>
+      <div className={`dock ${open ? 'is-open' : ''}`}>
+        <Link to="/" className="dock__mark" aria-label={`${settings.brand}, home`} tabIndex={open ? -1 : undefined}>
+          <img src="/brand/mark-on-dark.png" alt="" width={22} height={22} />
+        </Link>
+        <span className="dock__title" aria-hidden="true">
+          {title}
+        </span>
+        <button ref={burger} className="dock__burger" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Menu'} onClick={() => setOpen((v) => !v)}>
+          <span />
+          <span />
+        </button>
+      </div>
+    </>
   )
 }
 
-/** Call, WhatsApp and Get a quote: a bar fixed to the bottom on phones, a WhatsApp button on larger screens. */
+/** WhatsApp, fixed to the bottom right beside the menu dock (an icon on phones, labelled on larger screens). */
 export function ContactBar({ pageName }: { pageName: string }) {
   return (
-    <>
-      <nav className="mobile-bar" aria-label="Contact">
-        <a href={phoneHref}>
-          <PhoneIcon /> Call
-        </a>
-        <a href={whatsappHref(pageName)} target="_blank" rel="noopener" className="wa-pulse">
-          <WhatsAppIcon /> WhatsApp
-        </a>
-        <Link to="/quote" className="is-quote">
-          Get a quote
-        </Link>
-      </nav>
-      <a className="wa-float wa-pulse" href={whatsappHref(pageName)} target="_blank" rel="noopener">
-        <WhatsAppIcon /> WhatsApp us
-      </a>
-    </>
+    <a className="wa-float wa-pulse" href={whatsappHref(pageName)} target="_blank" rel="noopener" aria-label="WhatsApp us">
+      <WhatsAppIcon /> <span>WhatsApp us</span>
+    </a>
   )
 }
 
@@ -212,16 +149,22 @@ const QUICK = [
   { to: '/contact', label: 'Contact' },
 ]
 
+/** After Fluid Glass: a full-bleed photograph with the links over it and the brand name set very large at the foot. */
 export function Footer() {
   return (
     <footer className="footer on-night">
-      <div className="container grid gap-12">
-        <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
+      <div className="footer__media" aria-hidden="true">
+        <div data-speed="-0.12">
+          <Img src="/images/facade-dusk.webp" alt="" sizes="100vw" />
+        </div>
+      </div>
+      <div className="container footer__inner">
+        <Link to="/" aria-label={`${settings.brand}, home`} className="footer__mark">
+          <img src="/brand/mark-on-dark.png" alt="" width={40} height={40} />
+        </Link>
+        <div className="footer__cols">
           <div className="grid gap-5 content-start">
-            <Link to="/" aria-label={`${settings.brand}, home`} className="w-fit no-underline">
-              <SpectrumLogo variant="footer" />
-            </Link>
-            <p className="muted max-w-[34ch]">Architectural glass from two Assam plants, with {settings.matrixName} doors, windows and facades.</p>
+            <p className="max-w-[30ch]">Architectural glass from two Assam plants, with {settings.matrixName} doors, windows and facades.</p>
             <ul>
               <li>
                 <a href={phoneHref}>{settings.phone}</a>
@@ -241,7 +184,7 @@ export function Footer() {
             <ul className="!gap-5">
               {settings.plants.map((p) => (
                 <li key={p.slug}>
-                  <strong className="font-semibold">{p.name}</strong>
+                  {p.name}
                   <br />
                   <span className="muted">{p.address || p.place}</span>
                 </li>
@@ -269,14 +212,19 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="flex flex-wrap gap-x-8 gap-y-3 pt-8 border-t border-[var(--hairline-night)] muted">
-          <span>A brand of {settings.owner}</span>
-          <span>© {new Date().getFullYear()}</span>
+        <p className="footer__word" aria-hidden="true">
+          Spectrum
+        </p>
+        <div className="footer__base">
+          <span>
+            © {new Date().getFullYear()}, {settings.owner}
+          </span>
           {settings.social.map((s) => (
             <a key={s.url} href={s.url} target="_blank" rel="noopener">
               {s.label}
             </a>
           ))}
+          <span className="footer__spacer" />
           <Link to="/image-credits">Image credits</Link>
           <Link to="/privacy">Privacy policy</Link>
           <Link to="/terms">Terms</Link>

@@ -143,7 +143,7 @@ export function FindYourGlass() {
                     {also.map((p, i) => (
                       <span key={p.slug}>
                         {i > 0 && ', '}
-                        <Link to={productHref(p)} className="link">
+                        <Link to={productHref(p)} className="link link--inline">
                           {p.name}
                         </Link>
                       </span>

@@ -1,16 +1,6 @@
 {
   "items": [
     {
-      "file": "/images/dgu-objects.webp",
-      "subject": "Four architectural glass hardware pieces: spider fitting, aluminium corner extrusion, patch clamp and standoff fixings",
-      "source": "Generated with Google Gemini",
-      "author": "Generated for this site",
-      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
-      "url": "",
-      "generated": true,
-      "note": "AI-generated detail hardware sprite sheet for the 3D showcase."
-    },
-    {
       "file": "/images/hero.webp",
       "subject": "Curved glass facade of diamond-shaped panels against a blue sky (160 Front Street West, Toronto)",
       "source": "Wikimedia Commons",
@@ -299,6 +289,26 @@
       "url": "",
       "generated": true,
       "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/hero-video.webp",
+      "subject": "Glass curtain-wall facade at dusk (first frame of the home page video)",
+      "source": "Supplied by Spectrum",
+      "author": "",
+      "licence": "To confirm",
+      "url": "",
+      "generated": false,
+      "note": "Frame from background_spectrum.mp4, the home page video supplied by Spectrum. Confirm the video's source and licence before launch."
+    },
+    {
+      "file": "/images/facade-dusk.webp",
+      "subject": "Angled glass facade with lit strips at dusk (frame from the home page video)",
+      "source": "Supplied by Spectrum",
+      "author": "",
+      "licence": "To confirm",
+      "url": "",
+      "generated": false,
+      "note": "Frame from background_spectrum.mp4, the home page video supplied by Spectrum. Confirm the video's source and licence before launch."
     }
   ]
 }

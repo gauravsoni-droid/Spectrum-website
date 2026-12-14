@@ -7,9 +7,9 @@
   "email": "info@spectrumsafetyglass.com",
   "replyTime": "",
   "gaId": "",
-  "heroImage": "/images/hero.webp",
-  "heroVideo": "",
-  "heroAlt": "A curved glass facade of diamond-shaped panels against a blue sky",
+  "heroImage": "/images/hero-video.webp",
+  "heroVideo": "/video/hero-1920.mp4",
+  "heroAlt": "A glass curtain-wall facade at dusk",
   "matrixName": "Matrix Aluminium",
   "matrixLogo": "",
   "plants": [

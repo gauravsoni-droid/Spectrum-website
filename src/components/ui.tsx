@@ -75,7 +75,7 @@ export function PageIntro({ crumbs, title, lead, children }: { crumbs?: Crumb[];
             </ol>
           </nav>
         )}
-        <h1 className="max-w-[16ch]" style={{ fontSize: 'clamp(2.5rem, 5.6vw, 4.75rem)' }}>
+        <h1 className="max-w-[20ch]" style={{ fontSize: 'clamp(2.5rem, 4.8vw, 4rem)' }}>
           {title}
         </h1>
         {lead && <p>{lead}</p>}
