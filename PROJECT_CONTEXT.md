@@ -49,7 +49,7 @@ npm run preview   # http://localhost:4173; use trailing slashes (/glass/) or you
 | Prerender (SSG) | `src/entry-server.tsx` and `scripts/prerender.mjs` | Writes one `index.html` per path, plus `404.html`, `sitemap.xml` and `robots.txt`. Injects the static form HTML so Netlify can detect the forms. Adds LocalBusiness JSON-LD to `/` and `/contact`. |
 | Content | `content/**/*.json`, loaded in `src/lib/content.ts` | **Rule: never invent facts.** Leave an unknown value empty and the page hides that row. Staff edit content through Decap CMS at `/admin` (`public/admin/config.yml`, repo already set). |
 | Header, footer, contact bar | `src/components/layout.tsx` | `NAV` lists the nav items. The header has a "Catalogue" button (added in d66cec9). The contact bar shows Call, WhatsApp and Quote on phones. |
-| Logo | `src/components/spectrum-logo.tsx` | Vector redraw of the logo PNG, with `header` and `footer` variants. The PNG crops are still in `public/brand/` for favicon and JSON-LD. |
+| Logo | `src/components/spectrum-logo.tsx` | Uses the **new logo** (`new-logo.png` in the repo root, supplied 14 Dec 2026, white background). Two variants: `header` is `public/brand/logo-horizontal.{png,webp}` (mark beside the wordmark, transparent background; 44 px tall, 34 px on phones). `footer` is `spectrum-logo.{png,webp}` (the full stacked logo on a white tile, because its navy mark would vanish on the dark footer). `favicon.png`, `apple-touch-icon.png` and `mark-512.png` are made from the new mark. To regenerate them, cut the PNG again (crop, white → transparent); the script was a one-off in the session scratchpad. |
 | Forms | `src/components/forms.tsx` | Netlify Forms: quote (2-step, with upload), trade, visit, sample and download. Each has a honeypot plus lead fields (source page, landing page, UTM, referrer) from `src/lib/track.ts`. |
 | Analytics | `src/lib/track.ts` | Loads GA4 only when `gaId` is set. Events: `form_submit`, `whatsapp_tap`, `call_tap`, `download`. |
 | Motion helpers | `src/lib/motion.ts` | `useReveal`, `useGsap`, `useCountUp`. All respect reduced motion. |
@@ -122,11 +122,9 @@ Commit `8a8d756` ("redesign the website to 3d according to the examples") replac
 
 - `npm run build` passes and prerenders 66 pages.
 - **Branches:**
-  - `staging` is checked out locally and pushed (`b429fd1`, "chore: first staging deploy"), and staging is deployed.
+  - `staging` is at `db15197`, pushed, and the working tree is clean.
   - `main` is still at `000fe6b`. The live site has not changed since 11 Dec.
-- **Uncommitted local changes:**
-  - `PROJECT_CONTEXT.md` and `STAGING_GUIDE.md` are new and untracked. Commit them to `staging`.
-  - `screenrecording-...mov` (5.5 MB, committed in 000fe6b) is deleted locally, but the deletion is not committed. Commit the deletion, or restore the file.
+  - `staging` is 2 commits ahead of `main`. Both are housekeeping only: the docs, plus removing the screen recording.
 - The QA scripts from the first build are still in the old scratchpad, `C:/Users/01/AppData/Local/Temp/claude/s/253593624103/scratchpad/pup/` (`allpages.mjs`, `errs.mjs`, `b1test.mjs`). They will be lost on a reboot. The `PROGRESS.md` "Useful commands" section shows how to run them.
 
 ## 6. Open issues and tech debt
@@ -159,6 +157,8 @@ Commit `8a8d756` ("redesign the website to 3d according to the examples") replac
 
 | Date | Commit(s) | What changed |
 |---|---|---|
+| 14 Dec 2026 | (staging, see git log) | **New logo.** Replaced the hand-drawn SVG logo with the supplied `new-logo.png`. Covers the header lockup, the footer white tile, the favicon, the touch icon and the JSON-LD logo. The build passes (66 pages). Header and footer were checked in Edge at 1440 px and 390 px. |
+| 14 Dec 2026 | `db15197` (staging) | Committed `PROJECT_CONTEXT.md` and `STAGING_GUIDE.md`, and deleted the 5.5 MB screen recording `.mov`. Not merged to `main` yet. |
 | 14 Dec 2026 | `b429fd1` (staging) | **Staging is live.** The user created the `staging` branch on GitHub, set Netlify Branch previews to `staging` and pushed the first staging deploy. I verified that the staging URL returns 200 with the real site, publicly. The step-2 wording in `STAGING_GUIDE.md` was updated to match the new Netlify "Versions and previews" screen. |
 | 14 Dec 2026 | none | Compared `STAGING_GUIDE.md` with the other project's CLI-alias approach. Kept the git `staging` branch. Added: lock auto publishing (recommended), a CLI `--alias preview` option (not `staging`, to avoid a name clash), and the low-credit pause warning. |
 | 14 Dec 2026 | none | Added `STAGING_GUIDE.md` (free Netlify branch deploy on `staging`) and recorded the live URL. The `staging` branch and the Netlify branch-deploy setting are **not set up yet**: the user follows the guide. |
