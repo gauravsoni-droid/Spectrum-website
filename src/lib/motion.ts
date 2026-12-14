@@ -25,6 +25,45 @@ export function startSmoothScroll() {
   gsap.ticker.lagSmoothing(0)
 }
 
+/**
+ * Fluid Glass's page change, in two halves around the router's render.
+ * pageLeave: a still copy of the old page is left behind the new one and dims to half.
+ * pageEnter: the new page rises from below the screen (1s) and grows from 80% (90% on phones) to full size.
+ */
+export function pageLeave() {
+  const page = document.querySelector<HTMLElement>('.page')
+  if (!page || reducedMotion()) return
+  document.querySelector('.page-ghost')?.remove()
+  const ghost = page.cloneNode(true) as HTMLElement
+  ghost.className = 'page-ghost'
+  ghost.inert = true
+  ghost.setAttribute('aria-hidden', 'true')
+  ghost.style.top = `${-scrollY}px`
+  // no duplicate ids (getElementById would find the copy first) and no second video download
+  ghost.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'))
+  ghost.querySelectorAll('video').forEach((el) => el.remove())
+  document.body.prepend(ghost)
+  gsap.to(ghost, { opacity: 0.5, duration: 1.3 })
+}
+
+export function pageEnter() {
+  const page = document.querySelector<HTMLElement>('.page')
+  const ghost = document.querySelector('.page-ghost')
+  if (!page || !ghost) return
+  const ease = 'power3.inOut'
+  gsap.set(page, { transformOrigin: `50% ${innerHeight / 2}px` })
+  gsap.fromTo(page, { y: innerHeight }, { y: 0, duration: 1, ease })
+  gsap.fromTo(page, { scale: innerWidth < 768 ? 0.9 : 0.8 }, {
+    scale: 1, delay: 0.3, duration: 1, ease,
+    onComplete: () => {
+      ghost.remove()
+      gsap.set(page, { clearProps: 'all' })
+      // scroll triggers were measured while the page was moved; measure again
+      ScrollTrigger.refresh()
+    },
+  })
+}
+
 /** Wraps each rendered line of a text-only heading in a mask; returns a function that puts the original text back. */
 function splitLines(el: HTMLElement) {
   const original = [...el.childNodes]

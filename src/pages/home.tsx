@@ -48,10 +48,13 @@ function Head({ label, id, title, children }: { label: string; id: string; title
 function Hero() {
   const ref = useRef<HTMLElement>(null)
   const video = useVideoOk() && !!settings.heroVideo
-  // Our own encode comes in two widths; phones take the 960px one. A video uploaded in the CMS is used as it is.
+  // Our own encode comes in three widths: phones take 960px, large or high-density screens 2560px.
+  // A video uploaded in the CMS has no siblings and is used as it is.
   const [src, setSrc] = useState(settings.heroVideo)
   useEffect(() => {
+    const px = innerWidth * devicePixelRatio
     if (innerWidth < 768) setSrc(settings.heroVideo.replace('-1920.mp4', '-960.mp4'))
+    else if (px > 2200) setSrc(settings.heroVideo.replace('-1920.mp4', '-2560.mp4'))
   }, [])
   useGsap(ref, (el) => {
     gsap.to(el.querySelector('.hh__media'), { yPercent: 28, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
@@ -154,20 +157,42 @@ function Collection() {
   )
 }
 
-/** Fluid Glass's showroom banner, for our plants: the film grows from an inset frame to the full screen as it scrolls in. */
+/**
+ * Fluid Glass's showroom banner, for our plants: the film grows from an inset frame to the full screen as it scrolls in.
+ * The film flies from a map of Assam down to a plant, so it starts again from the map each time the section comes into view.
+ */
 function Plants() {
   const ref = useRef<HTMLElement>(null)
+  const film = useRef<HTMLVideoElement>(null)
   const near = useNear(ref)
   const video = useVideoOk()
+  const [src, setSrc] = useState('/video/plants-1920.mp4')
+  useEffect(() => {
+    if (innerWidth < 768) setSrc('/video/plants-960.mp4')
+  }, [])
   useGsap(ref, (el) => {
     gsap.fromTo(el.querySelector('.sr__media'), { scale: 0.55 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top top', scrub: true } })
   })
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !video) return
+    const io = new IntersectionObserver(([e]) => {
+      const v = film.current
+      if (!v) return
+      if (e.isIntersecting) {
+        v.currentTime = 0
+        v.play().catch(() => {})
+      } else v.pause()
+    }, { threshold: 0.25 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [video, near])
   return (
     <section ref={ref} className="sr on-night" aria-labelledby="plants-title">
       <div className="sr__sticky">
         <div className="sr__media">
-          <Img src="/images/facade-dusk.webp" alt="" sizes="100vw" />
-          {video && near && <video src="/video/facade-1280.mp4" autoPlay muted loop playsInline aria-hidden="true" />}
+          <Img src="/images/plants-map.webp" alt="" sizes="100vw" />
+          {video && near && <video ref={film} src={src} poster="/images/plants-map.webp" muted loop playsInline preload="auto" aria-hidden="true" />}
         </div>
         <div className="container sr__top">
           <p className="eyebrow">Our plants</p>

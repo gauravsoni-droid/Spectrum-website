@@ -6,10 +6,12 @@
 .hh__media img, .hh__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hh__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(11 16 18 / 0.35), rgb(11 16 18 / 0.1) 30%, rgb(11 16 18 / 0.35) 60%, rgb(11 16 18 / 0.8)); }
 .hh__title { position: relative; align-self: end; padding-bottom: clamp(88px, 15vh, 150px); text-align: center; }
-.hh h1 { max-width: 18ch; margin-inline: auto; font-size: clamp(2.5rem, 4.4vw, 3.75rem); line-height: 1; }
+/* Fluid's big headings (--text-display: 77px at 1920), never wider than the phone allows */
+.hh h1, .statement h2, .fhead h2 { font-size: var(--text-display); line-height: 1; letter-spacing: -0.03em; }
+.hh h1 { max-width: 18ch; margin-inline: auto; }
 .hh__intro { position: relative; display: grid; gap: 20px; padding-bottom: clamp(56px, 9vw, 112px); }
 .hh__intro .rule-line { background: rgb(255 255 255 / 0.3); }
-.hh__intro-body { display: grid; gap: 24px; justify-items: start; max-width: 36ch; font-size: 0.9375rem; }
+.hh__intro-body { display: grid; gap: 24px; justify-items: start; max-width: 36ch; font-size: max(1rem, calc(var(--u) * 1.8)); line-height: 1.3; }
 @media (min-width: 48rem) {
   .hh__intro { grid-template-columns: 1fr 1fr; }
   .hh__intro .rule-line { grid-column: 1 / -1; }
@@ -18,7 +20,7 @@
 
 /* about: a centred statement, then three facts on drawn hairlines */
 .statement { display: grid; justify-items: center; gap: 24px; text-align: center; }
-.statement h2 { max-width: 22ch; }
+.statement h2 { max-width: 24ch; }
 .why { list-style: none; margin-top: clamp(64px, 9vw, 120px); margin-bottom: 0; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
 .why > li { display: grid; gap: 10px; align-content: start; }
 .why .rule-line { margin-bottom: 10px; }
@@ -29,12 +31,12 @@
 /* section opening: drawn hairline, "• label" left, heading right */
 .fhead { display: grid; gap: 20px; margin-bottom: clamp(40px, 6vw, 72px); }
 .fhead__body { display: grid; gap: 24px; justify-items: start; }
-.fhead h2 { max-width: 22ch; }
+.fhead h2 { max-width: 20ch; }
 @media (min-width: 64rem) { .fhead { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .fhead__rule { grid-column: 1 / -1; } }
 
 /* product collection: cards scattered over a 12-column grid, each drifting at its own speed */
 .coll { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 6vw, 72px); }
-.coll__text { grid-column: 1 / -1; display: grid; gap: 24px; justify-items: start; max-width: 30ch; margin-bottom: 24px; font-size: 0.9375rem; }
+.coll__text { grid-column: 1 / -1; display: grid; gap: 24px; justify-items: start; max-width: 30ch; margin-bottom: 24px; font-size: max(1rem, calc(var(--u) * 1.8)); line-height: 1.3; }
 .coll__text strong { font-weight: 600; }
 .coll__item { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 5; background: var(--color-paper-3); color: #fff; text-decoration: none; }
 .coll__item:nth-of-type(even) { margin-top: 48px; }
@@ -60,14 +62,15 @@
 .sr__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .sr__media { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
 .sr__media img, .sr__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.sr__media::after { content: ""; position: absolute; inset: 0; background: rgb(11 16 18 / 0.42); }
+/* the map film is already dark: a lighter shade keeps its labels readable */
+.sr__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgb(11 16 18 / 0.5), rgb(11 16 18 / 0.15) 50%, rgb(11 16 18 / 0.4)); }
 .sr__top { position: relative; padding-top: 24px; }
 .sr__top::before { content: ""; display: block; height: 1px; margin-bottom: 20px; background: rgb(255 255 255 / 0.2); }
 .sr__copy { position: relative; align-self: center; display: grid; gap: 32px; }
-.sr h2 { max-width: 18ch; font-size: clamp(1.75rem, 2.6vw, 2.25rem); }
-.sr__side { display: grid; gap: 12px; justify-items: start; font-size: 0.875rem; }
+.sr h2 { max-width: 18ch; font-size: max(1.75rem, min(calc(var(--u) * 4), 7vw)); }
+.sr__side { display: grid; gap: 12px; justify-items: start; font-size: max(0.875rem, calc(var(--u) * 1.6)); }
 .sr__side ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
-.sr__label { font-family: var(--font-label); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.sr__label { font-family: var(--font-label); font-size: calc(var(--u) * 1.2); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
 @media (min-width: 48rem) {
   .sr__copy { grid-template-columns: 1fr auto; align-items: start; }
   .sr__side { justify-items: end; text-align: right; }
@@ -77,7 +80,7 @@
 /* applications, after Fluid's featured projects: one row each, the others dim on hover, a photo appears */
 .arows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--color-rule); }
 .arow { position: relative; display: grid; gap: 12px; padding-block: 18px; text-decoration: none; transition: opacity 0.4s var(--ease-out); }
-.arow__name { font-size: 1.25rem; letter-spacing: -0.025em; }
+.arow__name { font-size: max(1.25rem, calc(var(--u) * 2.4)); letter-spacing: -0.03em; }
 .arow__go { display: none; font-size: 1.125rem; transition: transform 0.4s var(--ease-out); }
 .arow__img { display: none; }
 @media (min-width: 48rem) {
@@ -88,7 +91,7 @@
   .arows:hover .arow { opacity: 0.4; }
   .arows .arow:hover { opacity: 1; }
   .arow:hover .arow__go { transform: translateX(6px); }
-  .arow__img { display: block; position: absolute; z-index: 2; right: 56px; top: 50%; width: 180px; aspect-ratio: 4 / 3; overflow: hidden; pointer-events: none; opacity: 0; transform: translateY(-50%) scale(0.85); transition: opacity 0.4s var(--ease-out), transform 0.6s var(--ease-out); }
+  .arow__img { display: block; position: absolute; z-index: 2; right: 56px; top: 50%; width: calc(var(--u) * 20); aspect-ratio: 4 / 3; overflow: hidden; pointer-events: none; opacity: 0; transform: translateY(-50%) scale(0.85); transition: opacity 0.4s var(--ease-out), transform 0.6s var(--ease-out); }
   .arow__img img { width: 100%; height: 100%; object-fit: cover; }
   .arow:hover .arow__img { opacity: 1; transform: translateY(-50%) scale(1); }
 }

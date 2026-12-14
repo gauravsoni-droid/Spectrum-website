@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Router, usePath } from './lib/router'
 import { matchRoute, notFound, preloadRoute } from './routes'
-import { ContactBar, Footer, Header } from './components/layout'
+import { ContactBar, Footer, Header, Topbar } from './components/layout'
 import { useFluidMotion, useReveal } from './lib/motion'
 import { settings } from './lib/content'
 import './styles/site.css'
@@ -38,11 +38,15 @@ function Shell() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <Header clear={route.clearHeader} title={pageLabel(path)} />
-      <main id="main" tabIndex={-1} key={path} className="outline-none">
-        {route.render()}
-      </main>
-      <Footer />
+      {/* .page is what changes on navigation (see pageLeave/pageEnter); the dock and WhatsApp stay put */}
+      <div className="page">
+        <Topbar clear={route.clearHeader} />
+        <main id="main" tabIndex={-1} key={path} className="outline-none">
+          {route.render()}
+        </main>
+        <Footer />
+      </div>
+      <Header title={pageLabel(path)} />
       <ContactBar pageName={route.title} />
     </>
   )

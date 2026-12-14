@@ -10,3 +10,6 @@ dist-ssr
 
 # source video supplied for the hero (34 MB); the site uses the encodes in public/video
 background_spectrum.mp4
+background_spectrum_4K_upscaled.mp4
+# source film for the Our plants section; the site uses public/video/plants-*.mp4
+Location_video.mp4

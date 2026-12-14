@@ -22,11 +22,27 @@ const MORE = [
   { to: '/faq', label: 'FAQ' },
 ]
 
-/**
- * After https://fluid.glass/: a slim top bar that scrolls away with the page (phone, logo, Get a quote),
- * and a dark dock fixed to the bottom of the screen that opens the menu above it.
- */
-export function Header({ clear, title }: { clear?: boolean; title: string }) {
+/** After https://fluid.glass/: a slim top bar that scrolls away (and changes page) with the page: phone, logo, Get a quote. */
+export function Topbar({ clear }: { clear?: boolean }) {
+  return (
+    <header className={`topbar ${clear ? 'topbar--clear' : ''}`}>
+      <div className="container topbar__inner">
+        <a className="topbar__phone" href={phoneHref}>
+          {settings.phone}
+        </a>
+        <Link to="/" className="topbar__logo" aria-label={`${settings.brand}, home`}>
+          <SpectrumLogo variant="header" />
+        </Link>
+        <Link to="/quote" className="topbar__quote">
+          Get a quote
+        </Link>
+      </div>
+    </header>
+  )
+}
+
+/** A dark dock fixed to the bottom of the screen that opens the menu above it. */
+export function Header({ title }: { title: string }) {
   const path = usePath()
   const [open, setOpen] = useState(false)
   const burger = useRef<HTMLButtonElement>(null)
@@ -53,20 +69,6 @@ export function Header({ clear, title }: { clear?: boolean; title: string }) {
 
   return (
     <>
-      <header className={`topbar ${clear ? 'topbar--clear' : ''}`}>
-        <div className="container topbar__inner">
-          <a className="topbar__phone" href={phoneHref}>
-            {settings.phone}
-          </a>
-          <Link to="/" className="topbar__logo" aria-label={`${settings.brand}, home`}>
-            <SpectrumLogo variant="header" />
-          </Link>
-          <Link to="/quote" className="topbar__quote">
-            Get a quote
-          </Link>
-        </div>
-      </header>
-
       {open && <div className="menu-scrim" onClick={() => setOpen(false)} />}
       {open && (
         <div ref={menu} className="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
