@@ -132,8 +132,8 @@ export function Home() {
                 style={{
                   ...pillPos(202, 576, 92, 40, 12),
                   backgroundColor: '#ffffff',
-                  color: '#0d1117',
-                  border: '1px solid #cfd6e0',
+                  color: '#0d223f',
+                  border: '1px solid #d3dce6',
                 }}
               >
                 CALL
@@ -145,7 +145,7 @@ export function Home() {
                 className="gl-pill"
                 style={{
                   ...pillPos(312, 576, 108, 40, 12),
-                  backgroundColor: '#0d1117',
+                  backgroundColor: '#0d223f',
                   color: '#ffffff',
                 }}
               >
@@ -162,8 +162,8 @@ export function Home() {
                 style={{
                   ...pillPos(1062, 775, 136, 52, 14),
                   backgroundColor: '#ffffff',
-                  color: '#0d1117',
-                  border: '1px solid #cfd6e0',
+                  color: '#0d223f',
+                  border: '1px solid #d3dce6',
                 }}
               >
                 WHATSAPP

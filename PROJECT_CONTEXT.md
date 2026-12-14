@@ -27,6 +27,12 @@ Last updated: 14 Dec 2026
 ## 2. Stack and commands
 
 - React 19, TypeScript, Vite 8 and Tailwind 4 (`@theme` tokens at the top of `src/styles/site.css`).
+- **Palette** (from the new logo, 14 Dec 2026):
+  - ink and night `#0d223f` (wordmark navy; text, footer, dark sections)
+  - accent `#1d4b87` (S-mark blue; buttons, links, focus), hover `#133a6b`
+  - teal `#22acae` (glass edge), used only on dark backgrounds: the process line
+  - paper `#f3f5f8`
+  - The 3D stage can't read CSS variables, so it repeats these values in `src/lib/stage-layout.ts`, `src/pages/home.tsx` and the shadow in `glass-stage.tsx`. Change them together.
 - GSAP (ScrollTrigger, Flip) drives page motion. **three.js** runs the 3D home stage. **Lenis** does smooth scroll on the home page, on desktop only.
 - `marked` renders article bodies.
 - There is no router library: `src/lib/router.tsx` is a small hand-written history router.
@@ -49,7 +55,7 @@ npm run preview   # http://localhost:4173; use trailing slashes (/glass/) or you
 | Prerender (SSG) | `src/entry-server.tsx` and `scripts/prerender.mjs` | Writes one `index.html` per path, plus `404.html`, `sitemap.xml` and `robots.txt`. Injects the static form HTML so Netlify can detect the forms. Adds LocalBusiness JSON-LD to `/` and `/contact`. |
 | Content | `content/**/*.json`, loaded in `src/lib/content.ts` | **Rule: never invent facts.** Leave an unknown value empty and the page hides that row. Staff edit content through Decap CMS at `/admin` (`public/admin/config.yml`, repo already set). |
 | Header, footer, contact bar | `src/components/layout.tsx` | `NAV` lists the nav items. The header has a "Catalogue" button (added in d66cec9). The contact bar shows Call, WhatsApp and Quote on phones. |
-| Logo | `src/components/spectrum-logo.tsx` | Uses the **new logo** (`new-logo.png` in the repo root, supplied 14 Dec 2026, white background). Two variants: `header` is `public/brand/logo-horizontal.{png,webp}` (mark beside the wordmark, transparent background; 44 px tall, 34 px on phones). `footer` is `spectrum-logo.{png,webp}` (the full stacked logo on a white tile, because its navy mark would vanish on the dark footer). `favicon.png`, `apple-touch-icon.png` and `mark-512.png` are made from the new mark. To regenerate them, cut the PNG again (crop, white → transparent); the script was a one-off in the session scratchpad. |
+| Logo | `src/components/spectrum-logo.tsx` | Uses `new-logo.png` (repo root, **transparent background**, supplied 14 Dec 2026). Two variants: `header` is `public/brand/logo-horizontal.{png,webp}` (mark beside the wordmark; 44 px tall, 34 px on phones). `footer` is `logo-on-dark.{png,webp}` (the stacked logo recoloured for the navy footer: navy S and wordmark turned white, panes see-through, teal slightly lifted; 180 px wide). `spectrum-logo.{png,webp}` (the full logo on white) is still used as the logo in the search-engine data. `favicon.png`, `apple-touch-icon.png` and `mark-512.png` are made from the mark. To regenerate them, crop the mark and wordmark bands; the script was a one-off in the session scratchpad. |
 | Forms | `src/components/forms.tsx` | Netlify Forms: quote (2-step, with upload), trade, visit, sample and download. Each has a honeypot plus lead fields (source page, landing page, UTM, referrer) from `src/lib/track.ts`. |
 | Analytics | `src/lib/track.ts` | Loads GA4 only when `gaId` is set. Events: `form_submit`, `whatsapp_tap`, `call_tap`, `download`. |
 | Motion helpers | `src/lib/motion.ts` | `useReveal`, `useGsap`, `useCountUp`. All respect reduced motion. |
@@ -122,9 +128,9 @@ Commit `8a8d756` ("redesign the website to 3d according to the examples") replac
 
 - `npm run build` passes and prerenders 66 pages.
 - **Branches:**
-  - `staging` is at `db15197`, pushed, and the working tree is clean.
+  - `staging` is at `31e0aae` (logo v1) and pushed. Logo v2, the palette change and the footer logo are **uncommitted**.
   - `main` is still at `000fe6b`. The live site has not changed since 11 Dec.
-  - `staging` is 2 commits ahead of `main`. Both are housekeeping only: the docs, plus removing the screen recording.
+  - `staging` is ahead of `main` with the docs, the logo and the palette. None of it is released to the live site yet.
 - The QA scripts from the first build are still in the old scratchpad, `C:/Users/01/AppData/Local/Temp/claude/s/253593624103/scratchpad/pup/` (`allpages.mjs`, `errs.mjs`, `b1test.mjs`). They will be lost on a reboot. The `PROGRESS.md` "Useful commands" section shows how to run them.
 
 ## 6. Open issues and tech debt
@@ -157,7 +163,9 @@ Commit `8a8d756` ("redesign the website to 3d according to the examples") replac
 
 | Date | Commit(s) | What changed |
 |---|---|---|
-| 14 Dec 2026 | (staging, see git log) | **New logo.** Replaced the hand-drawn SVG logo with the supplied `new-logo.png`. Covers the header lockup, the footer white tile, the favicon, the touch icon and the JSON-LD logo. The build passes (66 pages). Header and footer were checked in Edge at 1440 px and 390 px. |
+| 14 Dec 2026 | (staging, uncommitted) | **Footer logo.** Replaced the white tile, which looked odd, with `logo-on-dark`, a light recolour of the logo for the navy footer. Checked at 1440 px and 390 px. |
+| 14 Dec 2026 | (staging, uncommitted) | **Logo v2 and logo palette.** Swapped in the transparent `new-logo.png` and regenerated all brand assets. Recoloured the site from the logo: navy ink and night, logo-blue accent, teal on the process line, `theme-color`, and the 3D stage themes. Removed the unused `--color-glint`. The build passes (66 pages). Glass, home (desktop and phone), process and footer were checked in Edge with no console errors. |
+| 14 Dec 2026 | `31e0aae` (staging) | **New logo v1.** Replaced the hand-drawn SVG logo with the supplied `new-logo.png`. Covers the header lockup, the footer white tile, the favicon, the touch icon and the JSON-LD logo. The build passes (66 pages). Header and footer were checked in Edge at 1440 px and 390 px. |
 | 14 Dec 2026 | `db15197` (staging) | Committed `PROJECT_CONTEXT.md` and `STAGING_GUIDE.md`, and deleted the 5.5 MB screen recording `.mov`. Not merged to `main` yet. |
 | 14 Dec 2026 | `b429fd1` (staging) | **Staging is live.** The user created the `staging` branch on GitHub, set Netlify Branch previews to `staging` and pushed the first staging deploy. I verified that the staging URL returns 200 with the real site, publicly. The step-2 wording in `STAGING_GUIDE.md` was updated to match the new Netlify "Versions and previews" screen. |
 | 14 Dec 2026 | none | Compared `STAGING_GUIDE.md` with the other project's CLI-alias approach. Kept the git `staging` branch. Added: lock auto publishing (recommended), a CLI `--alias preview` option (not `staging`, to avoid a name clash), and the low-credit pause warning. |

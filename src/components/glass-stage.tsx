@@ -350,9 +350,9 @@ function createShadowTexture() {
   ctx.translate(256, 128)
   ctx.scale(1, 0.28)
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 240)
-  g.addColorStop(0, 'rgba(13, 17, 23, 0.42)')
-  g.addColorStop(0.55, 'rgba(13, 17, 23, 0.14)')
-  g.addColorStop(1, 'rgba(13, 17, 23, 0)')
+  g.addColorStop(0, 'rgba(13, 34, 63, 0.42)')
+  g.addColorStop(0.55, 'rgba(13, 34, 63, 0.14)')
+  g.addColorStop(1, 'rgba(13, 34, 63, 0)')
   ctx.fillStyle = g
   ctx.fillRect(-256, -512, 512, 1024)
   const tex = new THREE.CanvasTexture(c)

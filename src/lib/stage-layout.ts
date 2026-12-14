@@ -27,14 +27,14 @@ export const STAGE_THEMES: Record<StageId, StageTheme> = {
     id: 'CLEAR',
     word: 'CLEAR',
     bg: '#f3f5f8',
-    wordColor: '#006ae4',
-    copyColor: '#0d1117',
-    badgeFill: '#0d1117',
+    wordColor: '#1d4b87',
+    copyColor: '#0d223f',
+    badgeFill: '#0d223f',
     badgeText: '#ffffff',
     badgeLabel: '2.8×5M',
-    navColor: '#4a5361',
-    logoColor: '#0d1117',
-    pillBg: '#006ae4',
+    navColor: '#46566e',
+    logoColor: '#0d223f',
+    pillBg: '#1d4b87',
     pillText: '#ffffff',
     lines: ['Crystal clarity. Toughened safety.', 'Processed architectural glass made in Assam for Northeast India.'],
     // Subtle emerald-aqua float-glass edge absorption
@@ -45,15 +45,15 @@ export const STAGE_THEMES: Record<StageId, StageTheme> = {
   SOLAR: {
     id: 'SOLAR',
     word: 'SOLAR',
-    bg: '#dce8f8',
-    wordColor: '#0d1117',
-    copyColor: '#0d1117',
-    badgeFill: '#006ae4',
+    bg: '#dbe7ef',
+    wordColor: '#0d223f',
+    copyColor: '#0d223f',
+    badgeFill: '#1d4b87',
     badgeText: '#ffffff',
     badgeLabel: 'LOW-E',
-    navColor: '#1e2a3b',
-    logoColor: '#006ae4',
-    pillBg: '#0d1117',
+    navColor: '#1b3354',
+    logoColor: '#1d4b87',
+    pillBg: '#0d223f',
     pillText: '#ffffff',
     lines: ['Low-E coating. Solar control.', 'Double-glazed units that cut heat while keeping daylight crisp.'],
     // Cool sapphire solar-control absorption
@@ -65,10 +65,10 @@ export const STAGE_THEMES: Record<StageId, StageTheme> = {
 
 export const STAGE_COLORS = {
   stage: '#f3f5f8',
-  ink: '#0d1117',
-  accent: '#006ae4',
-  label: '#5c6675',
-  divider: '#d4dbe4',
+  ink: '#0d223f',
+  accent: '#1d4b87',
+  label: '#56667d',
+  divider: '#d3dce6',
 }
 
 export type Metrics = {
