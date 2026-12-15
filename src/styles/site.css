@@ -205,11 +205,9 @@
   .dock.is-open :is(.dock__mark, .dock__title) { opacity: 0; pointer-events: none; overflow: hidden; }
   .dock.is-open .dock__burger span:first-child { transform: rotate(45deg); }
   .dock.is-open .dock__burger span:last-child { transform: rotate(-45deg); }
-  /* phones: the centred dock ran into the WhatsApp button and long page names wrapped; here the dock
-     spans from the left gutter to just short of WhatsApp, so the two read as one bottom bar */
-  @media (max-width: 47.99rem) {
-    .dock { left: max(var(--gutter), env(safe-area-inset-left)); right: calc(max(var(--gutter), env(safe-area-inset-right)) + var(--cell) + 8px); translate: none; grid-template-columns: var(--cell) minmax(0, 1fr) var(--cell); }
-    .dock.is-open { left: 50%; right: auto; translate: -50% 0; grid-template-columns: 0 0 var(--cell); }
+  /* the smallest phones: a slightly narrower page-name column keeps the centred dock clear of WhatsApp */
+  @media (max-width: 22.49rem) {
+    .dock:not(.is-open) { grid-template-columns: var(--cell) minmax(min(calc(var(--u) * 17.6), 24vw), auto) var(--cell); }
   }
   /* while the menu is open the page behind it stays still on touch screens too */
   html.menu-open { overflow: hidden; }
