@@ -42,7 +42,7 @@
 .coll__item:nth-of-type(even) { margin-top: 48px; }
 .coll__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out); }
 .coll__item::after { content: ""; position: absolute; inset: 0; background: rgb(11 16 18 / 0.18); transition: background-color 0.5s var(--ease-out); }
-.coll__item span { position: relative; z-index: 1; padding: 12px; text-align: center; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.05; letter-spacing: -0.035em; }
+.coll__item span { position: relative; z-index: 1; padding: 12px; text-align: center; text-shadow: 0 1px 14px rgb(11 16 18 / 0.55); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.05; letter-spacing: -0.035em; }
 .coll__item:hover img { transform: scale(1.05); }
 .coll__item:hover::after { background: rgb(11 16 18 / 0.32); }
 @media (min-width: 64rem) {

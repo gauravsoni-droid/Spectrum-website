@@ -61,9 +61,11 @@ export function Header({ title }: { title: string }) {
     addEventListener('keydown', onKey)
     menu.current?.querySelector('a')?.focus()
     lenis?.stop()
+    document.documentElement.classList.add('menu-open')
     return () => {
       removeEventListener('keydown', onKey)
       lenis?.start()
+      document.documentElement.classList.remove('menu-open')
     }
   }, [open])
 

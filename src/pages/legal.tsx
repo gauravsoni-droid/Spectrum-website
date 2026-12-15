@@ -97,7 +97,7 @@ export function ImageCredits() {
                         <br />
                         <span className="muted">{r.file}</span>
                       </td>
-                      <td>
+                      <td data-label="Source">
                         {r.generated ? 'Generated detail image' : r.url ? <a className="link link--inline" href={r.url} target="_blank" rel="noopener">{r.author || r.source}</a> : r.author || r.source}
                         {!r.generated && r.author && r.source && <span className="muted">, {r.source}</span>}
                         {r.note && (
@@ -107,7 +107,7 @@ export function ImageCredits() {
                           </>
                         )}
                       </td>
-                      <td>{r.licence}</td>
+                      <td data-label="Licence">{r.licence}</td>
                     </tr>
                   ))}
                 </tbody>

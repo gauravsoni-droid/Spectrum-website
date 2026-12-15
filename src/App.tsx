@@ -46,7 +46,8 @@ function Shell() {
         </main>
         <Footer />
       </div>
-      <Header title={pageLabel(path)} />
+      {/* the 404 page is prerendered once for every unknown address, so its label cannot come from the path */}
+      <Header title={route === notFound ? 'Not found' : pageLabel(path)} />
       <ContactBar pageName={route.title} />
     </>
   )

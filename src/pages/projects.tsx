@@ -165,7 +165,7 @@ export function ProjectsPage() {
       {open && (
         <dialog ref={dialogRef} className="lightbox" aria-label={open.alt} onClose={() => setOpen(null)}>
           <div className="lightbox__bar">
-            <button type="button" className="menu-btn !inline-flex items-center" onClick={() => dialogRef.current?.close()} autoFocus>
+            <button type="button" className="btn btn--light" onClick={() => dialogRef.current?.close()} autoFocus>
               Close
             </button>
           </div>
