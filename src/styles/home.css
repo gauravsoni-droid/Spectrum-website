@@ -57,25 +57,32 @@
   .coll__item:nth-of-type(6) { grid-column: 10 / 13; grid-row: 3; margin-top: 0; }
 }
 
-/* plants, after Fluid's showroom: a tall dark section whose film grows to full screen and holds */
-.sr { position: relative; height: 180vh; background: var(--color-night); color: #fff; }
-.sr__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
-.sr__media { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
-.sr__media img, .sr__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* the map film is already dark: a lighter shade keeps its labels readable */
-.sr__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgb(11 16 18 / 0.5), rgb(11 16 18 / 0.15) 50%, rgb(11 16 18 / 0.4)); }
+/* plants, after Fluid's showroom. Phones: one screen, centred stack (heading, framed film, locations). */
+.sr { position: relative; background: var(--color-night); color: #fff; }
 .sr__top { position: relative; padding-top: 24px; }
 .sr__top::before { content: ""; display: block; height: 1px; margin-bottom: 20px; background: rgb(255 255 255 / 0.2); }
-.sr__copy { position: relative; align-self: center; display: grid; gap: 32px; }
+.sr__sticky { display: grid; align-content: center; min-height: calc(100svh - 64px); }
+.sr__copy { display: grid; justify-items: center; gap: 32px; padding-block: 40px 96px; text-align: center; }
+.sr__rule { display: none; }
+.sr__media { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; opacity: 0.7; }
+.sr__media img, .sr__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* iOS draws a play button over a video it won't autoplay (Low Power Mode); home.tsx then removes the video. */
+:is(.hh__media, .sr__media) video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 .sr h2 { max-width: 18ch; font-size: max(1.75rem, min(calc(var(--u) * 4), 7vw)); }
-.sr__side { display: grid; gap: 12px; justify-items: start; font-size: max(0.875rem, calc(var(--u) * 1.6)); }
+.sr__side { display: grid; gap: 12px; justify-items: center; font-size: max(0.875rem, calc(var(--u) * 1.6)); }
 .sr__side ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
 .sr__label { font-family: var(--font-label); font-size: calc(var(--u) * 1.2); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-@media (min-width: 48rem) {
-  .sr__copy { grid-template-columns: 1fr auto; align-items: start; }
+/* wide screens: two screens tall; the film fills the pinned screen behind the text and home.tsx grows it as you scroll */
+@media (min-width: 64rem) {
+  .sr { height: 200svh; }
+  .sr__sticky { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: hidden; }
+  .sr__copy { grid-template-columns: 1fr auto; align-items: start; justify-items: stretch; gap: 32px 48px; padding-block: 0; text-align: left; }
+  .sr__rule { display: block; grid-column: 1 / -1; position: relative; z-index: 1; height: 1px; background: rgb(255 255 255 / 0.2); }
+  .sr__media { position: absolute; inset: 0; z-index: 0; width: auto; aspect-ratio: auto; opacity: 0.3; transform-origin: 50% 50%; will-change: transform, opacity; }
+  .sr__head, .sr__side { position: relative; z-index: 1; }
   .sr__side { justify-items: end; text-align: right; }
 }
-@media (prefers-reduced-motion: reduce) { .sr { height: auto; } .sr__sticky { position: relative; min-height: 100svh; } }
+@media (min-width: 64rem) and (prefers-reduced-motion: reduce) { .sr { height: auto; } .sr__sticky { position: relative; } }
 
 /* applications, after Fluid's featured projects: one row each, the others dim on hover, a photo appears */
 .arows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--color-rule); }

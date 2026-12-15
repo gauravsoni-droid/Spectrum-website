@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { Link } from '../lib/router'
 import { applications, clients, families, familyHref, findProduct, projects, settings } from '../lib/content'
 import { gsap, reducedMotion, useGsap } from '../lib/motion'
@@ -8,7 +8,11 @@ import { QuoteSection } from '../components/quote-section'
 
 // The home page after https://fluid.glass/ (section by section), with Spectrum's own content.
 
-/** Video only on a fast connection and without reduced motion; everyone else keeps the still. */
+/**
+ * Video only on a fast connection and without reduced motion; everyone else keeps the still.
+ * The second value goes to play().catch: when the browser refuses to play (iOS Low Power Mode blocks
+ * even muted autoplay and draws a play button over the poster), the video is removed and the still stays.
+ */
 function useVideoOk() {
   const [ok, setOk] = useState(false)
   useEffect(() => {
@@ -16,7 +20,8 @@ function useVideoOk() {
     const slow = c && (c.saveData || (c.effectiveType && c.effectiveType !== '4g'))
     if (!slow && !reducedMotion()) setOk(true)
   }, [])
-  return ok
+  const blocked = useCallback((e: Error) => { if (e.name === 'NotAllowedError') setOk(false) }, [])
+  return [ok, blocked] as const
 }
 
 /** True once the element comes within a screen of the viewport, so below-the-fold video loads late. */
@@ -47,7 +52,10 @@ function Head({ label, id, title, children }: { label: string; id: string; title
 
 function Hero() {
   const ref = useRef<HTMLElement>(null)
-  const video = useVideoOk() && !!settings.heroVideo
+  const film = useRef<HTMLVideoElement>(null)
+  const [videoOk, blocked] = useVideoOk()
+  const video = videoOk && !!settings.heroVideo
+  useEffect(() => { if (video) film.current?.play().catch(blocked) }, [video, blocked])
   // Our own encode comes in three widths: phones take 960px, large or high-density screens 2560px.
   // A video uploaded in the CMS has no siblings and is used as it is.
   const [src, setSrc] = useState(settings.heroVideo)
@@ -64,7 +72,7 @@ function Hero() {
     <section ref={ref} className="hh on-night" aria-labelledby="hero-title">
       <div className="hh__media">
         <Img src={settings.heroImage} alt={settings.heroAlt} eager sizes="100vw" />
-        {video && <video src={src} poster={settings.heroImage} autoPlay muted loop playsInline aria-hidden="true" />}
+        {video && <video ref={film} src={src} poster={settings.heroImage} autoPlay muted loop playsInline aria-hidden="true" />}
       </div>
       <div className="container hh__title">
         <h1 id="hero-title">Safety glass for those who build the Northeast.</h1>
@@ -158,21 +166,36 @@ function Collection() {
 }
 
 /**
- * Fluid Glass's showroom banner, for our plants: the film grows from an inset frame to the full screen as it scrolls in.
+ * Fluid Glass's showroom banner, for our plants. On wide screens the section pins for one screen of scrolling while the
+ * film grows from 55% to full screen and dims from 70% to 30% (so the text over it stays readable), the two text
+ * columns ease out to the edges and a hairline draws across above them. Phones get Fluid's simple stack instead:
+ * heading, film in a frame, locations.
  * The film flies from a map of Assam down to a plant, so it starts again from the map each time the section comes into view.
  */
 function Plants() {
   const ref = useRef<HTMLElement>(null)
   const film = useRef<HTMLVideoElement>(null)
   const near = useNear(ref)
-  const video = useVideoOk()
+  const [video, blocked] = useVideoOk()
   const [src, setSrc] = useState('/video/plants-1920.mp4')
   useEffect(() => {
     if (innerWidth < 768) setSrc('/video/plants-960.mp4')
   }, [])
-  useGsap(ref, (el) => {
-    gsap.fromTo(el.querySelector('.sr__media'), { scale: 0.55 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top top', scrub: true } })
-  })
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reducedMotion()) return
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 64rem)', () => {
+      const shift = () => 6.5 * Math.min(16, Math.max(10, innerWidth * 0.00625)) // 6.5 × --u, as on Fluid
+      gsap
+        .timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el.querySelector('.sr__sticky'), start: 'top top', end: '+=100%', scrub: true, invalidateOnRefresh: true } })
+        .fromTo(el.querySelector('.sr__media'), { scale: 0.55, opacity: 0.7 }, { scale: 1, opacity: 0.3 }, 0)
+        .fromTo(el.querySelector('.sr__head'), { x: shift }, { x: 0 }, 0)
+        .fromTo(el.querySelector('.sr__side'), { x: () => -shift() }, { x: 0 }, 0)
+        .fromTo(el.querySelector('.sr__rule'), { scaleX: 0 }, { scaleX: 1 }, 0)
+    })
+    return () => mm.revert()
+  }, [])
   useEffect(() => {
     const el = ref.current
     if (!el || !video) return
@@ -181,24 +204,27 @@ function Plants() {
       if (!v) return
       if (e.isIntersecting) {
         v.currentTime = 0
-        v.play().catch(() => {})
+        v.play().catch(blocked)
       } else v.pause()
     }, { threshold: 0.25 })
     io.observe(el)
     return () => io.disconnect()
-  }, [video, near])
+  }, [video, near, blocked])
   return (
     <section ref={ref} className="sr on-night" aria-labelledby="plants-title">
+      <div className="container sr__top">
+        <p className="eyebrow">Our plants</p>
+      </div>
       <div className="sr__sticky">
-        <div className="sr__media">
-          <Img src="/images/plants-map.webp" alt="" sizes="100vw" />
-          {video && near && <video ref={film} src={src} poster="/images/plants-map.webp" muted loop playsInline preload="auto" aria-hidden="true" />}
-        </div>
-        <div className="container sr__top">
-          <p className="eyebrow">Our plants</p>
-        </div>
         <div className="container sr__copy">
-          <h2 id="plants-title">Two plants in Assam, close to the sites we supply.</h2>
+          <div className="sr__rule" />
+          <div className="sr__head">
+            <h2 id="plants-title">Two plants in Assam, close to the sites we supply.</h2>
+          </div>
+          <div className="sr__media">
+            <Img src="/images/plants-map.webp" alt="" sizes="100vw" />
+            {video && near && <video ref={film} src={src} poster="/images/plants-map.webp" muted loop playsInline preload="auto" aria-hidden="true" />}
+          </div>
           <div className="sr__side">
             <p className="sr__label">Locations</p>
             <ul>

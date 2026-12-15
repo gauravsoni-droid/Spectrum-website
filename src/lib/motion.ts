@@ -122,6 +122,10 @@ export function useFluidMotion(dep: unknown) {
         const d = Number(el.dataset.speed) * 100
         gsap.fromTo(el, { yPercent: -d }, { yPercent: d, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
       })
+      // Fluid's footer: its contents come in at half speed (from -50%), so the page seems to slide away off a footer
+      // lying beneath it, and to be pulled back down over it when scrolling up
+      const foot = document.querySelector('.page .footer')
+      if (foot) gsap.fromTo(foot.querySelector('.footer__reveal'), { yPercent: -50 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: foot, start: 'top bottom', end: 'bottom bottom', scrub: true } })
     })
     // Late images change the page height; measure again once they have settled.
     const t = setTimeout(() => ScrollTrigger.refresh(), 800)
