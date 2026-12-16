@@ -56,14 +56,9 @@ function Hero() {
   const [videoOk, blocked] = useVideoOk()
   const video = videoOk && !!settings.heroVideo
   useEffect(() => { if (video) film.current?.play().catch(blocked) }, [video, blocked])
-  // Our own encode comes in three widths: phones take 960px, large or high-density screens 2560px.
-  // A video uploaded in the CMS has no siblings and is used as it is.
-  const [src, setSrc] = useState(settings.heroVideo)
-  useEffect(() => {
-    const px = innerWidth * devicePixelRatio
-    if (innerWidth < 768) setSrc(settings.heroVideo.replace('-1920.mp4', '-960.mp4'))
-    else if (px > 2200) setSrc(settings.heroVideo.replace('-1920.mp4', '-2560.mp4'))
-  }, [])
+  // Portrait screens (phones, upright tablets) get the 9:16 cut. `video` is only true after hydration, so reading
+  // the window here is safe, and the landscape file is never fetched first.
+  const portrait = video && matchMedia('(orientation: portrait)').matches && !!settings.heroVideoPortrait
   useGsap(ref, (el) => {
     gsap.to(el.querySelector('.hh__media'), { yPercent: 28, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
   })
@@ -71,8 +66,11 @@ function Hero() {
   return (
     <section ref={ref} className="hh on-night" aria-labelledby="hero-title">
       <div className="hh__media">
-        <Img src={settings.heroImage} alt={settings.heroAlt} eager sizes="100vw" />
-        {video && <video ref={film} src={src} poster={settings.heroImage} autoPlay muted loop playsInline aria-hidden="true" />}
+        <picture>
+          {settings.heroImagePortrait && <source media="(orientation: portrait)" srcSet={settings.heroImagePortrait} />}
+          <Img src={settings.heroImage} alt={settings.heroAlt} eager sizes="100vw" />
+        </picture>
+        {video && <video ref={film} src={portrait ? settings.heroVideoPortrait : settings.heroVideo} poster={portrait ? settings.heroImagePortrait : settings.heroImage} autoPlay muted loop playsInline aria-hidden="true" />}
       </div>
       <div className="container hh__title">
         <h1 id="hero-title">Safety glass for those who build the Northeast.</h1>

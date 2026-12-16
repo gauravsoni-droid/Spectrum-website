@@ -8,8 +8,10 @@
   "replyTime": "",
   "gaId": "",
   "heroImage": "/images/hero-video.webp",
-  "heroVideo": "/video/hero-1920.mp4",
-  "heroAlt": "A glass curtain-wall facade at dusk",
+  "heroVideo": "/video/hero-landscape.mp4",
+  "heroImagePortrait": "/images/hero-portrait.webp",
+  "heroVideoPortrait": "/video/hero-portrait.mp4",
+  "heroAlt": "Glass sheets on a processing line in a glass factory",
   "matrixName": "Matrix Aluminium",
   "matrixLogo": "",
   "plants": [

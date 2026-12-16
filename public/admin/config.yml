@@ -32,7 +32,9 @@ collections:
           - { name: gaId, label: "Google Analytics ID (G-XXXXXXX)", widget: string, required: false }
           - { name: heroImage, label: Home page photo, widget: image }
           - { name: heroAlt, label: Home page photo description, widget: string }
-          - { name: heroVideo, label: "Home page video (muted loop, under 3 MB, MP4)", widget: file, required: false }
+          - { name: heroVideo, label: "Home page video, landscape (muted loop, under 3 MB, MP4)", widget: file, required: false }
+          - { name: heroImagePortrait, label: "Home page photo for phones (portrait; first frame of the phone video)", widget: image, required: false }
+          - { name: heroVideoPortrait, label: "Home page video for phones, portrait 9:16 (muted loop, under 3 MB, MP4)", widget: file, required: false }
           - { name: matrixName, label: Aluminium brand name, widget: string }
           - { name: matrixLogo, label: Aluminium brand logo, widget: image, required: false }
           - name: plants
