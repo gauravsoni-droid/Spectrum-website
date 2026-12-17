@@ -4,7 +4,7 @@
 
 | | Production (main site) | Staging (branch deploy) |
 |---|---|---|
-| URL | https://spectrum-website-1nhz.netlify.app | https://staging--spectrum-website-1nhz.netlify.app |
+| URL | https://www.spectrumsafetyglass.com (also https://spectrum-website-1nhz.netlify.app) | https://staging--spectrum-website-1nhz.netlify.app |
 | Git branch | `main` | `staging` |
 | Cost per deploy | **15 credits** for each successful deploy | **0 credits** |
 
@@ -142,7 +142,7 @@ netlify deploy --dir dist --alias preview    # → https://preview--spectrum-web
     - Point the CMS at `staging` instead, then merge into `main` when you release. That costs fewer credits, but content edits wait for a release.
 - **Search engines:** Netlify adds a `noindex` header to old branch deploys, but **not to the newest deploy of each branch**, so the staging URL itself could be indexed. Our pages carry a canonical link to the production domain (`siteUrl` in `content/settings.json`), so search engines should credit the main site rather than staging. Don't share the staging link publicly.
 - **Forms:** the Netlify forms also work on the staging URL, and test entries may appear next to real ones in the Netlify Forms list. Test on staging with an obviously fake name, then delete those entries.
-- **Custom domain later:** once `www.spectrumsafetyglass.com` is connected, you can give staging a friendlier address, `staging.spectrumsafetyglass.com`. Go to **Domain management → Branch subdomains → New subdomain**. The branch must already have deployed once, and the domain must use Netlify DNS. ([branch subdomains](https://docs.netlify.com/manage/domains/manage-domains/manage-domains-for-branch-deploys/))
+- **Custom domain:** `www.spectrumsafetyglass.com` has been connected since 17 Dec 2026. Staging keeps its `netlify.app` address. A friendlier one, `staging.spectrumsafetyglass.com` (**Domain management → Branch subdomains → New subdomain**), needs the domain to use Netlify DNS, and ours uses Namecheap's. Switching would mean recreating every DNS record in Netlify, email included. ([branch subdomains](https://docs.netlify.com/manage/domains/manage-domains/manage-domains-for-branch-deploys/))
 
 ## Quick reference
 

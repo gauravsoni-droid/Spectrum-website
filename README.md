@@ -2,6 +2,8 @@
 
 Marketing site for Spectrum Safety Glass (a brand of Neo Bharat Industries LLP), built to the client brief *Spectrum Safety Glass website brief* (10 Dec 2026).
 
+**Live site:** https://www.spectrumsafetyglass.com (hosted on Netlify, domain and DNS at Namecheap). For the staging site and how to release, see `STAGING_GUIDE.md`.
+
 React, TypeScript, Vite, Tailwind CSS and GSAP. Every page is prerendered to static HTML at build time, so pages load with their content, title and description already in place. Content lives in JSON files that staff edit through **Decap CMS** at `/admin`.
 
 ## Run it
@@ -34,7 +36,7 @@ A fact that is not confirmed is left empty in the content files, and the page le
 
 ## Content system (Decap CMS)
 
-Staff sign in at `https://<site>/admin`, edit, and press Publish. Each change is committed to the Git repository, and Netlify rebuilds the site, live in about two minutes. They can:
+Staff sign in at `https://www.spectrumsafetyglass.com/admin`, edit, and press Publish. Each change is committed to the Git repository, and Netlify rebuilds the site, live in about two minutes. They can:
 - add, hide or rename a product or a whole family (the "Hide from the site" switch)
 - add projects, articles and downloads
 - change phone numbers, addresses, the hero photo or video, and the Matrix Aluminium logo
@@ -119,4 +121,4 @@ The brief keeps a visualiser, Assamese and Hindi versions, and order tracking ou
 - Licensed photographs, or approval to buy them, and a hero video.
 - Project photos and names that can be published.
 - Client logos (with permission) and social links.
-- The domain, and legal review of the privacy policy and terms. 
+- Legal review of the privacy policy and terms. 
