@@ -250,7 +250,7 @@ function Applications() {
         <Head label="Where our glass goes" id="apps-title" title="Each part of a building asks something different of its glass.">
           <p>
             <Link to="/applications" className="btn btn--primary">
-              All applications
+              Click here for all applications
             </Link>
           </p>
         </Head>

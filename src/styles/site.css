@@ -153,9 +153,9 @@
   .btn:not(:has(svg))::before, .link::before { content: "↳" / ""; font-family: var(--font-sans); font-size: 1.1em; line-height: 1; transform: translateY(-0.08em); }
   .link::before { display: inline-block; margin-right: 0.5em; }
   .btn:active { transform: translateY(1px); }
-  /* never wider than its column: on narrow phones a long label wraps inside the button instead of pushing the page sideways */
+  /* never wider than its column: on narrow phones a long label wraps inside the button instead of pushing the page sideways; wrapped lines sit left, beside the arrow (single-line labels stay centred) */
   .btn { max-width: 100%; }
-  @media (max-width: 30rem) { .btn { white-space: normal; text-align: center; line-height: 1.3; padding-block: 10px; } }
+  @media (max-width: 30rem) { .btn { white-space: normal; text-align: left; line-height: 1.3; padding-block: 10px; } }
   .btn--primary { background: #0b1012; color: var(--color-accent-ink); }
   .btn--primary:hover { background: var(--color-accent); }
   .btn--ghost { border-color: currentColor; color: inherit; background: transparent; }
