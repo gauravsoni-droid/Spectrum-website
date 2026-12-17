@@ -1,19 +1,10 @@
 import { Link } from '../lib/router'
 import { aluminium, findProduct, phoneHref, productHref, settings, whatsappHref, type AluminiumSystem } from '../lib/content'
-import { Img, PageIntro, PhoneIcon, WhatsAppIcon } from '../components/ui'
+import { Img, MatrixMark, PageIntro, PhoneIcon, WhatsAppIcon } from '../components/ui'
 import { EnquiryForm, nameAndPhone } from '../components/forms'
 import { QuoteSection } from '../components/quote-section'
 import { FrameDrawing } from '../components/frame-drawing'
 import '../styles/sections.css'
-
-/** The Matrix Aluminium mark: the logo file once it is set in the content system, the name until then. */
-function MatrixMark() {
-  return settings.matrixLogo ? (
-    <img src={settings.matrixLogo} alt={settings.matrixName} className="h-12 w-auto" />
-  ) : (
-    <p className="text-2xl uppercase tracking-[0.02em]" style={{ fontFamily: 'var(--font-display)' }}>{settings.matrixName}</p>
-  )
-}
 
 const visitFields = [
   ...nameAndPhone,
@@ -85,9 +76,7 @@ export function AluminiumIndex() {
   const pageName = `${settings.matrixName} doors, windows and facades`
   return (
     <>
-      <PageIntro crumbs={[{ label: 'Aluminium systems' }]} title="Aluminium doors, windows and facades" lead={`${settings.matrixName} is our sister brand. Its frames are glazed with our own glass, so one group supplies the whole opening.`}>
-        <MatrixMark />
-      </PageIntro>
+      <PageIntro crumbs={[{ label: 'Aluminium systems' }]} mark={<MatrixMark />} title="Aluminium doors, windows and facades" lead={`${settings.matrixName} is our sister brand. Its frames are glazed with our own glass, so one group supplies the whole opening.`} />
       <section className="pb-16 md:pb-24">
         <div className="container">
           <ul className="grid-cards list-none p-0 m-0" data-stagger>
@@ -124,7 +113,7 @@ export function AluminiumPage({ system }: { system: AluminiumSystem }) {
   const glass = system.glass.map(findProduct).filter((p) => p !== undefined)
   return (
     <>
-      <PageIntro crumbs={[{ label: 'Aluminium systems', to: '/aluminium' }, { label: system.name }]} title={`${settings.matrixName} ${system.name.toLowerCase()}`} lead={system.summary} />
+      <PageIntro crumbs={[{ label: 'Aluminium systems', to: '/aluminium' }, { label: system.name }]} mark={<MatrixMark />} title={system.name} lead={system.summary} />
       <section className="pb-16 md:pb-24">
         <div className="container">
           <div className="wide-media">

@@ -146,6 +146,9 @@ export function ProjectsPage() {
                 <button type="button" onClick={(e) => zoom(i, e.currentTarget.querySelector('img')!)} aria-label={`View larger: ${i.alt}`}>
                   <Img src={i.image} alt={i.alt} sizes="(min-width: 64rem) 400px, 100vw" />
                 </button>
+                <span className="g-card__hint" aria-hidden="true">
+                  Click here to view larger
+                </span>
                 <p>
                   {i.href ? (
                     <Link to={i.href} className="link">

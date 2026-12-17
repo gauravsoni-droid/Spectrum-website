@@ -7,18 +7,19 @@
 .fd-pane { fill: color-mix(in oklab, var(--color-accent) 9%, transparent); stroke-width: 2; }
 
 /* service area map */
-.smap { border: 1px solid var(--color-rule); background: var(--color-paper-2); border-radius: var(--radius); padding: clamp(12px, 3vw, 32px); }
-.smap svg { width: 100%; height: auto; }
-.smap-region { stroke-width: 70; stroke-linejoin: round; opacity: 0.16; }
-.smap-region--0 { fill: var(--color-accent); stroke: var(--color-accent); }
-.smap-region--1 { fill: var(--color-accent-deep); stroke: var(--color-accent-deep); opacity: 0.1; }
-.smap-city circle { fill: var(--color-ink); }
-.smap text { font-size: 44px; fill: var(--color-ink); font-family: var(--font-sans); }
-.smap-pin path { fill: var(--color-accent); }
-.smap-pin__dot { fill: var(--color-paper); }
-.smap-pin__label { font-weight: 600; }
-@media (min-width: 64rem) { .smap text { font-size: 30px; } }
-@media (min-width: 64rem) { .split--map { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.smap { border: 1px solid var(--color-rule); background: #d4d8dc; border-radius: var(--radius); overflow: hidden; }
+.smap svg { display: block; width: 100%; height: auto; }
+/* labels sit on a halo of the land colour, as on a road map */
+.smap text { font-size: 38px; fill: #4d4f51; font-family: var(--font-sans); paint-order: stroke; stroke: #f5f5f4; stroke-width: 7px; stroke-linejoin: round; }
+.smap-area { font-family: var(--font-label); font-size: 26px; letter-spacing: 0.16em; text-transform: uppercase; fill: #9c9d9e; stroke: none; }
+.smap-city circle { fill: #fff; stroke: #6d6f71; stroke-width: 3.5; }
+.smap-pin path { fill: var(--color-accent); stroke: #fff; stroke-width: 3; }
+.smap-pin__dot { fill: #fff; stroke: none; }
+.smap .smap-pin__label { font-weight: 600; fill: var(--color-ink); }
+/* region names only where there is room for them */
+@media (max-width: 47.99rem) { .smap-area { display: none; } }
+@media (min-width: 64rem) { .smap text { font-size: 28px; } .smap .smap-area { font-size: 19px; } }
+@media (min-width: 64rem) { .split.split--map { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 
 /* plain text tiles that link somewhere */
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
@@ -53,6 +54,7 @@
 .g-card button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--color-paper-3); border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; cursor: zoom-in; }
 .g-card button img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s var(--ease-out); }
 .g-card button:hover img { transform: scale(1.03); }
+.g-card__hint { margin-top: -6px; font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-2); }
 .g-card p { font-size: var(--text-small); color: var(--color-ink-2); }
 .g-card strong { color: var(--color-ink); font-family: var(--font-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
 .lightbox { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-night); color: var(--color-on-night); }

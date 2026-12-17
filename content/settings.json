@@ -13,7 +13,7 @@
   "heroVideoPortrait": "/video/hero-portrait.mp4",
   "heroAlt": "Glass sheets on a processing line in a glass factory",
   "matrixName": "Matrix Aluminium",
-  "matrixLogo": "",
+  "matrixLogo": "/brand/matrix-logo.webp",
   "plants": [
     {
       "slug": "sonai",

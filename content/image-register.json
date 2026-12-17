@@ -329,6 +329,16 @@
       "url": "",
       "generated": false,
       "note": "Frame from background_spectrum.mp4, the home page video supplied by Spectrum. Confirm the video's source and licence before launch."
+    },
+    {
+      "file": "/images/ne-map.svg",
+      "subject": "Grey base map of Northeast India and its neighbours, behind the service area map",
+      "source": "Natural Earth",
+      "author": "Natural Earth",
+      "licence": "Public domain",
+      "url": "https://www.naturalearthdata.com/",
+      "generated": false,
+      "note": "Drawn by scripts/build-map.mjs from Natural Earth 1:10m data (India's point of view for borders). No credit required."
     }
   ]
 }

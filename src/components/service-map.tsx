@@ -2,33 +2,43 @@ import { useRef } from 'react'
 import { cities, settings } from '../lib/content'
 import { gsap, useGsap } from '../lib/motion'
 
-// Service area map, projected from real coordinates (equirectangular, corrected for latitude).
-// The two plant pins drop in, then the region each plant serves fades in around it. Once, about 1s.
+// Service area map: a grey base map (public/images/ne-map.svg, built from Natural Earth by
+// scripts/build-map.mjs) with the plants and cities on top, projected from real coordinates
+// (equirectangular, corrected for latitude). LON, LAT and W must match scripts/build-map.mjs.
+// The two plant pins drop in, then the cities fade in. Once, about 1s.
 
-const LON = [88.2, 95.6]
-const LAT = [22.9, 28.2]
+const LON = [88.0, 96.0]
+const LAT = [22.6, 28.4]
 const W = 1000
 const H = Math.round((W * (LAT[1] - LAT[0])) / ((LON[1] - LON[0]) * Math.cos((25.5 * Math.PI) / 180)))
 const px = (lon: number, lat: number): [number, number] => [((lon - LON[0]) / (LON[1] - LON[0])) * W, ((LAT[1] - lat) / (LAT[1] - LAT[0])) * H]
 
-/** Convex hull (monotone chain) of a handful of points. */
-function hull(pts: [number, number][]) {
-  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1])
-  const cross = (o: number[], a: number[], b: number[]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-  const half = (list: [number, number][]) => {
-    const out: [number, number][] = []
-    for (const q of list) {
-      while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop()
-      out.push(q)
-    }
-    out.pop()
-    return out
-  }
-  return [...half(p), ...half([...p].reverse())]
-}
+/** Where a label sits against its dot, when the default (right) would collide or leave the frame. */
+const SIDE: Record<string, 'l' | 'b'> = { silchar: 'b', dibrugarh: 'l', agartala: 'l', pathsala: 'l', sonai: 'l' }
 
-/** Labels that would collide with a neighbour sit on the left of their dot. */
-const LEFT = new Set(['silchar', 'dimapur', 'pathsala'])
+/** Region names, placed by hand clear of the city labels. */
+const AREAS: [string, number, number][] = [
+  ['Arunachal Pradesh', 93.3, 27.9],
+  ['Assam', 93.0, 26.45],
+  ['Meghalaya', 90.7, 25.5],
+  ['Nagaland', 94.5, 26.25],
+  ['Manipur', 93.8, 24.4],
+  ['Mizoram', 92.75, 23.1],
+  ['Tripura', 91.7, 23.45],
+  ['Sikkim', 88.55, 27.85],
+  ['Bhutan', 90.4, 27.45],
+  ['Bangladesh', 90.3, 24.0],
+  ['Myanmar', 95.15, 24.0],
+]
+
+function Label({ x, y, side, gap, className, children }: { x: number; y: number; side?: 'l' | 'b'; gap: number; className?: string; children: string }) {
+  if (side === 'b') return <text x={x} y={y + gap + 26} textAnchor="middle" className={className}>{children}</text>
+  return (
+    <text x={side === 'l' ? x - gap : x + gap} y={y + 10} textAnchor={side === 'l' ? 'end' : 'start'} className={className}>
+      {children}
+    </text>
+  )
+}
 
 export function ServiceMap() {
   const ref = useRef<HTMLDivElement>(null)
@@ -36,42 +46,45 @@ export function ServiceMap() {
   useGsap(ref, (el) => {
     const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 75%', once: true } })
     tl.from(el.querySelectorAll('.smap-pin'), { y: -40, opacity: 0, duration: 0.45, ease: 'power3.out', stagger: 0.12 })
-      .from(el.querySelectorAll('.smap-region'), { opacity: 0, duration: 0.45, ease: 'power2.out' }, '>-0.05')
+      .from(el.querySelectorAll('.smap-city'), { opacity: 0, duration: 0.45, ease: 'power2.out', stagger: 0.03 }, '>-0.05')
   })
 
   const summary = settings.plants.map((p) => `${p.name} serves ${p.serves.join(', ')}`).join('. ')
 
   return (
     <div ref={ref} className="smap">
-      <svg viewBox={`-40 -20 ${W + 80} ${H + 40}`} role="img" aria-label={`Service area map. ${summary}.`}>
-        {settings.plants.map((p, i) => {
-          const pts = [px(p.lon, p.lat), ...cities.filter((c) => c.plant === p.slug).map((c) => px(c.lon, c.lat))]
-          return <polygon key={p.slug} className={`smap-region smap-region--${i}`} points={hull(pts).map((q) => q.join(',')).join(' ')} />
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Service area map. ${summary}.`}>
+        <image href="/images/ne-map.svg" width={W} height={H} />
+        {AREAS.map(([name, lon, lat]) => {
+          const [x, y] = px(lon, lat)
+          return (
+            <text key={name} x={x} y={y} textAnchor="middle" className="smap-area">
+              {name}
+            </text>
+          )
         })}
         {cities
           .filter((c) => !settings.plants.some((p) => Math.abs(p.lat - c.lat) < 0.05 && Math.abs(p.lon - c.lon) < 0.05))
           .map((c) => {
             const [x, y] = px(c.lon, c.lat)
-            const left = LEFT.has(c.slug)
             return (
               <g key={c.slug} className="smap-city">
                 <circle cx={x} cy={y} r={7} />
-                <text x={left ? x - 16 : x + 16} y={y + 10} textAnchor={left ? 'end' : 'start'}>
+                <Label x={x} y={y} side={SIDE[c.slug]} gap={16}>
                   {c.name}
-                </text>
+                </Label>
               </g>
             )
           })}
         {settings.plants.map((p) => {
           const [x, y] = px(p.lon, p.lat)
-          const left = LEFT.has(p.slug)
           return (
             <g key={p.slug} className="smap-pin">
               <path d={`M${x} ${y} l-14 -30 a16 16 0 1 1 28 0 z`} />
               <circle cx={x} cy={y - 38} r={6} className="smap-pin__dot" />
-              <text x={left ? x - 26 : x + 26} y={y - 28} textAnchor={left ? 'end' : 'start'} className="smap-pin__label">
+              <Label x={x} y={y - 38} side={SIDE[p.slug]} gap={26} className="smap-pin__label">
                 {p.name}
-              </text>
+              </Label>
             </g>
           )
         })}

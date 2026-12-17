@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 import { Link } from '../lib/router'
 import { applications, clients, families, familyHref, findProduct, projects, settings } from '../lib/content'
 import { gsap, reducedMotion, useGsap } from '../lib/motion'
-import { Img } from '../components/ui'
+import { Img, MatrixMark } from '../components/ui'
 import { Process } from '../components/process'
 import { QuoteSection } from '../components/quote-section'
 
@@ -316,6 +316,7 @@ function Aluminium() {
     <section className="section" aria-labelledby="alu-title">
       <div className="container">
         <Head label={settings.matrixName} id="alu-title" title="Aluminium doors, windows and facades.">
+          <MatrixMark />
           <p className="muted max-w-[46ch]">
             Our sister brand makes sliding and casement windows, sliding, hinged and slim-profile doors, partitions, curtain walling and shopfronts, glazed with our own glass.
           </p>

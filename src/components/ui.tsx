@@ -1,6 +1,17 @@
 import type { ReactNode } from 'react'
 import { Link } from '../lib/router'
-import { families, familyHref, type Family } from '../lib/content'
+import { families, familyHref, settings, type Family } from '../lib/content'
+
+/** The Matrix Aluminium logo on its ink tile, or the name until a logo is set in the content system. */
+export function MatrixMark() {
+  return settings.matrixLogo ? (
+    <span className="matrix-mark">
+      <img src={settings.matrixLogo} alt={settings.matrixName} width={960} height={235} />
+    </span>
+  ) : (
+    <p className="text-2xl uppercase tracking-[0.02em]">{settings.matrixName}</p>
+  )
+}
 
 /** Netlify's image service resizes and compresses uploads from the content system on the live site. */
 const resized = (src: string, w: number) => `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}&fm=webp&q=78`
@@ -59,7 +70,7 @@ export const Check = ({ draw }: { draw?: boolean }) => (
 type Crumb = { label: string; to?: string }
 
 /** The opening block of an inner page: breadcrumbs, the page heading, one sentence, optional actions. */
-export function PageIntro({ crumbs, title, lead, children }: { crumbs?: Crumb[]; title: string; lead?: string; children?: ReactNode }) {
+export function PageIntro({ crumbs, mark, title, lead, children }: { crumbs?: Crumb[]; mark?: ReactNode; title: string; lead?: string; children?: ReactNode }) {
   return (
     <section className="page-top pb-12 md:pb-16">
       <div className="container intro">
@@ -75,6 +86,7 @@ export function PageIntro({ crumbs, title, lead, children }: { crumbs?: Crumb[];
             </ol>
           </nav>
         )}
+        {mark}
         <h1 className="max-w-[20ch]" style={{ fontSize: 'clamp(2.5rem, 4.8vw, 4rem)' }}>
           {title}
         </h1>

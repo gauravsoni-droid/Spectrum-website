@@ -171,6 +171,9 @@ export function Header({ title }: { title: string }) {
           <span />
           <span />
         </button>
+        <span className="dock__hint" aria-hidden="true">
+          Click here
+        </span>
         <button className="dock__swap dock__close" aria-label="Close menu" inert={mode !== 'open'} onClick={close}>
           <span />
         </button>
