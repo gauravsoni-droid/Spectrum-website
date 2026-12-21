@@ -1,8 +1,21 @@
 # Home page redesign: plan of action
 
-> Source: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026) and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s).
-> Still missing: **`spectrum-homepage-prototype-standalone.html`**, which the handover says to copy from. Phase 1 and part of phase 2 can start without it; phase 3 can't.
+> Sources, all in the repo root: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026), the prototype **`spectrum-homepage-prototype-standalone.html`** (copy markup, CSS and script from it), and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s, gitignored; to view it, pull frames with the ffmpeg in `C:/Users/01/AppData/Local/Temp/claude/s/665333147817/scratchpad/ffpkg/imageio_ffmpeg/binaries/`).
 > Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
+
+## Status (21 Dec 2026): next session starts at phase 2c
+
+| Phase | State | Commit on `staging` |
+|---|---|---|
+| 1 Fixes (nothing waits for a scroll, alt text) | Done | `750d5e6` |
+| 2a Switch, offices, meeting places, appointment form, quote pre-fill | Done | `4932965` |
+| 2b Footer | Done, not committed yet | (B2) |
+| **2c Palette, Matrix tokens, Syncopate** | **Next** | (B3) |
+| 3 Home rebuild, bands C1 to C5 | To do | |
+| 4 Final checks | To do | |
+| 5 Real material from the owner | Waiting on the owner | |
+
+Working rules: the user commits (Claude never does); after each phase, build, check in the browser, update this file and `PROJECT_CONTEXT.md`, and give the user a commit message.
 
 ## Decisions (agreed with the user, 21 Dec 2026)
 
@@ -29,14 +42,14 @@
 
 ## Phase 0: preparation (now)
 
-- [ ] Get the prototype HTML from the client (blocker for phases 2c and 3). The zip of eleven separate clips is useful but optional, because the joined video covers them all.
-- [ ] When it arrives, save it as `docs/redesign/prototype.html`. Open it once with reduced motion off and once with it on (the owner's computer has it on).
+- [x] Get the prototype HTML from the client. Received 21 Dec 2026; it stays in the repo root as `spectrum-homepage-prototype-standalone.html`. The zip of eleven separate clips is optional, because the joined video covers them all.
+- [ ] Open the prototype once with reduced motion off and once with it on (the owner's computer has it on).
 - [ ] Matrix logo: check whether `Matrix-Aluminium-Metallic-Logo.png` has a real transparent background (the earlier logos had a noisy one). Trim it and export `public/brand/matrix-logo-dark.webp` for dark grounds.
 - [ ] Tell the client: the silver logo's tagline says "Doors • Windows • Facades", but the handover lists four ranges, including Interiors.
 
 ## Phase 1: fixes on the current site (no prototype needed) → commit A on `staging`
 
-> **Done 21 Dec 2026, waiting for the user to commit.** What was done: `useReveal` in `motion.ts` now uses `.in` plus keyframes (`fade-up`, `rise`, `draw-x` in `site.css`); headings split into words (`.w > span`) and get their plain text back after rising; `useFluidMotion` keeps only the parallax and the footer; `useCountUp` (unused) is gone; `pageLeave` strips `.in` from the page copy so the keyframes don't replay. The line drawings (`frame-drawing.tsx`) and map pins (`service-map.tsx`) use `immediateRender: false`, so they stay visible until their trigger fires. The scrubbed process line and build-up labels were left as they are, because they follow the scroll position rather than waiting for it. 4 alt texts filled in; the remaining 6 empty ones are decorative on purpose (logos inside named links, `aria-hidden` pictures). Netlify badge: dropped (user, 21 Dec).
+> **Done and committed: `750d5e6` (21 Dec 2026).** What was done: `useReveal` in `motion.ts` now uses `.in` plus keyframes (`fade-up`, `rise`, `draw-x` in `site.css`); headings split into words (`.w > span`) and get their plain text back after rising; `useFluidMotion` keeps only the parallax and the footer; `useCountUp` (unused) is gone; `pageLeave` strips `.in` from the page copy so the keyframes don't replay. The line drawings (`frame-drawing.tsx`) and map pins (`service-map.tsx`) use `immediateRender: false`, so they stay visible until their trigger fires. The scrubbed process line and build-up labels were left as they are, because they follow the scroll position rather than waiting for it. 4 alt texts filled in; the remaining 6 empty ones are decorative on purpose (logos inside named links, `aria-hidden` pictures). Netlify badge: dropped (user, 21 Dec).
 >
 > **Checked against the prototype (21 Dec, file now in the repo root):** same observer (threshold 0, `.in` once), same keyframes and timings (fade-up 26 px 0.95 s; words rise 115 % over 1 s, 42 ms apart; `.clip` wipe 1.15 s with a 1.1 settle), same easing (`--ease-reveal` = the prototype's `--ease`), same word clip padding, and the same `--d` delay variable (staggers now set `--d`). `.rv` and `.clip` work as in the prototype, so its markup can be pasted as is. Deliberate differences: (1) we also split every text-only `h1`/`h2` on inner pages, not only `[data-split]`; (2) the word spans are removed after the rise (the prototype keeps them with `aria-label` and `aria-hidden`), which keeps React's DOM clean and screen readers reading plain text; (3) the word index variable is `--wi`, because `--i` is already used by the menu and build-up. **Still for phase 3:** the prototype's reduced-motion model (`html:not(.motion-ok)` turns off all animations, and the Play button adds `motion-ok` and starts the reveals), in place of our global reduced-motion rule.
 
@@ -54,14 +67,22 @@
 
 **2a. No prototype needed**
 
-> **Done 21 Dec 2026, waiting for the user to commit (commit B1).** Switch: `Topbar` in `layout.tsx`, styles `.houses-switch` in `site.css` (colours follow `--tb-fg`/`--tb-bg`, so it works on the light bar and over the dark hero); on phones (≤ 40rem) it takes a full row and `--header-h` is 112 px. New content: `settings.offices` (used in the JSON-LD now, the footer in 2b) and `settings.meetingPlaces` (the handover's list, verbatim), both in the CMS. `appointmentFields()` in `forms.tsx` is the shared appointment form (aluminium page now, home in phase 3); the place stays in the old `location` field so Netlify's columns don't change; date is optional, as in the prototype. Contact's "Book a visit" (plant visits) keeps its plants-only list. Quote pre-fill: `/quote?product=…&family=<slug>`, shown as "Asking about: …"; a named product makes the family choice optional. **Open question for phase 2b:** the prototype footer also lists "Aizawl · Agartala · Imphal" under Offices, which isn't in the handover text or our content.
+> **Done and committed: `4932965` (21 Dec 2026).** Switch: `Topbar` in `layout.tsx`, styles `.houses-switch` in `site.css` (colours follow `--tb-fg`/`--tb-bg`, so it works on the light bar and over the dark hero); on phones (≤ 40rem) it takes a full row and `--header-h` is 112 px. New content: `settings.offices` (used in the JSON-LD now, the footer in 2b) and `settings.meetingPlaces` (the handover's list, verbatim), both in the CMS. `appointmentFields()` in `forms.tsx` is the shared appointment form (aluminium page now, home in phase 3); the place stays in the old `location` field so Netlify's columns don't change; date is optional, as in the prototype. Contact's "Book a visit" (plant visits) keeps its plants-only list. Quote pre-fill: `/quote?product=…&family=<slug>`, shown as "Asking about: …"; a named product makes the family choice optional. The prototype footer's "Aizawl · Agartala · Imphal" under Offices: **leave them out** (user, 21 Dec 2026).
 1. **Brand switch** in `Topbar` (`layout.tsx`): two links, Glass → `/glass/` and Aluminium → `/aluminium/`, with the current one marked by `aria-current`. Check the phone top bar (logo left, quote right) at 320 to 400 px; the switch may need to drop to the menu below a width.
 2. **Offices in content:** add the corporate office (Beltola, Guwahati 781028) and the Silchar outlet to `content/settings.json`, as a list next to `plants`, and to the CMS (`public/admin/config.yml`). Add the office to the LocalBusiness JSON-LD.
 3. **Appointment form (`visit`)**: add "Where to meet" as a required choice, in this order: Corporate office, Beltola, Guwahati 781028 · Silchar outlet, Assam · Pathsala plant, near Guwahati · Sonai plant, near Silchar · At my site. Add it to `FORMS.visit` so Netlify detects the field. Rules: name required, phone at least 10 digits (the existing check), a place chosen.
 4. **Quote form pre-fill:** `?product=…` fills the product field, for the "Ask about…" buttons.
 
 **2b. Footer** (layout from the prototype's `.foot`)
-5. Replace the photo footer on every page. Keep phone and email as selectable text (build rule 8). Remove `.footer__reveal`, the footer part of `useFluidMotion`, the dock's `end` mode and "back to top", and `facade-dusk.webp` if nothing else uses it.
+
+> **Done (21 Dec 2026), waiting for the user to commit.** `Footer()` in `layout.tsx` is now the prototype's `.foot` (classes `.foot`, `.foot__cols`, `.foot__word`, `.foot__base`, `.foot__spacer` in `site.css`): Plants (`settings.plants[].place`), Offices (`settings.offices`, shown as "name: place", so "Silchar outlet: Silchar, Assam"), Contact (phone and email as `tel:`/`mailto:` links), the big "Spectrum", then ©, social, image credits, privacy, terms. Column headings are `h2` in mono capitals (12 px, the site's minimum) instead of the prototype's `h4`, so the heading order doesn't skip. Differences from the prototype: our night `#212325` until 2c; the word gets `max(1.25rem, 0.17em)` below it because Geist's "p" descender crossed the hairline; the bottom padding clears the dock and its "click here" tag. Removed: the photo footer and its CSS, the footer reveal in `useFluidMotion`, the dock's `end` mode and back-to-top button (the dock state is now a plain `open` boolean), `SpectrumLogo variant="footer"` with `.footer-logo` and `public/brand/logo-on-dark.{png,webp}`, `facade-dusk.webp` and `-800` with their register entry. Checked: build (66 pages) and type check; 7 pages at 1440, 900, 390 and 320 px: no sideways scroll, one column at 900 px, base row above the dock, dock stays closed at the end of the page, no console errors; menu open, Escape (focus returns to the menu button) and close button work.
+
+5. Replace the photo footer on every page with the prototype's near-black footer. Keep phone and email as selectable text (build rule 8).
+   - **Prototype:** markup at `<footer class="foot">` (about line 1449 of the prototype file), CSS `.foot`, `.foot-cols`, `.foot h4`, `.foot p`, `.foot-word`, `.foot-base` (lines 671 to 676; one column below 900 px at line 709). Three columns, **Plants** / **Offices** / **Contact**, then the large "Spectrum" word, then a base row with © Neo Bharat Industries LLP.
+   - **Content:** plants from `settings.plants` (`place`), offices from `settings.offices` (Corporate office: Beltola, Guwahati 781028; Silchar outlet), phone and email from settings. **Leave out** "Aizawl · Agartala · Imphal" (user's decision), the prototype-only line "Prototype. Drawn artwork stands in…" and its "Replay the intro" button. Keep our social and legal links (privacy, terms, image credits) in the base row.
+   - **Current code to replace:** `Footer()` in `src/components/layout.tsx` (about line 217; its photo uses `/images/facade-dusk.webp`); the `.footer…` rules in `src/styles/site.css` (from about line 412, plus `.footer` in the focus rule at about line 116, `.footer-logo` and the coarse-pointer `.footer__base` rule); the footer reveal in `useFluidMotion` (`src/lib/motion.ts`); `SpectrumLogo variant="footer"` if nothing else uses it.
+   - **Also remove:** the dock's `end` mode and "back to top" in `Header()` (`layout.tsx`), which opened the menu over the old photo footer; `facade-dusk.webp` and its `-800` copy, plus its `image-register.json` entry (about line 324), if no other page uses it.
+   - Check: every page at 1440, 390 and 320 px; the footer columns collapse to one at 900 px; no sideways scroll; the dock no longer opens by itself at the end of a page.
 
 **2c. Needs the prototype's `:root` values**
 6. **Palette:** set the accent to glass green in the `@theme` tokens; add the Matrix tokens (graphite, metal, champagne) and the Syncopate font link. Check focus rings and link contrast (WCAG AA) on paper and on near-black. Update `theme-color`.

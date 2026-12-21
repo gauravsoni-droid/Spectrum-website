@@ -113,7 +113,7 @@
   button { cursor: pointer; }
   button, input, select, textarea { font: inherit; color: inherit; font-family: var(--font-sans); }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-  .on-night :focus-visible, .section--night :focus-visible, .footer :focus-visible { outline-color: var(--color-on-night); }
+  .on-night :focus-visible, .section--night :focus-visible { outline-color: var(--color-on-night); }
   ::selection { background: color-mix(in oklab, var(--color-accent) 24%, transparent); }
   table { border-collapse: collapse; }
   [hidden] { display: none !important; }
@@ -222,7 +222,7 @@
 
   /* the dock, after fluid.glass: a dark bar fixed to the bottom centre (mark, page name, menu).
      Opening the menu narrows its background to one square around the centre button (0.6s, Fluid's power3.inOut):
-     the title slides up out of it, the mark and burger fade towards the middle, and close (or, at the end of the page, back to top) rises in. */
+     the title slides up out of it, the mark and burger fade towards the middle, and close rises in. */
   .dock { --cell: calc(var(--u) * 5); --t: 0.6s var(--ease-io); position: fixed; left: 50%; bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom)); z-index: 62; translate: -50% 0; isolation: isolate; display: grid; grid-template-columns: var(--cell) minmax(min(calc(var(--u) * 17.6), 30vw), auto) var(--cell); align-items: center; height: var(--cell); color: #fff; }
   .dock__bg { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100%; translate: -50% 0; background: rgb(33 35 37 / 0.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.5); transition: width var(--t), background-color var(--t); }
   .dock__mark, .dock__burger { display: grid; place-items: center; width: var(--cell); height: var(--cell); transition: opacity 0.3s var(--ease-io), translate var(--t); }
@@ -233,12 +233,11 @@
   .dock__burger span { position: absolute; left: calc(var(--u) * 1.5); right: calc(var(--u) * 1.5); height: 1px; background: currentColor; transition: transform 0.4s var(--ease-out); }
   .dock__burger span:first-child { transform: translateY(-4px); }
   .dock__burger span:last-child { transform: translateY(4px); }
-  /* close and back to top share the centre square; each rises in from below its own edge */
+  /* close takes the centre square, rising in from below its edge */
   .dock__swap { position: absolute; top: 0; left: 50%; width: var(--cell); height: var(--cell); margin-left: calc(var(--cell) / -2); padding: 0; overflow: hidden; background: none; border: 0; color: inherit; }
   .dock__swap > span { position: absolute; inset: 0; display: grid; place-items: center; translate: 0 100%; transition: translate var(--t); }
   .dock__close > span::before, .dock__close > span::after { content: ""; position: absolute; left: calc(var(--u) * 1.6); right: calc(var(--u) * 1.6); top: 50%; height: 1px; background: currentColor; rotate: 45deg; }
   .dock__close > span::after { rotate: -45deg; }
-  .dock__top > span { font-size: calc(var(--u) * 1.8); line-height: 1; }
   .dock :focus-visible { outline-color: #fff; outline-offset: -4px; }
   /* "click here" tag over the menu button (client request): a speech bubble whose notch points at the lines; the lines nudge twice on load */
   .dock__hint { position: absolute; bottom: calc(100% + 10px); right: calc(var(--cell) / 2); translate: 50% 0; padding: 3px 7px; white-space: nowrap; background: rgb(33 35 37 / 0.9); color: #fff; font-family: var(--font-label); font-size: max(0.75rem, calc(var(--u) * 1.05)); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; transform-origin: 50% calc(100% + 6px); transition: opacity 0.4s var(--ease-io) 0.35s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s; }
@@ -255,7 +254,7 @@
   .dock:not([data-mode="closed"]) :is(.dock__mark, .dock__burger) { opacity: 0; pointer-events: none; }
   .dock:not([data-mode="closed"]) .dock__mark { translate: calc(var(--u) * 10) 0; }
   .dock:not([data-mode="closed"]) .dock__burger { translate: calc(var(--u) * -10) 0; }
-  .dock[data-mode="open"] .dock__close > span, .dock[data-mode="end"] .dock__top > span { translate: 0 0; }
+  .dock[data-mode="open"] .dock__close > span { translate: 0 0; }
   /* the smallest phones: a slightly narrower page-name column keeps the centred dock clear of WhatsApp */
   @media (max-width: 22.49rem) {
     .dock { grid-template-columns: var(--cell) minmax(min(calc(var(--u) * 17.6), 24vw), auto) var(--cell); }
@@ -407,36 +406,24 @@
   .prose a { color: var(--color-accent); }
   .notice { padding: 16px 20px; border: 1px solid var(--color-rule); background: var(--color-paper-2); border-radius: 0; }
 
-  /* footer after fluid.glass: one screen of photograph, the mark at the top, the name set very large at the foot.
-     The links are in the menu, which opens over the footer at the end of the page. */
-  .footer { position: relative; overflow: hidden; isolation: isolate; background: var(--color-night); color: #fff; font-size: var(--text-small); }
-  .footer__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-  .footer__reveal { position: relative; isolation: isolate; }
-  .footer__media img { width: 100%; height: 100%; object-fit: cover; }
-  .footer__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(11 16 18 / 0.55), rgb(11 16 18 / 0.2) 45%, rgb(11 16 18 / 0.7)); }
-  .footer__inner { display: grid; grid-template-rows: 1fr auto auto; gap: 24px; min-height: 100svh; padding-block: 32px calc(80px + env(safe-area-inset-bottom)); }
-  .footer__top { display: grid; justify-items: center; align-content: start; gap: 12px; text-align: center; }
-  .footer__mark { margin-bottom: 8px; }
-  .footer__contact, .footer__plants { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 20px; margin: 0; }
-  .footer__contact a { display: inline-block; padding-block: 4px; }
-  .footer__plants { color: rgb(255 255 255 / 0.75); }
-  .footer__plants span + span:not(:nth-child(2))::before { content: "·" / ""; margin-right: 20px; }
-  .footer__label { font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  /* phones: one plant per line under the label, close enough together to stay clear of the menu when it opens over the footer */
-  @media (max-width: 40rem) { .footer__top { gap: 6px; } .footer__mark { margin-bottom: 4px; } .footer__plants { flex-direction: column; gap: 2px; } .footer__plants span + span:not(:nth-child(2))::before { content: none; } }
-  .footer__mark img { width: 40px; height: 40px; }
-  .footer__word { margin: 0 0 -0.12em; font-size: clamp(4.5rem, 21vw, 20rem); line-height: 0.8; letter-spacing: -0.06em; text-align: center; color: rgb(255 255 255 / 0.22); white-space: nowrap; user-select: none; }
-  .footer__base { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  .footer__spacer { flex: 1; }
-  /* phones: the owner on one line, the legal links centred under it */
-  @media (max-width: 40rem) { .footer__base { justify-content: center; } .footer__spacer { flex-basis: 100%; } }
-  .footer a { text-decoration: none; color: #fff; }
-  .footer a:hover { text-decoration: underline; }
-  .footer__base a { display: inline-block; padding-block: 5px; }
+  /* footer from the client prototype (.foot): three columns, the name set very large, a base row on a hairline.
+     The bottom padding keeps the base row clear of the fixed dock and its "click here" tag. */
+  .foot { background: var(--color-night); color: var(--color-on-night-2); overflow: hidden; padding-block: clamp(3rem, 6vw, 5rem) calc(var(--dock-gap) * 2 + var(--u) * 5 + 2.5rem + env(safe-area-inset-bottom)); }
+  .foot__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .foot h2 { margin: 0 0 0.9rem; font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.13em; text-transform: uppercase; line-height: 1.4; color: var(--color-on-night); }
+  .foot p { margin: 0; font-size: 0.95rem; line-height: 1.75; }
+  .foot p > * { display: block; width: fit-content; }
+  .foot a { color: inherit; text-decoration: none; }
+  .foot a:hover { color: var(--color-on-night); text-decoration: underline; }
+  .foot .foot__word { margin: clamp(2.5rem, 6vw, 4.5rem) 0 max(1.25rem, 0.17em) -0.05em; font-weight: 300; font-size: clamp(4.5rem, 21vw, 17rem); line-height: 0.8; letter-spacing: -0.05em; color: rgb(243 240 236 / 0.16); white-space: nowrap; user-select: none; }
+  .foot__base { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-top: 1.1rem; border-top: 1px solid var(--hairline-night); font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .foot__base a { display: inline-block; padding-block: 5px; }
+  .foot__spacer { flex: 1; }
+  @media (max-width: 56.25rem) { .foot__cols { grid-template-columns: 1fr; } }
+  /* phones: the owner on one line, the legal links under it */
+  @media (max-width: 40rem) { .foot__spacer { flex-basis: 100%; } .foot__base { gap: 0 1.5rem; } }
   /* touch screens: 44px rows, so neighbouring links are easy to tell apart under a thumb */
-  @media (pointer: coarse) { .footer__base a { padding-block: 11px; } .footer__base { gap: 0 24px; } }
-  .footer-logo { display: block; width: 180px; }
-  .footer-logo img { display: block; width: 100%; height: auto; }
+  @media (pointer: coarse) { .foot__base a { padding-block: 11px; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

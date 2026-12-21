@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, usePath } from '../lib/router'
 import { phoneHref, settings, whatsappHref } from '../lib/content'
 import { lenis } from '../lib/motion'
-import { Img, WhatsAppIcon } from './ui'
+import { WhatsAppIcon } from './ui'
 import { SpectrumLogo } from './spectrum-logo'
 
 export const NAV = [
@@ -36,7 +36,7 @@ export function Topbar({ clear }: { clear?: boolean }) {
           {settings.phone}
         </a>
         <Link to="/" className="topbar__logo" aria-label={`${settings.brand}, home`}>
-          <SpectrumLogo variant="header" />
+          <SpectrumLogo />
         </Link>
         <div className="topbar__end">
           <nav className="houses-switch" aria-label="Brands">
@@ -59,41 +59,21 @@ export function Topbar({ clear }: { clear?: boolean }) {
 
 /**
  * After https://fluid.glass/: a dark dock fixed to the bottom of the screen that opens the menu above it.
- * 'open' is the menu opened from the dock (modal: the page is held still behind a scrim).
- * 'end' is Fluid's footer state: when the scroll comes to rest at the very end of the page the menu opens on its own
- * over the footer, the dock shows "back to top", and scrolling away closes it again. The page stays usable.
+ * Open, the menu is modal: the page is held still behind a scrim.
  */
 export function Header({ title }: { title: string }) {
   const path = usePath()
-  const [mode, setMode] = useState<'closed' | 'open' | 'end'>('closed')
-  const open = mode !== 'closed'
-  const modal = mode === 'open'
+  const [open, setOpen] = useState(false)
   const burger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
   const refocus = useRef(false)
   const isOn = (to: string) => path === to || path.startsWith(to + '/')
-  const close = () =>
-    setMode((m) => {
-      if (m === 'open') refocus.current = true
-      return 'closed'
-    })
+  const close = () => {
+    refocus.current = true
+    setOpen(false)
+  }
 
-  useEffect(() => setMode('closed'), [path])
-
-  useEffect(() => {
-    let t = 0
-    const onScroll = () => {
-      clearTimeout(t)
-      const end = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2
-      if (end) t = window.setTimeout(() => setMode((m) => (m === 'closed' ? 'end' : m)), 150)
-      else setMode((m) => (m === 'end' ? 'closed' : m))
-    }
-    addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      removeEventListener('scroll', onScroll)
-      clearTimeout(t)
-    }
-  }, [])
+  useEffect(() => setOpen(false), [path])
 
   useEffect(() => {
     if (!open) return
@@ -103,7 +83,7 @@ export function Header({ title }: { title: string }) {
   }, [open])
 
   useEffect(() => {
-    if (!modal) return
+    if (!open) return
     menu.current?.querySelector('a')?.focus()
     lenis?.stop()
     document.documentElement.classList.add('menu-open')
@@ -114,10 +94,7 @@ export function Header({ title }: { title: string }) {
       if (refocus.current) burger.current?.focus()
       refocus.current = false
     }
-  }, [modal])
-
-  // scrolling away from the end closes the menu
-  const toTop = () => (lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }))
+  }, [open])
 
   // every link rises in turn, Fluid's 0.02s apart
   let i = 0
@@ -125,8 +102,8 @@ export function Header({ title }: { title: string }) {
 
   return (
     <>
-      <div className={`menu-scrim ${modal ? 'is-on' : ''}`} onClick={close} aria-hidden="true" />
-      <div ref={menu} className="menu" id="menu" data-open={open || undefined} role="dialog" aria-modal={modal} aria-label="Menu" inert={!open}>
+      <div className={`menu-scrim ${open ? 'is-on' : ''}`} onClick={close} aria-hidden="true" />
+      <div ref={menu} className="menu" id="menu" data-open={open || undefined} role="dialog" aria-modal={open} aria-label="Menu" inert={!open}>
         <span className="menu__bg" aria-hidden="true" />
         <div className="menu__inner" data-lenis-prevent>
           <p className="menu__label menu__fade">Menu</p>
@@ -175,7 +152,7 @@ export function Header({ title }: { title: string }) {
         </div>
       </div>
 
-      <div className="dock" data-mode={mode}>
+      <div className="dock" data-mode={open ? 'open' : 'closed'}>
         <span className="dock__bg" aria-hidden="true" />
         <Link to="/" className="dock__mark" aria-label={`${settings.brand}, home`} inert={open}>
           <img src="/brand/mark-on-dark.png" alt="" width={22} height={22} />
@@ -183,18 +160,15 @@ export function Header({ title }: { title: string }) {
         <span className="dock__title" aria-hidden="true">
           <span>{title}</span>
         </span>
-        <button ref={burger} className="dock__burger" aria-expanded={open} aria-controls="menu" aria-label="Menu" inert={open} onClick={() => setMode('open')}>
+        <button ref={burger} className="dock__burger" aria-expanded={open} aria-controls="menu" aria-label="Menu" inert={open} onClick={() => setOpen(true)}>
           <span />
           <span />
         </button>
         <span className="dock__hint" aria-hidden="true">
           Click here
         </span>
-        <button className="dock__swap dock__close" aria-label="Close menu" inert={mode !== 'open'} onClick={close}>
+        <button className="dock__swap dock__close" aria-label="Close menu" inert={!open} onClick={close}>
           <span />
-        </button>
-        <button className="dock__swap dock__top" aria-label="Back to top" inert={mode !== 'end'} onClick={toTop}>
-          <span>↑</span>
         </button>
       </div>
     </>
@@ -211,53 +185,56 @@ export function ContactBar({ pageName }: { pageName: string }) {
 }
 
 /**
- * After Fluid Glass: one screen of photograph with the mark at the top and the brand name set very large at the foot.
- * The links live in the menu, which opens over the footer at the end of every page (see Header).
+ * The client prototype's footer (.foot): plants, offices and contact in three columns, the name set very large,
+ * then ©, social and legal links. Phone and email stay as text (links, so a tap calls or writes).
  */
 export function Footer() {
   return (
-    <footer className="footer on-night">
-      <div className="footer__reveal">
-        <div className="footer__media" aria-hidden="true">
-          <Img src="/images/facade-dusk.webp" alt="" sizes="100vw" />
-        </div>
-        <div className="container footer__inner">
-          <div className="footer__top">
-            <Link to="/" aria-label={`${settings.brand}, home`} className="footer__mark">
-              <img src="/brand/mark-on-dark.png" alt="" width={40} height={40} />
-            </Link>
-            {/* name, phone and plant towns on every page, for local search and for visitors looking for a number */}
-            <p className="footer__contact">
-              <a href={phoneHref}>{settings.phone}</a>
-              <a href={whatsappHref('Footer')} target="_blank" rel="noopener">
-                WhatsApp
-              </a>
-              <a href={`mailto:${settings.email}`}>{settings.email}</a>
-            </p>
-            <p className="footer__plants">
-              <span className="footer__label">Plants</span>
+    <footer className="foot on-night">
+      <div className="container">
+        <div className="foot__cols">
+          <div>
+            <h2>Plants</h2>
+            <p>
               {settings.plants.map((p) => (
-                <span key={p.slug}>{p.address || p.place}</span>
+                <span key={p.slug}>{p.place}</span>
               ))}
             </p>
           </div>
-          <p className="footer__word" aria-hidden="true">
-            Spectrum
-          </p>
-          <div className="footer__base">
-            <span>
-              © {new Date().getFullYear()}, {settings.owner}
-            </span>
-            {settings.social.map((s) => (
-              <a key={s.url} href={s.url} target="_blank" rel="noopener">
-                {s.label}
-              </a>
-            ))}
-            <span className="footer__spacer" />
-            <Link to="/image-credits">Image credits</Link>
-            <Link to="/privacy">Privacy policy</Link>
-            <Link to="/terms">Terms</Link>
+          <div>
+            <h2>Offices</h2>
+            <p>
+              {settings.offices.map((o) => (
+                <span key={o.name}>
+                  {o.name}: {o.place}
+                </span>
+              ))}
+            </p>
           </div>
+          <div>
+            <h2>Contact</h2>
+            <p>
+              <a href={phoneHref}>{settings.phone}</a>
+              <a href={`mailto:${settings.email}`}>{settings.email}</a>
+            </p>
+          </div>
+        </div>
+        <p className="foot__word" aria-hidden="true">
+          Spectrum
+        </p>
+        <div className="foot__base">
+          <span>
+            © {new Date().getFullYear()}, {settings.owner}
+          </span>
+          {settings.social.map((s) => (
+            <a key={s.url} href={s.url} target="_blank" rel="noopener">
+              {s.label}
+            </a>
+          ))}
+          <span className="foot__spacer" />
+          <Link to="/image-credits">Image credits</Link>
+          <Link to="/privacy">Privacy policy</Link>
+          <Link to="/terms">Terms</Link>
         </div>
       </div>
     </footer>
