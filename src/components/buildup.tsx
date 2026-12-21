@@ -2,9 +2,10 @@ import { useRef } from 'react'
 import type { Layer } from '../lib/content'
 import { gsap, useGsap } from '../lib/motion'
 
-// The exploded build-up: the unit separates into its labelled layers as you scroll, then closes again.
-// The markup is the exploded, labelled view, which is what people with reduced motion or no
-// scripts see. Only transform and opacity move; the sticky stage never takes over scrolling.
+// The exploded build-up: when it comes into view, the closed unit separates once into its labelled layers.
+// The markup is the exploded, labelled view, which is the resting state and what people with reduced
+// motion or no scripts see. (It used to be pinned and scrubbed over two screens of scroll, which left
+// phones with an almost empty page; it now plays on its own, like the home page's stages.)
 
 const SPREAD = 0.2 // gap between exploded layers, as a share of the stage width
 const CLOSED = 0.028 // gap when the unit is closed
@@ -39,17 +40,13 @@ export function BuildUp({ layers, name }: { layers: Layer[]; name: string }) {
     // Closed, the stack sits in the middle of the space the exploded view takes.
     const closed = (i: number) => w() * (i * CLOSED + ((n - 1) * (SPREAD - CLOSED)) / 2)
     const open = (i: number) => w() * i * SPREAD
-    // Hide labels while the unit is closed; they appear once the layers separate.
-    gsap.set(labels, { opacity: 0, x: -8 })
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: el, start: 'top 65%', end: 'bottom 85%', scrub: 0.5, invalidateOnRefresh: true },
-      defaults: { ease: 'power2.out' },
-    })
-    tl.fromTo(items, { y: (i) => closed(i) }, { y: (i) => open(i), duration: 1 }, 0)
-      .fromTo(labels, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.05 }, 0.65)
-      .to({}, { duration: 0.6 })
-      .to(labels, { opacity: 0, x: -8, duration: 0.25 }, 1.9)
-      .to(items, { y: (i) => closed(i), duration: 1, ease: 'power2.inOut' }, 1.9)
+    // Nothing is hidden before it plays (immediateRender off): the closed state is set only when it starts.
+    gsap
+      .timeline({ scrollTrigger: { trigger: el, start: 'top 80%', once: true }, defaults: { ease: 'power2.out', immediateRender: false } })
+      .set(items, { y: (i) => closed(i) }, 0)
+      .set(labels, { opacity: 0, x: -8 }, 0)
+      .to(items, { y: (i) => open(i), duration: 1.2, ease: 'power2.inOut' }, 0.3)
+      .to(labels, { opacity: 1, x: 0, duration: 0.4, stagger: 0.08 }, 1.1)
   })
 
   return (

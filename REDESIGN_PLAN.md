@@ -3,7 +3,7 @@
 > Sources, all in the repo root: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026), the prototype **`spectrum-homepage-prototype-standalone.html`** (copy markup, CSS and script from it), and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s, gitignored; to view it, pull frames with the ffmpeg in `C:/Users/01/AppData/Local/Temp/claude/s/665333147817/scratchpad/ffpkg/imageio_ffmpeg/binaries/`).
 > Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
 
-## Status (21 Dec 2026): phase 3 done (C5 waiting for the user to commit), next is phase 4
+## Status (21 Dec 2026): phase 4 done (all checks pass; docs waiting for the user to commit), next is phase 5 when the owner sends material
 
 | Phase | State | Commit on `staging` |
 |---|---|---|
@@ -11,8 +11,8 @@
 | 2a Switch, offices, meeting places, appointment form, quote pre-fill | Done | `4932965` |
 | 2b Footer | Done | `5fcd63c` |
 | 2c Palette, Matrix tokens, Syncopate | Done | `ca737ce` |
-| **3 Home rebuild, bands C1 to C5** | **C1 to C4 committed; C5 done, not committed yet** | C1 `cf4c627`, C2 `f637a54`, C3 and C4 together `6e1f7c7`, (C5) |
-| **4 Final checks** | **Next** | |
+| 3 Home rebuild, bands C1 to C5 | Done | C1 `cf4c627`, C2 `f637a54`, C3 and C4 together `6e1f7c7`, C5 `4c7ccd1` |
+| **4 Final checks** | **Done; then the user's mobile review (below): not committed yet** | (D) |
 | 5 Real material from the owner | Waiting on the owner | |
 
 Working rules: the user commits (Claude never does); after each phase, build, check in the browser, update this file and `PROJECT_CONTEXT.md`, and give the user a commit message.
@@ -127,7 +127,7 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 > - **Dressing room:** in its own `overflow-x: auto` box with a 760 px minimum width (scrolls sideways below that), focusable so a keyboard can scroll it, `role="img"` with the prototype's label.
 > - Checked in headless Edge: build and type check (66 pages; home chunk 15 KB gzipped); 1440, 1000 (two-column cards), 900, 400, 390, 320 px: no page sideways scroll, no console errors, links as above, Syncopate on the headings; reduced motion: still, finished shopfront shown, Play starts the loops.
 
-> **C5 done (21 Dec 2026), waiting for the user to commit.**
+> **C5 done and committed: `4c7ccd1` (21 Dec 2026).**
 > - **Appointment form:** CSS only, `.home #visit` in `home.css` (prototype lines 657 to 668): fields are bare with one underline (ink-3, ink and a 1px shadow on focus, the error red when invalid), labels in mono capitals at 12px (prototype 10px), 1.6rem × 1.5rem gaps, a 5.5rem textarea, the select keeps the site's drawn arrow at the right edge, and the button is the prototype's ink button with a paper wipe on hover. `forms.tsx` is unchanged, so every other form on the site keeps the boxed fields, and validation, Netlify fields and the thank-you message are the same. Below 40rem the fields stack (the prototype stacks below 560px).
 > - **Brand panels (user's request, 21 Dec):** the Spectrum panel shows the top bar's logo (`/brand/logo-horizontal.webp`, alt "Spectrum Safety Glass") instead of the words, matching the Matrix logo opposite (same width rule; the two logos have nearly the same proportions). Both logos now load straight away instead of lazily: a screenshot from the user showed the Matrix logo as a broken image with its alt text, which is what a lazy image looks like before it loads (the file itself is fine and committed). On phones both drawings sit at 25 % behind the logos.
 > - Checked in headless Edge: build and type check (66 pages); 1440, 900, 390, 320 px: both logos load, no sideways scroll, no console errors; an empty submit marks name, phone and place; the Contact page's form still has boxed fields.
@@ -162,6 +162,17 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 
 ## Phase 4: final checks → commit D on `staging`
 
+> **Done (21 Dec 2026). Everything passed; no code changed.** Checked with headless Edge (`puppeteer-core`); the scripts are in the session scratchpad (`p4all.cjs`, `p4home.cjs`, `p4net.cjs`, `p4ref.cjs` in `C:/Users/01/AppData/Local/Temp/claude/s/417656304159/scratchpad/`) and will be lost on a reboot.
+> - **Build:** `npx tsc --noEmit` and `npm run build` pass, 66 pages.
+> - **Every page × 6 widths** (66 pages plus `/admin/`, at 320, 390, 400, 768, 1440, 1920 px; 402 loads): no sideways scroll, no console errors, no hydration warnings, no failed requests or 4xx responses.
+> - **Home, fast scroll** (1440, 390, 320, 1920 px): a jump to the bottom leaves nothing hidden, every band is visible after a jump straight to it, and no sideways scroll at any point while scrolling down the page.
+> - **Reduced motion:** no intro, the Play button shows, no animations run in any band and nothing is hidden; Play sets `motion-ok` and every band's loops start (8 to 25 running animations per band).
+> - **Intro:** the overlay is the first element of `<body>` and is in place at DOMContentLoaded (no flash); it is gone after 2.6 s; the `sessionStorage` flag is set; a reload, a key press and in-app navigation to `/` all skip it.
+> - **JavaScript off:** all 7 section headings, 22 drawn stages and the 6 form fields are in the HTML; nothing hidden, no sideways scroll, no intro overlay.
+> - **Sizes (gzip):** prerendered home HTML 16.5 KB (68 KB raw, with the inline SVG), home chunk 14.4 KB, site CSS 22.3 KB, shared JS 139 KB (React, GSAP, Lenis and content, unchanged by the redesign; it doesn't delay the first paint, because the page is prerendered). About 297 KB transferred for the home page.
+> - **Throttled "slow 4G"** (150 ms, 1.6 Mbps, CPU ×4): first paint and LCP (the hero `h1`) 1.3 to 1.5 s at 390, 1440 and 1920 px; layout shift 0. **One risk found, not new:** the Google Fonts stylesheet blocks the first paint; in 1 run of 7 it took 9.4 s to arrive, so the page stayed blank for 10 s. Fix (not done, needs the user's go-ahead): self-host Geist, Geist Mono and Syncopate.
+> - **Reference clips:** a frame from each of the 11 clips next to our page at the same moment (1280 × 800): layout, wording, artwork and animation timing match. Differences: our dock and WhatsApp button (agreed), and our mono labels at 12 px instead of 10 to 11 px (agreed). The handover's ids `#acBlock`, `#mxGrid`, `#mxInt` and the `…Stage` ids are classes in our page (`.ac`, `.mx-grid`, `.mx-int`, `.dgu-stage`, `.stage`); no link uses them.
+
 - `npm run build` and `npx tsc --noEmit`; the page count is unchanged (66) unless new pages were added.
 - Every page at 320, 390, 400, 768, 1440 and 1920 px: no sideways scroll (`scrollWidth` equals the width), no console errors, no hydration warnings (especially the SVG strings).
 - With reduced motion on: everything visible and still, and the Play button starts it all. Intro: once per tab, skip works, no flash.
@@ -169,6 +180,18 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 - Size: home chunk, CSS and prerendered HTML (inline SVG) gzipped; main content time on throttled 4G.
 - Put frames from our page next to the 11 reference clips.
 - The QA scripts from the first build were in a temp folder and are probably gone; rewrite a small Playwright check if needed.
+
+### After phase 4: the user's mobile review (21 Dec 2026, same commit D)
+
+The user asked about the glass product pages on phones, the home page on phones (the site is mobile first), and whether every form had changed. Decisions (user, 21 Dec): **each product gets its own animation, with the phone fix; every form gets the underlined fields.** This goes beyond the handover ("inner pages keep their current design"), so the client should see it.
+
+- **Product pages.** Only 3 of the 12 products had an animation, all the same exploded stack (`BuildUp`), pinned and scrubbed over a 190vh track, which on phones meant about 1.5 screens of nearly empty page.
+  - **PVB laminated glass** now shows the home page's laminated band (four steps, then the autoclave cycle) and **double-glazed units** the double glazing band (five jobs), below "What it is and how it is made". They moved, unchanged, from `home.tsx` to **`src/components/glass-stages.tsx`** (`Laminated`, `DoubleGlazing`, `useLive`, `useSteps`, `StepTabs`, `Arrow`), with their five drawings in **`src/components/glass-art.ts`** (out of `home-art.ts`), so product pages load 6.9 KB gzipped and not the Matrix artwork. Product pages wrap the band in `<div class="home">` for `home.css`; its "Ask about…" button goes to the page's own quote form (`#quote`, prop `quote`). The mapping is `BANDS` in `glass.tsx`.
+  - **EVA laminated glass** keeps the layer drawing (the bands say PVB and autoclave, which would be wrong for EVA). `BuildUp` no longer pins or scrubs: when it comes into view the closed unit opens once (1.2 s) and the labels appear; at rest, with reduced motion and without scripts it is the open, labelled drawing. The 190vh track and sticky rules are gone from `glass.css`.
+  - Toughened keeps its break slider; the other 7 products have their photo, as before.
+- **Home page on phones** (390 px, every band looked at): two labels cut by the square stage crop, both prototype faults (outside its own 150 to 650 safe area). The laminating stage's "PVB" label (x 642) and its pointer are hidden below 35rem (the caption names the interlayer); the double glazing's left captions (centred on x 200: "Street noise", "View from outside") move 38 units right below 35rem. Everything else held up: one column, no sideways scroll, the dressing room scrolls in its own box. The autoclave door is cropped at the right edge on phones, as in the prototype.
+- **Forms.** The underlined fields are now site-wide in `site.css` (forms): quote, contact, trade, sample, download and the catalogue and gallery filters. `home.css` keeps only the appointment button (ink with the paper wipe); other pages keep the site's buttons. Validation and Netlify fields are unchanged.
+- Checked: type check and build (66 pages); all pages plus `/admin/` at six widths: no sideways scroll, console errors or hydration warnings; PVB, double glazing and EVA pages at 390 and 1440 px; quote, contact and catalogue forms at 390 and 1440 px; the bands' "Ask about…" link goes to `#quote`.
 
 ## Phase 5: real material, as the owner sends it
 

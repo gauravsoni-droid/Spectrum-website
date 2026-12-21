@@ -5,7 +5,15 @@ import { FaqList, Img, PageIntro } from '../components/ui'
 import { QuoteSection } from '../components/quote-section'
 import { BuildUp } from '../components/buildup'
 import { BreakSlider } from '../components/break-slider'
+import { DoubleGlazing, Laminated } from '../components/glass-stages'
 import '../styles/glass.css'
+
+// Products with their own animated band from the home page (home.css styles it, scoped under .home). Their "Ask
+// about…" button goes to this page's own quote form. EVA keeps the layer drawing: the band says PVB and autoclave.
+const BANDS: Partial<Record<string, () => React.ReactElement>> = {
+  'pvb-laminated-glass': () => <Laminated quote="#quote" />,
+  'double-glazed-units': () => <DoubleGlazing quote="#quote" />,
+}
 
 
 export function ProductCards({ items, reveal = true }: { items: Product[]; reveal?: boolean }) {
@@ -165,6 +173,7 @@ export function ProductPage({ product }: { product: Product }) {
   const apps = product.applications.map(findApplication).filter((a) => a !== undefined)
   const toughened = product.family === 'toughened'
   const relatedProjects = projects.filter((p) => p.products.includes(product.slug))
+  const Band = BANDS[product.slug]
 
   const spec: [string, string | undefined][] = [
     ['Product', product.name],
@@ -202,18 +211,24 @@ export function ProductPage({ product }: { product: Product }) {
       </div>
 
       <section className="section" aria-labelledby="about-title">
-        <div className={`container product-about ${product.layers || toughened ? 'product-about--split' : ''}`}>
+        <div className={`container product-about ${!Band && (product.layers || toughened) ? 'product-about--split' : ''}`}>
           <div className="product-about__text grid gap-6 content-start">
             <h2 id="about-title">What it is and how it is made</h2>
             <p className="lead-text">{product.about}</p>
           </div>
-          {product.layers && <BuildUp layers={product.layers} name={product.name} />}
-          {!product.layers && toughened && <BreakSlider />}
+          {!Band && product.layers && <BuildUp layers={product.layers} name={product.name} />}
+          {!Band && !product.layers && toughened && <BreakSlider />}
         </div>
       </section>
 
+      {Band && (
+        <div className="home">
+          <Band />
+        </div>
+      )}
+
       {apps.length > 0 && (
-        <section className="section pt-0" aria-labelledby="uses-title">
+        <section className={`section ${Band ? '' : 'pt-0'}`} aria-labelledby="uses-title">
           <div className="container">
             <h2 id="uses-title" className="mb-10" data-reveal>
               Where it is used

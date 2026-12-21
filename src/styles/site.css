@@ -369,21 +369,22 @@
   .pills a:hover { background: var(--color-paper-3); }
   .pills li { padding: 6px 12px; border-radius: 0; background: transparent; border: 1px solid var(--color-rule); font-family: var(--font-label); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
   
-  /* forms */
+  /* forms: the client prototype's underlined fields (its lines 657 to 668), on every form since 21 Dec 2026 (they
+     were boxed). Labels stay 12px (the prototype's 10px is under the site's minimum); 16px input text stops iOS zooming. */
   .form { display: grid; gap: 20px; }
-  .form-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  .form-grid { display: grid; gap: 1.6rem 1.5rem; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 40rem) { .form-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form-grid .span-2 { grid-column: 1 / -1; } }
-  .field { display: grid; gap: 8px; align-content: start; }
-  .field label, .field legend { font-family: var(--font-label); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+  .field { display: grid; gap: 0.45rem; align-content: start; }
+  .field label, .field legend { font-family: var(--font-label); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-2); }
   .field .hint { font-family: var(--font-sans); font-size: var(--text-small); color: var(--color-ink-2); font-weight: 400; text-transform: none; letter-spacing: 0; }
-  .input { width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid var(--color-field); border-radius: 0; background: var(--color-paper-2); font-family: var(--font-sans); font-size: 1rem; transition: border-color 0.18s var(--ease-out); }
-  .input:hover { border-color: var(--color-ink-2); }
-  .input:focus-visible { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 25%, transparent); }
-  .input[aria-invalid="true"] { border-color: var(--color-error); }
-  .input:disabled { background: var(--color-paper); color: var(--color-ink-2); cursor: not-allowed; }
-  textarea.input { min-height: 120px; resize: vertical; }
-  select.input { appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
-  input[type="file"].input { padding: 12px; min-height: 0; }
+  .input { width: 100%; min-height: 2.75rem; padding: 0.6rem 0; border: 0; border-bottom: 1px solid var(--color-field); border-radius: 0; background-color: transparent; color: var(--color-ink); font-family: var(--font-sans); font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s; }
+  .input:hover { border-bottom-color: var(--color-ink-2); }
+  .input:focus-visible { outline: none; border-bottom-color: var(--color-ink); box-shadow: 0 1px 0 var(--color-ink); }
+  .input[aria-invalid="true"] { border-bottom-color: var(--color-error); box-shadow: 0 1px 0 var(--color-error); }
+  .input:disabled { color: var(--color-ink-2); cursor: not-allowed; }
+  textarea.input { min-height: 5.5rem; resize: vertical; }
+  select.input { appearance: none; padding-right: 1.75rem; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  input[type="file"].input { min-height: 0; }
   .error-text { color: var(--color-error); font-size: var(--text-small); }
   .form-panel { background: var(--color-paper-2); color: var(--color-ink); border-radius: 0; padding: clamp(20px, 4vw, 40px); box-shadow: 0 0 0 1px var(--color-rule), 0 24px 60px -32px var(--shadow-ink); }
   .steps-viewport { overflow: hidden; }

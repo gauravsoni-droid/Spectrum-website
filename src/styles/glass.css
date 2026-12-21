@@ -30,11 +30,6 @@
 .bu-inter .bu-side { fill: var(--color-ink-2); }
 .bu-gap { fill: color-mix(in oklab, var(--color-accent) 6%, transparent); stroke: var(--color-rule); stroke-dasharray: 4 5; }
 .bu-spacer { fill: none; stroke: var(--color-ink-2); stroke-width: 9; stroke-linejoin: round; }
-/* With motion, the track is taller than the stage so the layers part and close as it passes. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .bu-track { height: 190vh; }
-  .js .bu-sticky { position: sticky; top: calc(var(--header-h) + 15vh); }
-}
 
 /* breakage comparison */
 .brk { margin: 0; display: grid; gap: 16px; }
