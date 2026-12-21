@@ -163,10 +163,9 @@ function Houses() {
           </svg>
         </span>
         <span className="label">Glass</span>
+        {/* the top bar's logo (logo-horizontal), matching the Matrix logo opposite */}
         <span className="house-name">
-          Spectrum
-          <br />
-          Safety Glass
+          <img src="/brand/logo-horizontal.webp" alt="Spectrum Safety Glass" width={696} height={168} decoding="async" />
         </span>
         <span className="house-foot">
           <span className="house-list">
@@ -192,7 +191,7 @@ function Houses() {
         <span className="label">Aluminium</span>
         {/* the client's silver and orange logo, for dark grounds (trimmed from Matrix-Aluminium-Metallic-Logo.png) */}
         <span className="house-name">
-          <img src="/brand/matrix-logo-dark.webp" alt={settings.matrixName} width={960} height={230} loading="lazy" decoding="async" />
+          <img src="/brand/matrix-logo-dark.webp" alt={settings.matrixName} width={960} height={230} decoding="async" />
         </span>
         <span className="house-foot">
           <span className="house-list">
@@ -724,7 +723,7 @@ function Matrix() {
   )
 }
 
-/** Band 8. The appointment form (forms.tsx), here ahead of its restyle to the prototype's underlined fields (C5). */
+/** Band 8. The appointment form: the shared visit form (forms.tsx), restyled here to the prototype's underlined fields (home.css). */
 function Visit() {
   return (
     <section className="band" id="visit" aria-labelledby="visit-title">

@@ -628,6 +628,20 @@
 .home .contact div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
 .home .contact dt { font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-2); }
 .home .contact dd { margin: 0; overflow-wrap: anywhere; }
+/* C5: the shared visit form (forms.tsx) in the prototype's look (lines 657 to 668): bare underlined fields, small mono
+   labels, the ink button with the paper wipe. Only here; the other pages keep the boxed fields. Labels are 12px (the
+   prototype's 10px is under the site's minimum); the select keeps the site's drawn arrow, moved to the right edge. */
+.home #visit .form-grid { gap: 1.6rem 1.5rem; }
+.home #visit .field { gap: 0.45rem; }
+.home #visit .field label { font-weight: 400; letter-spacing: 0.12em; color: var(--ink-2); }
+.home #visit .input { min-height: 2.75rem; padding: 0.6rem 0; border: 0; border-bottom: 1px solid var(--ink-3); background-color: transparent; color: var(--ink); transition: border-color 0.3s, box-shadow 0.3s; }
+.home #visit .input:hover { border-bottom-color: var(--ink-2); }
+.home #visit .input:focus-visible { outline: 0; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+.home #visit .input[aria-invalid="true"] { border-bottom-color: var(--color-error); box-shadow: 0 1px 0 var(--color-error); }
+.home #visit textarea.input { min-height: 5.5rem; }
+.home #visit select.input { padding-right: 1.75rem; background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50%; }
+.home #visit .btn--primary { border-color: var(--ink); color: var(--paper); background: linear-gradient(var(--paper), var(--paper)) no-repeat 0 100% / 100% 0, var(--ink); }
+.home #visit .btn--primary:hover { background-size: 100% 100%, auto; color: var(--ink); }
 
 /* ---------- responsive (the prototype's 900px and 560px) ---------- */
 @media (max-width: 68.75rem) and (min-width: 56.3125rem) {
@@ -664,9 +678,8 @@
 @media (max-width: 35rem) {
   .home .dgu-stage { aspect-ratio: 1 / 1; }
   .home .dgu-tab { grid-template-columns: 5.2rem minmax(0, 1fr); }
-  .home .house-art { opacity: 0.5; width: 58%; }
-  /* the logo is wider than the prototype's wordmark, so its drawing stays further back */
-  .home .house-mx .house-art { opacity: 0.25; }
+  /* both panels carry a logo, wider than the prototype's wordmark, so the drawings stay further back */
+  .home .house-art { opacity: 0.25; width: 58%; }
   /* no room beside the short pane; the panel size is in the figures below (the panes are decorative) */
   .home .pane-note { display: none; }
   .home .contact div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }

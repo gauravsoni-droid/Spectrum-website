@@ -3,7 +3,7 @@
 > Sources, all in the repo root: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026), the prototype **`spectrum-homepage-prototype-standalone.html`** (copy markup, CSS and script from it), and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s, gitignored; to view it, pull frames with the ffmpeg in `C:/Users/01/AppData/Local/Temp/claude/s/665333147817/scratchpad/ffpkg/imageio_ffmpeg/binaries/`).
 > Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
 
-## Status (21 Dec 2026): phase 3 under way, C1 to C4 done, next is C5
+## Status (21 Dec 2026): phase 3 done (C5 waiting for the user to commit), next is phase 4
 
 | Phase | State | Commit on `staging` |
 |---|---|---|
@@ -11,8 +11,8 @@
 | 2a Switch, offices, meeting places, appointment form, quote pre-fill | Done | `4932965` |
 | 2b Footer | Done | `5fcd63c` |
 | 2c Palette, Matrix tokens, Syncopate | Done | `ca737ce` |
-| **3 Home rebuild, bands C1 to C5** | **C1 to C3 committed; C4 done, not committed yet; next C5** | C1 `cf4c627`, C2 `f637a54`, C3 (user's commit), (C4) |
-| 4 Final checks | To do | |
+| **3 Home rebuild, bands C1 to C5** | **C1 to C4 committed; C5 done, not committed yet** | C1 `cf4c627`, C2 `f637a54`, C3 and C4 together `6e1f7c7`, (C5) |
+| **4 Final checks** | **Next** | |
 | 5 Real material from the owner | Waiting on the owner | |
 
 Working rules: the user commits (Claude never does); after each phase, build, check in the browser, update this file and `PROJECT_CONTEXT.md`, and give the user a commit message.
@@ -110,7 +110,7 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 > - **"Ask about laminated glass"** → `/quote?product=PVB%20laminated%20glass&family=laminated`; **"Ask about double glazing"** → `/quote?product=Double-glazed%20units&family=insulating` (the prototype sent both to `#visit`).
 > - Checked: build and type check (66 pages, home chunk 9 KB gzipped with the artwork); 1440 px: steps advance only on screen, a tab press stops them, every step and all five glazing modes drawn as in the prototype, the autoclave frames match; 900, 400, 390, 320 px: one column, square stages below 35rem, no sideways scroll; reduced motion: still, tabs work, Play starts the cycling; no console or hydration errors.
 
-> **C3 done and committed by the user (21 Dec 2026).** Band 6 (switchable glass and automatic sliding doors), `Fresh` in `home.tsx`, section `#switchable` with `#autodoors` inside it.
+> **C3 done and committed (21 Dec 2026), in the same commit as C4: `6e1f7c7`.** Band 6 (switchable glass and automatic sliding doors), `Fresh` in `home.tsx`, section `#switchable` with `#autodoors` inside it.
 > - **Artwork:** `SW_ART` and `DOOR_ART` in `home-art.ts`, copied by the same kind of script. The door scene uses the `#glow` gradient defined in the switchable SVG, as in the prototype, so both must stay on the page together.
 > - **CSS:** prototype lines 168 to 212 under `.home`, small type raised to 0.75rem. `.fresh` uses `--color-paper-3` (the prototype's paper-2 `#e6e2d9` is close to it; our paper-2 is lighter). `.btn.ghost` added (ink outline, ink wipe on hover). One addition: a pointer cursor on the switchable picture, because clicking it switches the glass.
 > - **Switch:** React state; the stage and the switch row show it through `data-state` (not `className`, which would strip the `.in` that `useReveal` adds; the prototype's `.switch-row.on` is `[data-state="on"]`). It flips every 2.8 s while the stage is live and motion is on, until the switch or the picture is touched. **Deliberate difference:** the "Power on · Clear" tag has no `aria-live` and is `aria-hidden`, because it changes by itself every 2.8 s and would keep interrupting a screen reader; the `role="switch"` button announces its own state.
@@ -118,7 +118,7 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 > - **Links:** the glass range's Switchable line now goes to `#switchable`. "Ask about switchable glass" → `/quote?product=Switchable%20glass`; "Ask about automatic doors" → `/quote?product=Automatic%20sliding%20doors` (the prototype sent both to `#visit`).
 > - Checked in headless Edge: build and type check (66 pages); 1440 px: the switch flips on time, stays put after a click, the reveal classes survive, the doors open as the walker reaches them, the range line jumps to the band; 900, 400, 390, 320 px: one column with the picture first, no sideways scroll; reduced motion: still (no flipping, no door loop), the switch still works by hand; no console errors.
 
-> **C4 done (21 Dec 2026), waiting for the user to commit.** Band 7, Matrix Aluminium (`#aluminium`), `Matrix` and `IntCard` in `home.tsx`.
+> **C4 done and committed: `6e1f7c7` (21 Dec 2026, together with C3).** Band 7, Matrix Aluminium (`#aluminium`), `Matrix` and `IntCard` in `home.tsx`.
 > - **Artwork:** `MX_DRAW` (4 range drawings), `SF_ART` (shopfront), `INT_ART` (6 interior systems) and `DW_ART` (dressing room) in `home-art.ts`, copied by script (the button arrows filtered out).
 > - **CSS:** prototype lines 37, 52 to 53, 413 to 462 and 522 to 649 under `.home`, plus its 1100 px two-column card rule and the 900 px collapse. Mono text raised to 0.75rem. The prototype's unscoped `.led` rule also restyles the door sensor in band 6 as a gold ring; kept, so both scenes match the prototype (C3's `.led` glass fill was dead in the prototype too and was removed).
 > - **Logo:** the silver and orange `matrix-logo-dark.webp` replaces the prototype's drawn lockup (`.mx-mark`, `.mx-word`, not ported). Its tagline still says "Doors • Windows • Facades" (phase 0 item for the client).
@@ -126,6 +126,11 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 > - **Live:** `useLive` on the card grid, the shopfront block and the dressing room block, and **on each interior card on its own** (`IntCard`). The shopfront's four steps light up on its 12 s loop and the room's four on its 14 s loop.
 > - **Dressing room:** in its own `overflow-x: auto` box with a 760 px minimum width (scrolls sideways below that), focusable so a keyboard can scroll it, `role="img"` with the prototype's label.
 > - Checked in headless Edge: build and type check (66 pages; home chunk 15 KB gzipped); 1440, 1000 (two-column cards), 900, 400, 390, 320 px: no page sideways scroll, no console errors, links as above, Syncopate on the headings; reduced motion: still, finished shopfront shown, Play starts the loops.
+
+> **C5 done (21 Dec 2026), waiting for the user to commit.**
+> - **Appointment form:** CSS only, `.home #visit` in `home.css` (prototype lines 657 to 668): fields are bare with one underline (ink-3, ink and a 1px shadow on focus, the error red when invalid), labels in mono capitals at 12px (prototype 10px), 1.6rem × 1.5rem gaps, a 5.5rem textarea, the select keeps the site's drawn arrow at the right edge, and the button is the prototype's ink button with a paper wipe on hover. `forms.tsx` is unchanged, so every other form on the site keeps the boxed fields, and validation, Netlify fields and the thank-you message are the same. Below 40rem the fields stack (the prototype stacks below 560px).
+> - **Brand panels (user's request, 21 Dec):** the Spectrum panel shows the top bar's logo (`/brand/logo-horizontal.webp`, alt "Spectrum Safety Glass") instead of the words, matching the Matrix logo opposite (same width rule; the two logos have nearly the same proportions). Both logos now load straight away instead of lazily: a screenshot from the user showed the Matrix logo as a broken image with its alt text, which is what a lazy image looks like before it loads (the file itself is fine and committed). On phones both drawings sit at 25 % behind the logos.
+> - Checked in headless Edge: build and type check (66 pages); 1440, 900, 390, 320 px: both logos load, no sideways scroll, no console errors; an empty submit marks name, phone and place; the Contact page's form still has boxed fields.
 
 **Setup (with the first band)**
 - New `src/styles/home.css`, ported from the prototype's `<style>` and scoped under `.home` so nothing leaks to inner pages. It uses the live fonts (Geist and Geist Mono), not the prototype's stand-ins.
@@ -146,7 +151,7 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 | C2 | 5 Double glazing | `#dgu`, `#dguStage` | Five benefits, same pattern as the steps. |
 | C3 ✓ | 6 Switchable glass and automatic doors | `#switchable`, `#swStage`, `#autodoors`, `#doorStage` | The switch is `role="switch"` and toggles itself every 2.8 s until touched. Door loop 9 s. "Ask about…" → quote form, pre-filled. |
 | C4 ✓ | 7 Matrix Aluminium | `#aluminium`, `#mxGrid`, `#sfBlock`, `#mxInt`, `#dwBlock` | Graphite, metal, champagne, Syncopate. Four ranges: Doors, Windows, Facades → their pages; Interiors → quote form. Shopfront on a 12 s timeline. **`live` goes on each interior card, not the block.** The dressing room sits in its own `overflow-x: auto` box with a 760 px minimum width. |
-| C5 | 8 Appointment form | `#visit` | The `visit` form from phase 2, styled like the prototype. **In place since C1 with the site's form styling; C5 restyles it.** |
+| C5 ✓ | 8 Appointment form | `#visit` | The `visit` form from phase 2, styled like the prototype (underlined fields), on the home page only. |
 | C5 | 9 Footer | `.foot` | Already done in phase 2. |
 
 **Throughout phase 3**
