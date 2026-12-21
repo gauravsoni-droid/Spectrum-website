@@ -291,36 +291,6 @@
       "note": "AI-generated stand-in scene; replace with a licensed photograph or a real Spectrum project photo before launch."
     },
     {
-      "file": "/images/hero-video.webp",
-      "subject": "Glass sheets on a processing line in a glass factory (first frame of the home page video, landscape)",
-      "source": "Supplied by Spectrum (AI-generated video)",
-      "author": "",
-      "licence": "To confirm",
-      "url": "",
-      "generated": true,
-      "note": "Frame from Bg-video-full-Trim.mp4, supplied 16 Dec 2026; the site plays it as /video/hero-landscape.mp4. Shows a Google AI sparkle watermark in the bottom right corner. Confirm the source and licence before launch."
-    },
-    {
-      "file": "/images/hero-portrait.webp",
-      "subject": "Glass sheets on a processing line in a glass factory (first frame of the home page video, portrait for phones)",
-      "source": "Supplied by Spectrum (AI-generated video)",
-      "author": "",
-      "licence": "To confirm",
-      "url": "",
-      "generated": true,
-      "note": "Frame from Mobile-video-Trim.mp4 (a 406x720 crop of the landscape film), supplied 16 Dec 2026; the site plays it as /video/hero-portrait.mp4. Shows a Google AI sparkle watermark in the bottom right corner. Confirm the source and licence before launch."
-    },
-    {
-      "file": "/images/plants-map.webp",
-      "subject": "Dark relief map of Assam with Pathsala and Silchar lit (first frame of the Our plants video)",
-      "source": "Supplied by Spectrum (AI-generated video)",
-      "author": "",
-      "licence": "To confirm",
-      "url": "",
-      "generated": true,
-      "note": "Frame from Location_video.mp4, an AI-generated film that flies from the map to an illustrative plant. The plant shown is not Spectrum's real plant; replace it with real footage when available. Confirm the generator's terms before launch."
-    },
-    {
       "file": "/images/ne-map.svg",
       "subject": "Grey base map of Northeast India and its neighbours, behind the service area map",
       "source": "Natural Earth",

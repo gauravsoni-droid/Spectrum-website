@@ -49,8 +49,8 @@ const cut = (s: string) => (s.length > 158 ? s.slice(0, 155).replace(/\s+\S*$/, 
 /** Fixed pages. Collections (products, projects, posts...) are matched below. */
 const fixed: Record<string, Route> = {
   '/': {
-    title: `${brand} | Toughened, laminated and insulating glass for Northeast India`,
-    description: 'Processed architectural glass from two plants in Assam, with aluminium doors, windows and facades from the same group. Ask for a quotation.',
+    title: `Safety glass for those who build the Northeast | ${brand}`,
+    description: 'We make our own glass and our own aluminium profiles. So your doors, windows, facades and interiors come complete, from one company.',
     ...homeMod,
     render: () => {
       const { Home } = homeMod.get()

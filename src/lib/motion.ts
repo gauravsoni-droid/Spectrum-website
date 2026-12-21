@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useState, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -6,12 +6,20 @@ import 'lenis/dist/lenis.css'
 
 // Motion: eased (Lenis) wheel scrolling and photographs that drift at their own speed (after https://fluid.glass/),
 // and the client prototype's reveals on entry, which never hide anything at rest (useReveal).
-// Nothing moves, and scrolling stays native, for people who ask for reduced motion.
+// Nothing moves, and scrolling stays native, for people who ask for reduced motion, until they press the home page's
+// Play animations button (playMotion), as in the prototype.
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
 export { gsap, ScrollTrigger }
 
-export const reducedMotion = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+export const reducedMotion = () =>
+  typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-ok')
+
+/** The prototype's Play animations: html.motion-ok lifts the still-page rule in site.css, and the reveals start. */
+export function playMotion() {
+  document.documentElement.classList.add('motion-ok')
+  dispatchEvent(new Event('motion-ok'))
+}
 
 /** The page's Lenis instance, null until started (and always null with reduced motion). */
 export let lenis: Lenis | null = null
@@ -114,6 +122,12 @@ function splitWords(el: HTMLElement) {
  * - [data-draw]: hairlines draw from the left.
  */
 export function useReveal(dep: unknown) {
+  const [played, setPlayed] = useState(0)
+  useEffect(() => {
+    const on = () => setPlayed((n) => n + 1)
+    addEventListener('motion-ok', on)
+    return () => removeEventListener('motion-ok', on)
+  }, [])
   useEffect(() => {
     if (reducedMotion()) return
     const restores: (() => void)[] = []
@@ -143,7 +157,7 @@ export function useReveal(dep: unknown) {
       io.disconnect()
       restores.forEach((r) => r())
     }
-  }, [dep])
+  }, [dep, played])
 }
 
 /** Scoped GSAP setup; reverted when the component unmounts. Skipped for reduced motion. */

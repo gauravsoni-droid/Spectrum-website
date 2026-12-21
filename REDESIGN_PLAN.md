@@ -3,15 +3,15 @@
 > Sources, all in the repo root: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026), the prototype **`spectrum-homepage-prototype-standalone.html`** (copy markup, CSS and script from it), and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s, gitignored; to view it, pull frames with the ffmpeg in `C:/Users/01/AppData/Local/Temp/claude/s/665333147817/scratchpad/ffpkg/imageio_ffmpeg/binaries/`).
 > Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
 
-## Status (21 Dec 2026): next session starts at phase 3
+## Status (21 Dec 2026): phase 3 under way, C1 done, next is C2
 
 | Phase | State | Commit on `staging` |
 |---|---|---|
 | 1 Fixes (nothing waits for a scroll, alt text) | Done | `750d5e6` |
 | 2a Switch, offices, meeting places, appointment form, quote pre-fill | Done | `4932965` |
 | 2b Footer | Done | `5fcd63c` |
-| 2c Palette, Matrix tokens, Syncopate | Done, not committed yet | (B3) |
-| **3 Home rebuild, bands C1 to C5** | **Next** | |
+| 2c Palette, Matrix tokens, Syncopate | Done | `ca737ce` |
+| **3 Home rebuild, bands C1 to C5** | **C1 done, not committed yet; next C2** | (C1) |
 | 4 Final checks | To do | |
 | 5 Real material from the owner | Waiting on the owner | |
 
@@ -44,7 +44,7 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 
 - [x] Get the prototype HTML from the client. Received 21 Dec 2026; it stays in the repo root as `spectrum-homepage-prototype-standalone.html`. The zip of eleven separate clips is optional, because the joined video covers them all.
 - [ ] Open the prototype once with reduced motion off and once with it on (the owner's computer has it on).
-- [ ] Matrix logo: check whether `Matrix-Aluminium-Metallic-Logo.png` has a real transparent background (the earlier logos had a noisy one). Trim it and export `public/brand/matrix-logo-dark.webp` for dark grounds.
+- [x] Matrix logo: `Matrix-Aluminium-Metallic-Logo.png` has a clean transparent background. Trimmed to the artwork (box 77,89 to 2111,570 of 2172×724) and exported as `public/brand/matrix-logo-dark.webp` (960×230, 48 KB), 21 Dec 2026.
 - [ ] Tell the client: the silver logo's tagline says "Doors • Windows • Facades", but the handover lists four ranges, including Interiors.
 
 ## Phase 1: fixes on the current site (no prototype needed) → commit A on `staging`
@@ -86,11 +86,22 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 
 **2c. Needs the prototype's `:root` values**
 
-> **Done (21 Dec 2026), waiting for the user to commit.** In `@theme` (`site.css`): `--color-accent` is now `#2f6157` (the prototype's `--glass-deep`; 6.2:1 on paper, 5.5:1 on paper-3, 7.1:1 under white text on the primary button hover); new `--color-glass` `#9cc9ba` (8.6:1 on night; now the focus ring colour on `.on-night` and `.section--night`, as in the prototype) and `--color-glass-pale` `#dfeae5`; the unused `--color-accent-deep` is gone. Matrix tokens: `--color-mx-bg`, `-mx-panel`, `-mx-metal`, `-mx-metal-2`, `-mx-gold` (already there), `-mx-rule`, and `--font-matrix` (Syncopate, then Geist). `index.html`: Syncopate 400 and 700 added to the Google Fonts link (the files download only where the face is used), Geist now from weight 300 (the prototype's headings and the footer word use 300), `theme-color` `#212325` instead of navy. **Neutrals kept as they are** (paper `#f3f0ec`, ink and night `#212325`); the prototype's are slightly different (paper `#f1eee8`, ink `#1a1c1e`, night `#16181a`): decide in phase 3 whether to adopt them. The logo artwork stays navy and teal. Checked: build and type check; all 66 pages at 1440 and 390 px: no sideways scroll, footer and switch on every page, accent applied, no console errors; the five forms are in the prerendered HTML; map pins, button hover and footer focus ring looked at.
+> **Done and committed: `ca737ce` (21 Dec 2026).** In `@theme` (`site.css`): `--color-accent` is now `#2f6157` (the prototype's `--glass-deep`; 6.2:1 on paper, 5.5:1 on paper-3, 7.1:1 under white text on the primary button hover); new `--color-glass` `#9cc9ba` (8.6:1 on night; now the focus ring colour on `.on-night` and `.section--night`, as in the prototype) and `--color-glass-pale` `#dfeae5`; the unused `--color-accent-deep` is gone. Matrix tokens: `--color-mx-bg`, `-mx-panel`, `-mx-metal`, `-mx-metal-2`, `-mx-gold` (already there), `-mx-rule`, and `--font-matrix` (Syncopate, then Geist). `index.html`: Syncopate 400 and 700 added to the Google Fonts link (the files download only where the face is used), Geist now from weight 300 (the prototype's headings and the footer word use 300), `theme-color` `#212325` instead of navy. **Neutrals kept as they are** (paper `#f3f0ec`, ink and night `#212325`); the prototype's are slightly different (paper `#f1eee8`, ink `#1a1c1e`, night `#16181a`): decide in phase 3 whether to adopt them. The logo artwork stays navy and teal. Checked: build and type check; all 66 pages at 1440 and 390 px: no sideways scroll, footer and switch on every page, accent applied, no console errors; the five forms are in the prerendered HTML; map pins, button hover and footer focus ring looked at.
 6. **Palette:** set the accent to glass green in the `@theme` tokens; add the Matrix tokens (graphite, metal, champagne) and the Syncopate font link. Check focus rings and link contrast (WCAG AA) on paper and on near-black. Update `theme-color`.
 7. Check: all 66 pages at 390 and 1440 px (footer, top bar, colours), the forms in the prerendered HTML, build and type check.
 
 ## Phase 3: home page rebuild, band by band (needs the prototype) → commits C1 to C5 on `staging`
+
+> **C1 done (21 Dec 2026), waiting for the user to commit.** `home.tsx` and `home.css` (scoped under `.home`) rebuilt from the prototype: intro, hero, two brands, capability figures and glass range, plus the appointment band. How it was done, and where it differs from the setup notes below:
+> - **Intro outside React.** An inline script at the top of `<body>` in `index.html` adds the `.shatter` overlay before first paint (first load of `/` only, once per tab via `sessionStorage`, never with reduced motion) and loads `public/intro.js`, the prototype's `runIntro()` as plain JS. Nothing about it is in the prerendered HTML or in React, so hydration can't flash or mismatch. If the script fails or hasn't started within 4 s, the overlay is removed. `html.shatter-on` delays the hero reveals by the prototype's 0.9 to 1.65 s. Named `.shatter`, because `.intro` is the inner pages' intro.
+> - **Reduced motion** follows the prototype: `html:not(.motion-ok)` keeps the page still (the global rule in `site.css`); the hero shows "Animations are turned off on this device" with a Play animations button, placed under the hero buttons rather than fixed to the bottom of the screen, where the dock is. `playMotion()` (`motion.ts`) sets `motion-ok` and `useReveal` runs again. Play doesn't replay the intro.
+> - **Reveals:** the prototype's `[data-split]`, `.rv` and `.clip` already work through our `useReveal` (phase 1), so no new reveal module; text-only `h1`/`h2` split by themselves.
+> - **Kept from the site:** the top bar and dock (the prototype's own top row is left out), our neutrals (the prototype's paper, ink and night are still an open question), the site's `.btn` sizes with the prototype's colours and wipe hover, `.container` for `.wrap`. Mono text is at least 12 px (prototype 10 to 11 px), so the hero's pane note is set as two blocks and hidden below 35rem.
+> - **Appointment band (8) brought forward from C5,** using the existing `visit` form, so "Book an appointment" has a target. C5 is now only the restyle to the prototype's underlined fields.
+> - **Switchable glass** line → `/quote?product=Switchable%20glass` until C3 adds `#switchable` (change `RANGE` in `home.tsx`).
+> - **Removed:** every old home section, the hero and plants videos and stills, `heroImage`/`heroVideo`/`heroImagePortrait`/`heroVideoPortrait`/`heroAlt` (settings, type, CMS) and three register entries. `og:image` stays `/images/hero.webp`.
+> - Title and description in `routes.tsx` are now the headline and the lede.
+> - Checked: build and type check (66 pages); 1440, 900, 400, 390, 320 px with no sideways scroll and no console errors; intro once per tab, skipped on reload and on in-app navigation; reduced motion still, Play starts the reveals; every home link resolves; wording search clean ("the largest" only appears about our own maximum sizes; LNBF correct).
 
 **Setup (with the first band)**
 - New `src/styles/home.css`, ported from the prototype's `<style>` and scoped under `.home` so nothing leaks to inner pages. It uses the live fonts (Geist and Geist Mono), not the prototype's stand-ins.
@@ -111,7 +122,7 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 | C2 | 5 Double glazing | `#dgu`, `#dguStage` | Five benefits, same pattern as the steps. |
 | C3 | 6 Switchable glass and automatic doors | `#switchable`, `#swStage`, `#autodoors`, `#doorStage` | The switch is `role="switch"` and toggles itself every 2.8 s until touched. Door loop 9 s. "Ask about…" → quote form, pre-filled. |
 | C4 | 7 Matrix Aluminium | `#aluminium`, `#mxGrid`, `#sfBlock`, `#mxInt`, `#dwBlock` | Graphite, metal, champagne, Syncopate. Four ranges: Doors, Windows, Facades → their pages; Interiors → quote form. Shopfront on a 12 s timeline. **`live` goes on each interior card, not the block.** The dressing room sits in its own `overflow-x: auto` box with a 760 px minimum width. |
-| C5 | 8 Appointment form | `#visit` | The `visit` form from phase 2, styled like the prototype. |
+| C5 | 8 Appointment form | `#visit` | The `visit` form from phase 2, styled like the prototype. **In place since C1 with the site's form styling; C5 restyles it.** |
 | C5 | 9 Footer | `.foot` | Already done in phase 2. |
 
 **Throughout phase 3**

@@ -436,8 +436,9 @@
   @media (pointer: coarse) { .foot__base a { padding-block: 11px; } }
 }
 
+/* a still page for people who ask for reduced motion, until they press Play animations (html.motion-ok, home page) */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  html:not(.motion-ok), html:not(.motion-ok) *, html:not(.motion-ok) *::before, html:not(.motion-ok) *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }
 
 /* closing quotation box after Fluid Glass's banner: a hairline frame */

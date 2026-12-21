@@ -31,11 +31,6 @@ export type Settings = {
   email: string
   replyTime: string
   gaId: string
-  heroImage: string
-  heroVideo: string
-  heroImagePortrait: string
-  heroVideoPortrait: string
-  heroAlt: string
   matrixName: string
   matrixLogo: string
   plants: Plant[]
