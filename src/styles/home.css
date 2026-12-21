@@ -402,6 +402,225 @@
 @keyframes lensB{0%,50%{opacity:0}58%,98%{opacity:1}100%{opacity:0}}
 @keyframes lensGlint{0%,60%{opacity:0;transform:translateX(0)}62.5%{opacity:.45}69%,100%{opacity:0;transform:translateX(470px)}}
 
+/* ---------- 6 new: switchable glass and automatic sliding doors (prototype lines 168 to 212; C3) ----------
+   The prototype's paper-2 (#e6e2d9) is our paper-3. The stage's [data-state] and the row's [data-state] come from React;
+   .live from useLive. The door scene is one 9 s loop: leaves, walker and beam keyed together, so change them together. */
+.home .fresh{background:var(--color-paper-3)}
+.home .btn.ghost{border-color:var(--ink);color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 100%/100% 0,transparent}
+.home .btn.ghost:hover{background-size:100% 100%,auto;color:var(--paper)}
+.home .feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.75rem,5vw,5rem);align-items:center}
+.home .feature + .feature{margin-top:clamp(4.5rem,9vw,7.5rem)}
+.home .feature.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.home .feature.flip .stage{order:2}
+.home .feature-copy{display:grid;gap:1.4rem;justify-items:start}
+.home .stage{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;border:6px solid var(--frame);background:var(--warm-wall)}
+.home .stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.home .stage:not(.door-stage){cursor:pointer}
+.home .sw-panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.home .sw-panels i{position:relative;border-right:5px solid var(--frame)}
+.home .sw-panels i:last-child{border-right:0}
+.home .sw-panels i::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(242,245,243,.9),rgba(223,231,227,.94));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .55s ease}
+.home .sw-panels i:nth-child(2)::before{transition-delay:.09s}.home .sw-panels i:nth-child(3)::before{transition-delay:.18s}
+.home .sw-panels i::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.16) 0 10%,transparent 10% 42%,rgba(255,255,255,.08) 42% 47%,transparent 47%)}
+.home .stage[data-state="on"] .sw-panels i::before{opacity:0}
+.home .sw-chip{position:absolute;left:12px;bottom:12px;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:var(--night);color:var(--on-night);padding:.45rem .7rem;display:flex;align-items:center;gap:.6em}
+.home .sw-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3);transition:background .3s,box-shadow .3s}
+.home .stage[data-state="on"] .sw-chip::before{background:var(--glass);box-shadow:0 0 0 3px rgba(156,201,186,.3)}
+.home .switch-row{display:flex;align-items:center;gap:.9rem;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.home .switch{width:66px;height:34px;border:1px solid var(--ink);background:transparent;padding:0;position:relative;cursor:pointer;border-radius:0;transition:background .35s}
+.home .switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;background:var(--ink);transition:transform .45s var(--ease),background .35s}
+.home .switch[aria-checked="true"]{background:var(--glass-deep);border-color:var(--glass-deep)}
+.home .switch[aria-checked="true"]::after{transform:translateX(32px);background:var(--paper)}
+.home .switch-row span[data-on]{transition:color .3s}
+.home .switch-row[data-state="on"] span[data-on="1"],.home .switch-row[data-state="off"] span[data-on="0"]{color:var(--ink)}
+.home .door-stage{background:var(--paper)}
+.home :is(.leaf-l,.leaf-r,.walker,.beam){will-change:transform}
+.home .walker{transform:translate(118px,446px)}
+.home .beam{opacity:0}
+.home .live .leaf-l{animation:leafL 9s ease-in-out infinite}
+.home .live .leaf-r{animation:leafR 9s ease-in-out infinite}
+.home .live .walker{animation:walk 9s linear infinite}
+.home .live .beam{animation:beam 9s linear infinite}
+.home .live .led{animation:led 1.2s ease-in-out infinite}
+@keyframes leafL{0%,24%{transform:none}36%,60%{transform:translateX(-154px)}72%,100%{transform:none}}
+@keyframes leafR{0%,24%{transform:none}36%,60%{transform:translateX(154px)}72%,100%{transform:none}}
+@keyframes walk{0%{transform:translate(118px,446px);opacity:0}4%{opacity:1}26%,38%{transform:translate(400px,446px) scale(1);opacity:1}52%,100%{transform:translate(400px,426px) scale(.76);opacity:0}}
+@keyframes beam{0%,19%{opacity:0}25%,54%{opacity:.5}60%,100%{opacity:0}}
+@keyframes led{50%{opacity:.25}}
+
+/* ---------- 7 Matrix Aluminium: its own world (prototype lines 37, 52-53, 413-462, 522-649; C4) ----------
+   .live goes on #mxGrid, #sfBlock, #dwBlock and on each .mx-int-card (home.tsx). The silver logo replaces the
+   prototype's drawn lockup (.mx-mark, .mx-word). The step lists are keyed to their loops: 12 s shopfront, 14 s room. */
+.home .mx :focus-visible{outline-color:var(--glass)}
+.home .btn.gold{border-color:var(--mx-gold);color:var(--mx-bg);background:linear-gradient(var(--mx-bg),var(--mx-bg)) no-repeat 0 100%/100% 0,var(--mx-gold)}
+.home .btn.gold:hover{background-size:100% 100%,auto;color:var(--mx-gold)}
+.home .mx{background:var(--mx-bg);color:var(--mx-metal);position:relative;overflow:hidden}
+.home .mx::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(211,214,216,.045) 0 1px,transparent 1px 88px),repeating-linear-gradient(0deg,rgba(211,214,216,.045) 0 1px,transparent 1px 88px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);pointer-events:none}
+.home .mx>.container{position:relative}
+.home .mx-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+.home .mx-lockup{margin-bottom:clamp(2rem,4vw,3.25rem)}
+.home .mx-lockup img{width:clamp(13rem,22vw,18rem);height:auto}
+.home .mx h2{font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.18;font-size:clamp(1.4rem,2.9vw,2.4rem);color:var(--mx-metal)}
+.home .mx-side{display:grid;gap:1.5rem;justify-items:start}
+.home .mx .lede{color:var(--mx-metal-2)}
+.home .mx-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--mx-rule);border-bottom:1px solid var(--mx-rule)}
+.home .mx-card{padding:clamp(1.25rem,2.2vw,2rem);min-width:0;display:grid;gap:1.25rem;align-content:start;border-left:1px solid var(--mx-rule);transition:background .5s;text-decoration:none;color:inherit}
+.home .mx-card:first-child{border-left:0}
+.home .mx-card:hover{background:rgba(201,174,128,.05)}
+.home .mx-card h3{font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.16em;font-size:1.02rem;line-height:1.3;color:var(--mx-metal);display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.home .mx-card h3 svg{width:11px;height:11px;flex:none;color:var(--mx-gold);transition:transform .4s var(--ease)}
+.home .mx-card:hover h3 svg{transform:translate(3px,3px)}
+.home .mx-card p{color:var(--mx-metal-2);font-size:.95rem}
+.home .mx-draw{width:100%;max-width:240px;height:auto;margin-inline:auto}
+.home :is(.mx-draw,.mx-stage,.dw-scroll) .fr{fill:none;stroke:var(--mx-metal);stroke-width:2.4}
+.home :is(.mx-draw,.mx-stage,.dw-scroll) .lf{fill:rgba(156,201,186,.07);stroke:var(--mx-metal);stroke-width:1.5}
+.home :is(.mx-draw,.mx-stage,.dw-scroll) .pn{fill:var(--mx-panel);stroke:var(--mx-metal);stroke-width:1.5}
+.home :is(.mx-draw,.mx-stage,.dw-scroll) .th{stroke:var(--mx-metal-2);stroke-width:1;fill:none}
+.home :is(.mx-draw,.mx-stage,.dw-scroll) .hd{stroke:var(--mx-gold);stroke-width:3;stroke-linecap:square}
+.home :is(.mx-draw,.mx-stage,.dw-scroll) .sh{stroke:rgba(211,214,216,.4);stroke-width:1}
+.home :is(.d-slide,.w-open,.f-vent,.k-top){transform-box:fill-box;transition:transform .9s var(--ease)}
+.home .w-open{transform-origin:100% 50%}
+.home .f-vent{transform-origin:50% 0}
+.home .mx-card:hover .d-slide{transform:translateX(78px)}
+.home .mx-card:hover .w-open{transform:scaleX(.6) skewY(-7deg)}
+.home .mx-card:hover .f-vent{transform:scaleY(.78) skewX(-12deg)}
+.home .mx-card:hover .k-top{transform:translateX(-62px)}
+.home .live .d-slide{animation:dSlide 7s ease-in-out infinite}
+.home .live .w-open{animation:wOpen 7s ease-in-out infinite 1.2s}
+.home .live .f-vent{animation:fVent 7s ease-in-out infinite 2.4s}
+.home .live .k-top{animation:kTop 7s ease-in-out infinite 3.6s}
+@keyframes dSlide{0%,12%{transform:none}40%,62%{transform:translateX(78px)}90%,100%{transform:none}}
+@keyframes wOpen{0%,12%{transform:none}40%,62%{transform:scaleX(.6) skewY(-7deg)}90%,100%{transform:none}}
+@keyframes fVent{0%,12%{transform:none}40%,62%{transform:scaleY(.78) skewX(-12deg)}90%,100%{transform:none}}
+@keyframes kTop{0%,12%{transform:none}40%,62%{transform:translateX(-62px)}90%,100%{transform:none}}
+.home .mx-also{display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.75rem;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;color:var(--mx-metal-2)}
+.home .mx .label{color:var(--mx-gold)}
+.home .mx-feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.75rem,5vw,5rem);align-items:center;margin-top:clamp(4rem,8vw,7rem)}
+.home .mx-feature-copy{display:grid;gap:1.4rem;justify-items:start;min-width:0}
+.home .mx .mx-h{font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.03em;line-height:1.22;font-size:clamp(1.15rem,2.2vw,1.8rem);color:var(--mx-metal)}
+.home .mx-stage{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:var(--mx-panel);border:1px solid var(--mx-rule)}
+.home .mx-stage.sq{aspect-ratio:16/15}
+.home .mx-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.home .mx-steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;border-top:1px solid var(--mx-rule);width:100%}
+.home .mx-steps li{counter-increment:st;display:grid;grid-template-columns:1.5rem 4.6rem minmax(0,1fr);gap:.75rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--mx-rule)}
+.home .mx-steps li::before{content:counter(st);font-family:var(--f-mono);font-size:.75rem;color:var(--mx-gold)}
+.home .mx-steps b{font-weight:400;color:var(--mx-metal)}
+.home .mx-steps span{color:var(--mx-metal-2);font-size:.92rem;line-height:1.5}
+.home .sf-fr{fill:none;stroke:var(--mx-metal);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:0;stroke-linecap:square}
+.home .sf-gl{fill:rgba(156,201,186,.15);stroke:var(--mx-metal-2);stroke-width:1.5}
+.home .sf-leaf{fill:rgba(156,201,186,.2);stroke:var(--mx-metal);stroke-width:3}
+.home :is(.sf-dl,.sf-dr){transform-box:fill-box}
+.home .sf-dl{transform-origin:0 50%}.home .sf-dr{transform-origin:100% 50%}
+.home .sf-sign{font-family:var(--f-matrix);font-size:19px;letter-spacing:9px;fill:var(--mx-gold)}
+.home .sf-walk{fill:var(--mx-metal);transform:translate(150px,440px);opacity:0}
+.home .live .sf-all{animation:sfAll 12s linear infinite}
+.home .live .sf-fr.d1{animation:sfD1 12s linear infinite}.home .live .sf-fr.d2{animation:sfD2 12s linear infinite}.home .live .sf-fr.d3{animation:sfD3 12s linear infinite}
+.home .live .sf-gl.g1{animation:sfG1 12s linear infinite}.home .live .sf-gl.g2{animation:sfG2 12s linear infinite}.home .live .sf-gl.g3{animation:sfG3 12s linear infinite}
+.home .live :is(.sf-dl,.sf-dr){animation:sfDoor 12s linear infinite}
+.home .live .sf-sign{animation:sfSign 12s linear infinite}
+.home .live .sf-glow{animation:sfGlowK 12s linear infinite}
+.home .live .sf-walk{animation:sfWalk 12s linear infinite}
+@keyframes sfAll{0%{opacity:0}3%,95%{opacity:1}100%{opacity:0}}
+@keyframes sfD1{0%,2%{stroke-dashoffset:1}12%,100%{stroke-dashoffset:0}}
+@keyframes sfD2{0%,8%{stroke-dashoffset:1}18%,100%{stroke-dashoffset:0}}
+@keyframes sfD3{0%,14%{stroke-dashoffset:1}24%,100%{stroke-dashoffset:0}}
+@keyframes sfG1{0%,24%{transform:translateY(-380px);opacity:0}25%{opacity:1}34%,100%{transform:none;opacity:1}}
+@keyframes sfG2{0%,30%{transform:translateY(-380px);opacity:0}31%{opacity:1}40%,100%{transform:none;opacity:1}}
+@keyframes sfG3{0%,36%{transform:translateY(-380px);opacity:0}37%{opacity:1}47%,100%{transform:none;opacity:1}}
+@keyframes sfDoor{0%,48%{transform:scaleX(0)}60%,78%{transform:none}85%,100%{transform:scaleX(.3)}}
+@keyframes sfSign{0%,66%{fill:var(--mx-metal-2)}70%,100%{fill:var(--mx-gold)}}
+@keyframes sfGlowK{0%,66%{opacity:0}74%,100%{opacity:1}}
+@keyframes sfWalk{0%,74%{transform:translate(150px,440px);opacity:0}76%{opacity:1}86%{transform:translate(400px,440px) scale(1);opacity:1}93%,100%{transform:translate(400px,424px) scale(.78);opacity:0}}
+@keyframes sfP1{0%,23.98%{opacity:1}24%,100%{opacity:.38}}
+@keyframes sfP2{0%,23.99%{opacity:.38}24%,47.98%{opacity:1}48%,100%{opacity:.38}}
+@keyframes sfP3{0%,47.99%{opacity:.38}48%,65.98%{opacity:1}66%,100%{opacity:.38}}
+@keyframes sfP4{0%,65.99%{opacity:.38}66%,99.98%{opacity:1}}
+.home #sfBlock.live .mx-steps li:nth-child(1){animation:sfP1 12s linear infinite}
+.home #sfBlock.live .mx-steps li:nth-child(2){animation:sfP2 12s linear infinite}
+.home #sfBlock.live .mx-steps li:nth-child(3){animation:sfP3 12s linear infinite}
+.home #sfBlock.live .mx-steps li:nth-child(4){animation:sfP4 12s linear infinite}
+.home .mx-int{margin-top:clamp(4rem,8vw,7rem)}
+.home .mx-int-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem;align-items:end;margin-bottom:clamp(2rem,4vw,3rem)}
+.home .mx-int-head .label{margin-bottom:1.1rem}
+.home .mx-int-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);row-gap:clamp(2rem,4vw,3rem)}
+.home .mx-int-card{display:grid;gap:.8rem;align-content:start;min-width:0}
+.home .mx-int-card h4{margin:.5rem 0 0;font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.84rem;line-height:1.4;color:var(--mx-metal)}
+.home .mx-int-card p{color:var(--mx-metal-2);font-size:.95rem}
+.home :is(.mx-stage,.dw-scroll) .soft{fill:var(--mx-metal-2);opacity:.5}
+.home :is(.mx-stage,.dw-scroll) .gold{fill:var(--mx-gold)}
+.home :is(.i-door,.i-p2,.i-p3,.i-sh,.i-flush,.i-pivot,.i-ghost){transform-box:fill-box;transition:transform .9s var(--ease)}
+.home .i-sh{transform-origin:100% 50%}
+.home .i-flush{transform-origin:0 50%}
+.home .i-pivot{transform-origin:25% 50%}
+.home .i-water{fill:none;stroke:var(--glass);stroke-width:1.6;stroke-dasharray:4 10;stroke-linecap:round}
+.home .mx-int-card:hover .i-door{transform:translateX(-94px)}
+.home .mx-int-card:hover .i-p2{transform:translateX(-88px)}
+.home .mx-int-card:hover .i-p3{transform:translateX(-176px)}
+.home .mx-int-card:hover .i-sh{transform:scaleX(.38) skewY(-6deg)}
+.home .mx-int-card:hover .i-flush{transform:scaleX(.3) skewY(7deg)}
+.home .mx-int-card:hover .i-pivot{transform:scaleX(.1)}
+.home .mx-int-card:hover .i-ghost{transform:translateX(-96px)}
+.home .live .i-door{animation:iDoor 8s ease-in-out infinite}
+.home .live .i-p2{animation:iP2 8s ease-in-out infinite 1s}
+.home .live .i-p3{animation:iP3 8s ease-in-out infinite 1s}
+.home .live .i-sh{animation:iSh 8s ease-in-out infinite 2s}
+.home .live .i-water{animation:iWater .5s linear infinite}
+.home .live .i-flush{animation:iFlush 8s ease-in-out infinite}
+.home .live .i-pivot{animation:iPivot 8s ease-in-out infinite}
+.home .live .i-ghost{animation:iGhost 8s ease-in-out infinite}
+@keyframes iDoor{0%,15%{transform:none}42%,66%{transform:translateX(-94px)}92%,100%{transform:none}}
+@keyframes iP2{0%,15%{transform:none}42%,66%{transform:translateX(-88px)}92%,100%{transform:none}}
+@keyframes iP3{0%,15%{transform:none}42%,66%{transform:translateX(-176px)}92%,100%{transform:none}}
+@keyframes iSh{0%,15%{transform:none}42%,66%{transform:scaleX(.38) skewY(-6deg)}92%,100%{transform:none}}
+@keyframes iWater{to{stroke-dashoffset:-14}}
+@keyframes iFlush{0%,15%{transform:none}42%,66%{transform:scaleX(.3) skewY(7deg)}92%,100%{transform:none}}
+@keyframes iPivot{0%,15%{transform:none}42%,66%{transform:scaleX(.1)}92%,100%{transform:none}}
+@keyframes iGhost{0%,15%{transform:none}42%,66%{transform:translateX(-96px)}92%,100%{transform:none}}
+.home .mx-sub{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;border-top:1px solid var(--mx-rule);padding-top:1.1rem;margin:clamp(2.75rem,5.5vw,4.25rem) 0 1.6rem}
+.home .mx-sub h4{margin:0;font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.98rem;line-height:1.4;color:var(--mx-metal)}
+.home .mx-sub span{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;color:var(--mx-gold)}
+.home .dw{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem}
+.home .dw-scroll{overflow-x:auto;border:1px solid var(--mx-rule);background:var(--mx-panel);min-width:0}
+.home .dw-scroll svg{display:block;width:100%;min-width:760px;height:auto}
+.home .dw-scroll .t{font-family:var(--f-mono);font-size:13px;letter-spacing:2px;fill:var(--mx-metal-2)}
+/* unscoped as in the prototype, where this later rule also makes the door sensor (band 6) a gold ring */
+.home .led{fill:none;stroke:var(--mx-gold);stroke-width:3;stroke-linecap:round}
+.home :is(.dw-dl,.dw-dr,.dw-sl,.dw-d){transform-box:fill-box}
+.home .dw-dl{transform-origin:0 50%}.home .dw-dr{transform-origin:100% 50%}
+.home .mx-steps.dw-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home .mx-steps.dw-steps li{grid-template-columns:minmax(0,1fr);gap:.35rem;align-content:start;padding:1rem 1rem .2rem 0;border-bottom:0}
+.home .mx-steps.dw-steps li+li{padding-left:1rem;border-left:1px solid var(--mx-rule)}
+.home .mx-chips li{border-color:var(--mx-rule);color:var(--mx-metal-2)}
+.home .live :is(.dw-dl,.dw-dr){animation:dwDoor 14s linear infinite}
+.home .live .dw-led{animation:dwLed 14s linear infinite}
+.home .live .dw-s{animation:dwS1 14s linear infinite}
+.home .live .dw-s.s2{animation-name:dwS2}.home .live .dw-s.s3{animation-name:dwS3}.home .live .dw-s.s4{animation-name:dwS4}.home .live .dw-s.s5{animation-name:dwS5}.home .live .dw-s.s6{animation-name:dwS6}.home .live .dw-s.s7{animation-name:dwS7}
+.home .live .dw-sl{animation:dwSlide 14s linear infinite}
+.home .live :is(.dw-d.d1,.dw-d.d4){animation:dwDrA 14s linear infinite}
+.home .live :is(.dw-d.d2,.dw-d.d3){animation:dwDrB 14s linear infinite}
+.home .live .dw-base{animation:dwBase 14s linear infinite}
+@keyframes dwDoor{0%,3%{transform:none}11%,21%{transform:scaleX(.28)}28%,100%{transform:none}}
+@keyframes dwLed{0%,5%{opacity:.15}12%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwSlide{0%,52%{transform:none}62%,70%{transform:translateX(154px)}78%,100%{transform:none}}
+@keyframes dwDrA{0%,77%{transform:none}83%,91%{transform:translate(-5px,5px)}97%,100%{transform:none}}
+@keyframes dwDrB{0%,80%{transform:none}86%,92%{transform:translate(5px,5px)}98%,100%{transform:none}}
+@keyframes dwBase{0%,75%{opacity:.15}80%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS1{0%,26%{opacity:.15}28%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS2{0%,29%{opacity:.15}31%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS3{0%,32%{opacity:.15}34%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS4{0%,35%{opacity:.15}37%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS5{0%,38%{opacity:.15}40%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS6{0%,41%{opacity:.15}43%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS7{0%,44%{opacity:.15}46%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwP1{0%,24.98%{opacity:1}25%,100%{opacity:.38}}
+@keyframes dwP2{0%,24.99%{opacity:.38}25%,49.98%{opacity:1}50%,100%{opacity:.38}}
+@keyframes dwP3{0%,49.99%{opacity:.38}50%,74.98%{opacity:1}75%,100%{opacity:.38}}
+@keyframes dwP4{0%,74.99%{opacity:.38}75%,99.98%{opacity:1}}
+.home #dwBlock.live .mx-steps li:nth-child(1){animation:dwP1 14s linear infinite}
+.home #dwBlock.live .mx-steps li:nth-child(2){animation:dwP2 14s linear infinite}
+.home #dwBlock.live .mx-steps li:nth-child(3){animation:dwP3 14s linear infinite}
+.home #dwBlock.live .mx-steps li:nth-child(4){animation:dwP4 14s linear infinite}
+
 /* ---------- 8 appointment ---------- */
 .home .visit-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .home .visit-copy { display: grid; gap: 1.5rem; justify-items: start; }
@@ -411,8 +630,21 @@
 .home .contact dd { margin: 0; overflow-wrap: anywhere; }
 
 /* ---------- responsive (the prototype's 900px and 560px) ---------- */
+@media (max-width: 68.75rem) and (min-width: 56.3125rem) {
+  .home .mx-grid { grid-template-columns: repeat(2, 1fr); }
+  .home .mx-card:nth-child(odd) { border-left: 0; }
+  .home .mx-card:nth-child(n + 3) { border-top: 1px solid var(--mx-rule); }
+}
 @media (max-width: 56.25rem) {
-  .home :is(.hero-grid, .range-head, .visit-grid) { grid-template-columns: minmax(0, 1fr); }
+  .home :is(.hero-grid, .range-head, .visit-grid, .feature, .feature.flip) { grid-template-columns: minmax(0, 1fr); }
+  .home .feature.flip .stage { order: 0; }
+  .home :is(.mx-head, .mx-feature, .mx-int-head, .mx-int-grid) { grid-template-columns: minmax(0, 1fr); }
+  .home .mx-steps.dw-steps { grid-template-columns: minmax(0, 1fr); }
+  .home .mx-steps.dw-steps li, .home .mx-steps.dw-steps li + li { padding: 0.8rem 0; border-left: 0; border-bottom: 1px solid var(--mx-rule); }
+  .home .mx-grid { grid-template-columns: 1fr; }
+  .home .mx-card { border-left: 0; border-top: 1px solid var(--mx-rule); }
+  .home .mx-card:first-child { border-top: 0; }
+  .home .mx-draw { max-width: 190px; }
   .home .hero-copy { padding-bottom: 0; }
   .home .panes { height: clamp(15rem, 62vw, 22rem); margin-top: 1rem; }
   .home .houses { grid-template-columns: 1fr; }

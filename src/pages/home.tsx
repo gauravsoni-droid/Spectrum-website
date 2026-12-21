@@ -3,7 +3,7 @@ import { Link } from '../lib/router'
 import { phoneHref, settings } from '../lib/content'
 import { playMotion, reducedMotion } from '../lib/motion'
 import { EnquiryForm, appointmentFields } from '../components/forms'
-import { AC_ART, CHART_ART, DGU_ART, LENS_ART, PVB_ART } from './home-art'
+import { AC_ART, CHART_ART, DGU_ART, DOOR_ART, DW_ART, INT_ART, LENS_ART, MX_DRAW, PVB_ART, SF_ART, SW_ART } from './home-art'
 
 // The home page from the client prototype (spectrum-homepage-prototype-standalone.html), band by band.
 // Styles: home.css, scoped under .home. The intro runs before React (index.html, public/intro.js).
@@ -254,13 +254,13 @@ const SECT = {
   ),
 }
 
-// Switchable glass has no page yet; until its band arrives (phase 3, C3, #switchable) the line opens the quote form for it.
+// Switchable glass has no page yet; its line goes to its band below (#switchable).
 const RANGE: { name: string; tag?: string; to: string; text: string; sect: keyof typeof SECT }[] = [
   { name: 'Laminated glass', tag: 'Flagship', to: '/glass/laminated', sect: 'laminated', text: 'Our most important product. PVB and EVA interlayers, bonded on our fully automatic 3 × 6 m LNBF line with autoclave.' },
   { name: 'Toughened glass', to: '/glass/toughened', sect: 'toughened', text: 'Four to five times stronger than ordinary glass. Panels up to 2.8 × 5.0 m.' },
   { name: 'Insulating glass', to: '/glass/insulating', sect: 'insulating', text: 'Double-glazed units that keep heat and noise out. See what they do.' },
   { name: 'Decorative glass', to: '/glass/decorative', sect: 'decorative', text: 'Frosted and sandblasted finishes, with holes, cut-outs and edges made to drawing.' },
-  { name: 'Switchable glass', tag: 'New', to: '/quote?product=Switchable%20glass', sect: 'switchable', text: 'Clear to private at the touch of a switch.' },
+  { name: 'Switchable glass', tag: 'New', to: '#switchable', sect: 'switchable', text: 'Clear to private at the touch of a switch.' },
 ]
 
 /** Band 3. The capability figures, then the five lines of glass, each with its cross-section. */
@@ -455,6 +455,275 @@ function DoubleGlazing() {
   )
 }
 
+/**
+ * Band 6. New: switchable glass, then automatic sliding doors. The glass switches itself every 2.8 s while on screen
+ * and motion is on, until someone touches the switch or the picture; the door scene is one 9 s loop (home.css).
+ */
+function Fresh() {
+  const sw = useRef<HTMLDivElement>(null)
+  const door = useRef<HTMLDivElement>(null)
+  const [on, setOn] = useState(true)
+  const [touched, setTouched] = useState(false)
+  useLive(sw)
+  useLive(door)
+  useEffect(() => {
+    if (touched) return
+    const t = setInterval(() => {
+      if (!reducedMotion() && sw.current?.classList.contains('live')) setOn((v) => !v)
+    }, 2800)
+    return () => clearInterval(t)
+  }, [touched])
+  const flip = () => {
+    setTouched(true)
+    setOn((v) => !v)
+  }
+  return (
+    <section className="band fresh" id="switchable" aria-label="New: switchable glass and automatic sliding doors">
+      <div className="container">
+        <div className="feature">
+          {/* a mouse shortcut beside the switch, which is the keyboard and screen reader control */}
+          <div ref={sw} className="stage clip" data-state={on ? 'on' : 'off'} onClick={flip}>
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: SW_ART }} />
+            <div className="sw-panels" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            {/* no aria-live: it changes by itself every 2.8 s; the switch announces its own state */}
+            <div className="sw-chip" aria-hidden="true">
+              {on ? 'Power on · Clear' : 'Power off · Private'}
+            </div>
+          </div>
+          <div className="feature-copy">
+            <span className="label rv">New · Switchable glass</span>
+            <h2>Clear when you want to show. Private when you don't.</h2>
+            <p className="lede rv">A liquid-crystal film is laminated between two panes. With the power on, the glass is clear. Switch it off and it turns frosted. It works from a wall switch or a remote.</p>
+            <div className="switch-row rv" data-state={on ? 'on' : 'off'}>
+              <span data-on="0">Private</span>
+              <button className="switch" type="button" role="switch" aria-checked={on} aria-label="Glass power" onClick={flip} />
+              <span data-on="1">Clear</span>
+            </div>
+            <ul className="chips rv" aria-label="Where it is used">
+              <li>Showroom fronts</li>
+              <li>Cabins and meeting rooms</li>
+              <li>Clinics</li>
+              <li>Bathrooms</li>
+            </ul>
+            <Link to="/quote?product=Switchable%20glass" className="btn ghost rv">
+              <Arrow />
+              Ask about switchable glass
+            </Link>
+          </div>
+        </div>
+
+        <div className="feature flip" id="autodoors">
+          <div ref={door} className="stage door-stage clip">
+            <svg
+              viewBox="0 0 800 500"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label="A showroom entrance. The sliding glass doors open as a person approaches and close behind them."
+              dangerouslySetInnerHTML={{ __html: DOOR_ART }}
+            />
+          </div>
+          <div className="feature-copy">
+            <span className="label rv">New · Automatic sliding doors</span>
+            <h2>An entrance that opens itself.</h2>
+            <p className="lede rv">Sensor-operated sliding doors for stores and showrooms. They open on approach and close behind you. The leaves are our toughened glass, set in Matrix Aluminium frames.</p>
+            <ul className="chips rv" aria-label="Where they are used">
+              <li>Showrooms</li>
+              <li>Retail stores</li>
+              <li>Banks</li>
+              <li>Hospitals</li>
+              <li>Hotels</li>
+            </ul>
+            <Link to="/quote?product=Automatic%20sliding%20doors" className="btn ghost rv">
+              <Arrow />
+              Ask about automatic doors
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Doors, Windows and Facades have pages; Interiors has none yet, so it opens the quote form.
+const MX_RANGES = [
+  { name: 'Doors', to: '/aluminium/doors', text: 'Sliding, hinged and slim-profile doors, glazed with our own glass.' },
+  { name: 'Windows', to: '/aluminium/windows', text: 'Sliding and casement windows, glazed with our double-glazed units for a quieter, cooler room.' },
+  { name: 'Facades', to: '/aluminium/facades', text: 'Curtain walling and shopfronts, in our profiles and our glass.' },
+  { name: 'Interiors', to: '/quote?product=Matrix%20Interiors&family=aluminium', text: 'Doors, partitions, showers, wardrobes and dressing rooms.' },
+]
+
+const SF_STEPS = [
+  ['Frame', 'Matrix aluminium profiles go up first.'],
+  ['Glass', 'Toughened or laminated panels from our plants are set in.'],
+  ['Doors', 'The door leaves are hung and fitted with hardware.'],
+  ['Open', 'Lights on. Frame and glass came from one company.'],
+]
+
+const INTERIORS = [
+  ['Flush doors', 'Door and wall in one plane, with the aluminium frame hidden. Wood or glass leaf.'],
+  ['Pivot doors', 'Tall glass doors that turn on a floor pivot, with no side hinges.'],
+  ['Sliding doors', 'Slim linked panels that follow each other and stack to one side.'],
+  ['Concealed-track doors', 'A sliding door with no track in sight. It glides across the wall.'],
+  ['Partitions and cabins', 'Glazed office walls with sliding or hinged doors, clear or with a frosted band.'],
+  ['Shower enclosures', 'Toughened glass enclosures, made to measure, with matching hardware.'],
+]
+
+const DW_STEPS = [
+  ['Glass wardrobes', 'Aluminium-framed glass shutters on soft-closing hinges, lit from inside.'],
+  ['LED shelves and columns', 'Floor-to-ceiling columns carrying lit shelves and hanging rails.'],
+  ['Sliding wardrobes', 'Sliding fronts in glass or panel, in slim aluminium frames.'],
+  ['Dressing islands', 'Centre islands with drawers and a glass top.'],
+]
+
+const Steps = ({ steps, className = '' }: { steps: string[][]; className?: string }) => (
+  <ol className={`mx-steps rv ${className}`}>
+    {steps.map(([name, text]) => (
+      <li key={name}>
+        <b>{name}</b>
+        <span>{text}</span>
+      </li>
+    ))}
+  </ol>
+)
+
+/** One interior system. Each card is live on its own (the prototype's .mx-int-card), so only those on screen move. */
+function IntCard({ art, name, text }: { art: string; name: string; text: string }) {
+  const ref = useRef<HTMLElement>(null)
+  useLive(ref)
+  return (
+    <article ref={ref} className="mx-int-card rv">
+      <div className="mx-stage sq">
+        <svg viewBox="0 0 320 300" aria-hidden="true" dangerouslySetInnerHTML={{ __html: art }} />
+      </div>
+      <h4>{name}</h4>
+      <p>{text}</p>
+    </article>
+  )
+}
+
+/**
+ * Band 7. Matrix Aluminium in its own graphite world (Syncopate headings, silver logo): the four ranges, a shopfront
+ * that builds itself (one 12 s loop) and the interior systems, ending in a dressing room (one 14 s loop) that scrolls
+ * sideways on narrow screens. The step lists light up in time with their loops, so keep the durations together.
+ */
+function Matrix() {
+  const grid = useRef<HTMLDivElement>(null)
+  const sf = useRef<HTMLDivElement>(null)
+  const dw = useRef<HTMLDivElement>(null)
+  useLive(grid)
+  useLive(sf)
+  useLive(dw)
+  return (
+    <section className="band mx" id="aluminium" aria-labelledby="mx-title">
+      <div className="container">
+        <div className="mx-lockup rv">
+          {/* the client's silver and orange logo for dark grounds, in place of the prototype's drawn lockup */}
+          <img src="/brand/matrix-logo-dark.webp" alt={settings.matrixName} width={960} height={230} loading="lazy" decoding="async" />
+        </div>
+        <div className="mx-head">
+          <h2 id="mx-title">Doors, windows, facades and interiors. One source.</h2>
+          <div className="mx-side">
+            <p className="lede rv">We make the glass at Spectrum and the aluminium profiles at Matrix. You get the complete solution from one group, and one company answers for it.</p>
+            <Link to="/aluminium" className="btn gold rv">
+              <Arrow />
+              Explore Matrix Aluminium
+            </Link>
+          </div>
+        </div>
+        <div ref={grid} className="mx-grid">
+          {MX_RANGES.map((m, i) => (
+            <Link key={m.name} to={m.to} className="mx-card rv" style={{ '--d': `${i * 120}ms` } as CSSProperties}>
+              <svg className="mx-draw" viewBox="0 0 240 280" aria-hidden="true" dangerouslySetInnerHTML={{ __html: MX_DRAW[i] }} />
+              <h3>
+                {m.name} <Go />
+              </h3>
+              <p>{m.text}</p>
+            </Link>
+          ))}
+        </div>
+        <div className="mx-also rv">
+          <span>Glass and aluminium profiles, both made in-house</span>
+          <span>Shopfronts and interiors, in detail below</span>
+        </div>
+
+        <div ref={sf} className="mx-feature" id="sfBlock">
+          <div className="mx-stage clip">
+            <svg
+              viewBox="0 0 800 500"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label="A shopfront being built. The aluminium frame goes up, the glass panels are set, the doors are hung, then the lights come on and a customer walks in."
+              dangerouslySetInnerHTML={{ __html: SF_ART }}
+            />
+          </div>
+          <div className="mx-feature-copy">
+            <span className="label rv">Shopfronts</span>
+            <h3 className="mx-h" data-split>
+              A shopfront, from bare opening to open doors.
+            </h3>
+            <p className="lede rv">Our aluminium profiles and our own glass, supplied together for stores and showrooms.</p>
+            <Steps steps={SF_STEPS} />
+            <Link to="/quote?product=Aluminium%20shopfront&family=aluminium" className="btn gold rv">
+              <Arrow />
+              Ask about shopfronts
+            </Link>
+          </div>
+        </div>
+
+        <div className="mx-int">
+          <div className="mx-int-head">
+            <div>
+              <span className="label rv">Interior solutions</span>
+              <h3 className="mx-h" data-split>
+                Interiors, framed in aluminium.
+              </h3>
+            </div>
+            <p className="lede rv">Slim aluminium systems with our own glass, for every room. Doors, partitions, showers, wardrobes and dressing rooms: we make all of them.</p>
+          </div>
+
+          <div className="mx-sub rv">
+            <h4>Doors, partitions and showers</h4>
+            <span>Six systems</span>
+          </div>
+          <div className="mx-int-grid">
+            {INTERIORS.map(([name, text], i) => (
+              <IntCard key={name} art={INT_ART[i]} name={name} text={text} />
+            ))}
+          </div>
+
+          <div className="mx-sub rv">
+            <h4>Wardrobes and dressing rooms</h4>
+            <span>One room, four systems</span>
+          </div>
+          <div ref={dw} className="dw" id="dwBlock">
+            {/* wider than a phone: it scrolls sideways inside its own box (tabIndex so keyboards can scroll it too) */}
+            <div
+              className="dw-scroll clip"
+              tabIndex={0}
+              role="img"
+              aria-label="A dressing room. On the left a glass wardrobe opens and lights up inside. In the centre, lit shelves on floor-to-ceiling columns switch on one by one above a drawer island. On the right a sliding wardrobe door glides open."
+            >
+              <svg viewBox="0 0 1200 460" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DW_ART }} />
+            </div>
+            <Steps steps={DW_STEPS} className="dw-steps" />
+            <ul className="chips mx-chips rv" aria-label="Also made">
+              <li>Walk-in closets</li>
+              <li>Edge handles</li>
+              <li>Kitchen profiles</li>
+              <li>Storage boxes</li>
+              <li>Hanging accessories</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /** Band 8. The appointment form (forms.tsx), here ahead of its restyle to the prototype's underlined fields (C5). */
 function Visit() {
   return (
@@ -495,6 +764,8 @@ export function Home() {
       <GlassRange />
       <Laminated />
       <DoubleGlazing />
+      <Fresh />
+      <Matrix />
       <Visit />
     </div>
   )

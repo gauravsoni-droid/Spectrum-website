@@ -3,7 +3,7 @@
 > Sources, all in the repo root: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026), the prototype **`spectrum-homepage-prototype-standalone.html`** (copy markup, CSS and script from it), and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s, gitignored; to view it, pull frames with the ffmpeg in `C:/Users/01/AppData/Local/Temp/claude/s/665333147817/scratchpad/ffpkg/imageio_ffmpeg/binaries/`).
 > Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
 
-## Status (21 Dec 2026): phase 3 under way, C1 and C2 done, next is C3
+## Status (21 Dec 2026): phase 3 under way, C1 to C4 done, next is C5
 
 | Phase | State | Commit on `staging` |
 |---|---|---|
@@ -11,7 +11,7 @@
 | 2a Switch, offices, meeting places, appointment form, quote pre-fill | Done | `4932965` |
 | 2b Footer | Done | `5fcd63c` |
 | 2c Palette, Matrix tokens, Syncopate | Done | `ca737ce` |
-| **3 Home rebuild, bands C1 to C5** | **C1 done; C2 done, not committed yet; next C3** | C1 `cf4c627`, (C2) |
+| **3 Home rebuild, bands C1 to C5** | **C1 to C3 committed; C4 done, not committed yet; next C5** | C1 `cf4c627`, C2 `f637a54`, C3 (user's commit), (C4) |
 | 4 Final checks | To do | |
 | 5 Real material from the owner | Waiting on the owner | |
 
@@ -103,12 +103,29 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 > - Title and description in `routes.tsx` are now the headline and the lede.
 > - Checked: build and type check (66 pages); 1440, 900, 400, 390, 320 px with no sideways scroll and no console errors; intro once per tab, skipped on reload and on in-app navigation; reduced motion still, Play starts the reveals; every home link resolves; wording search clean ("the largest" only appears about our own maximum sizes; LNBF correct).
 
-> **C2 done (21 Dec 2026), waiting for the user to commit.** Bands 4 (laminated glass and the autoclave) and 5 (double glazing), in `home.tsx` (`Laminated`, `DoubleGlazing`).
+> **C2 done and committed: `f637a54` (21 Dec 2026).** Bands 4 (laminated glass and the autoclave) and 5 (double glazing), in `home.tsx` (`Laminated`, `DoubleGlazing`).
 > - **Artwork** in `src/pages/home-art.ts` (`PVB_ART`, `AC_ART`, `LENS_ART`, `CHART_ART`, `DGU_ART`): the inner markup of the prototype's SVGs, copied by a script so it is identical, rendered with `dangerouslySetInnerHTML` inside an `<svg>` that carries the viewBox and the prototype's `aria-label`. The script (scratchpad, not kept) also ported the CSS: lines 175 to 176, 214 to 337, 339 to 412 and 464 to 519 of the prototype, every selector prefixed with `.home`, small type raised to 0.75rem. `.film` and `.dot` were narrowed to `.dgu-stage`, because C1 uses those names. `.home` maps the prototype's variable names (`--night`, `--glass`, `--mx-gold`, `--heat`, `--deep` …) to the site's tokens, so later bands port the same way.
 > - **`useLive(ref)`** is the prototype's `live` observer (25 % visible) and **`useSteps(steps)`** its `cycler()`: 5.2 s per step while live and motion is on, stopped for good by a tab press. `live` and `.in` are set on the DOM, never through `className`; the prototype's `.auto` is the attribute `data-auto` on the tabs for the same reason. Every observer and timer is cleaned up when the page is left.
 > - **Autoclave:** one 16 s linear timeline, durations as in the prototype; `.live` goes on the whole `.ac` block.
 > - **"Ask about laminated glass"** → `/quote?product=PVB%20laminated%20glass&family=laminated`; **"Ask about double glazing"** → `/quote?product=Double-glazed%20units&family=insulating` (the prototype sent both to `#visit`).
 > - Checked: build and type check (66 pages, home chunk 9 KB gzipped with the artwork); 1440 px: steps advance only on screen, a tab press stops them, every step and all five glazing modes drawn as in the prototype, the autoclave frames match; 900, 400, 390, 320 px: one column, square stages below 35rem, no sideways scroll; reduced motion: still, tabs work, Play starts the cycling; no console or hydration errors.
+
+> **C3 done and committed by the user (21 Dec 2026).** Band 6 (switchable glass and automatic sliding doors), `Fresh` in `home.tsx`, section `#switchable` with `#autodoors` inside it.
+> - **Artwork:** `SW_ART` and `DOOR_ART` in `home-art.ts`, copied by the same kind of script. The door scene uses the `#glow` gradient defined in the switchable SVG, as in the prototype, so both must stay on the page together.
+> - **CSS:** prototype lines 168 to 212 under `.home`, small type raised to 0.75rem. `.fresh` uses `--color-paper-3` (the prototype's paper-2 `#e6e2d9` is close to it; our paper-2 is lighter). `.btn.ghost` added (ink outline, ink wipe on hover). One addition: a pointer cursor on the switchable picture, because clicking it switches the glass.
+> - **Switch:** React state; the stage and the switch row show it through `data-state` (not `className`, which would strip the `.in` that `useReveal` adds; the prototype's `.switch-row.on` is `[data-state="on"]`). It flips every 2.8 s while the stage is live and motion is on, until the switch or the picture is touched. **Deliberate difference:** the "Power on · Clear" tag has no `aria-live` and is `aria-hidden`, because it changes by itself every 2.8 s and would keep interrupting a screen reader; the `role="switch"` button announces its own state.
+> - **Doors:** `useLive` on the stage; the 9 s loop runs only while it is live.
+> - **Links:** the glass range's Switchable line now goes to `#switchable`. "Ask about switchable glass" → `/quote?product=Switchable%20glass`; "Ask about automatic doors" → `/quote?product=Automatic%20sliding%20doors` (the prototype sent both to `#visit`).
+> - Checked in headless Edge: build and type check (66 pages); 1440 px: the switch flips on time, stays put after a click, the reveal classes survive, the doors open as the walker reaches them, the range line jumps to the band; 900, 400, 390, 320 px: one column with the picture first, no sideways scroll; reduced motion: still (no flipping, no door loop), the switch still works by hand; no console errors.
+
+> **C4 done (21 Dec 2026), waiting for the user to commit.** Band 7, Matrix Aluminium (`#aluminium`), `Matrix` and `IntCard` in `home.tsx`.
+> - **Artwork:** `MX_DRAW` (4 range drawings), `SF_ART` (shopfront), `INT_ART` (6 interior systems) and `DW_ART` (dressing room) in `home-art.ts`, copied by script (the button arrows filtered out).
+> - **CSS:** prototype lines 37, 52 to 53, 413 to 462 and 522 to 649 under `.home`, plus its 1100 px two-column card rule and the 900 px collapse. Mono text raised to 0.75rem. The prototype's unscoped `.led` rule also restyles the door sensor in band 6 as a gold ring; kept, so both scenes match the prototype (C3's `.led` glass fill was dead in the prototype too and was removed).
+> - **Logo:** the silver and orange `matrix-logo-dark.webp` replaces the prototype's drawn lockup (`.mx-mark`, `.mx-word`, not ported). Its tagline still says "Doors • Windows • Facades" (phase 0 item for the client).
+> - **Links:** the four range cards are links: Doors, Windows, Facades → `/aluminium/doors`, `/windows`, `/facades`; Interiors → `/quote?product=Matrix%20Interiors&family=aluminium`. "Explore Matrix Aluminium" → `/aluminium`; "Ask about shopfronts" → `/quote?product=Aluminium%20shopfront&family=aluminium` (the prototype sent all of them to `#visit`). Each card shows a small gold arrow in its title, as the other home links do.
+> - **Live:** `useLive` on the card grid, the shopfront block and the dressing room block, and **on each interior card on its own** (`IntCard`). The shopfront's four steps light up on its 12 s loop and the room's four on its 14 s loop.
+> - **Dressing room:** in its own `overflow-x: auto` box with a 760 px minimum width (scrolls sideways below that), focusable so a keyboard can scroll it, `role="img"` with the prototype's label.
+> - Checked in headless Edge: build and type check (66 pages; home chunk 15 KB gzipped); 1440, 1000 (two-column cards), 900, 400, 390, 320 px: no page sideways scroll, no console errors, links as above, Syncopate on the headings; reduced motion: still, finished shopfront shown, Play starts the loops.
 
 **Setup (with the first band)**
 - New `src/styles/home.css`, ported from the prototype's `<style>` and scoped under `.home` so nothing leaks to inner pages. It uses the live fonts (Geist and Geist Mono), not the prototype's stand-ins.
@@ -127,8 +144,8 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 | C1 | 3 Capability strip and glass range | `#glass`, `.facts`, `.rows` | 3 × 6 m, 2.8 × 5.0 m, 2 plants. Five lines: Laminated (Flagship) → `/glass/laminated/`, Toughened, Insulating and Decorative → their family pages, Switchable (New) → `#switchable`. |
 | C2 | 4 PVB laminated glass and autoclave | `#pvb`, `#pvbStage`, `#acBlock` | Four steps as `<button aria-pressed>`, 5.2 s each, until clicked. Autoclave on one 16 s linear timeline; don't change any single duration. Stages switch to square below 560 px. |
 | C2 | 5 Double glazing | `#dgu`, `#dguStage` | Five benefits, same pattern as the steps. |
-| C3 | 6 Switchable glass and automatic doors | `#switchable`, `#swStage`, `#autodoors`, `#doorStage` | The switch is `role="switch"` and toggles itself every 2.8 s until touched. Door loop 9 s. "Ask about…" → quote form, pre-filled. |
-| C4 | 7 Matrix Aluminium | `#aluminium`, `#mxGrid`, `#sfBlock`, `#mxInt`, `#dwBlock` | Graphite, metal, champagne, Syncopate. Four ranges: Doors, Windows, Facades → their pages; Interiors → quote form. Shopfront on a 12 s timeline. **`live` goes on each interior card, not the block.** The dressing room sits in its own `overflow-x: auto` box with a 760 px minimum width. |
+| C3 ✓ | 6 Switchable glass and automatic doors | `#switchable`, `#swStage`, `#autodoors`, `#doorStage` | The switch is `role="switch"` and toggles itself every 2.8 s until touched. Door loop 9 s. "Ask about…" → quote form, pre-filled. |
+| C4 ✓ | 7 Matrix Aluminium | `#aluminium`, `#mxGrid`, `#sfBlock`, `#mxInt`, `#dwBlock` | Graphite, metal, champagne, Syncopate. Four ranges: Doors, Windows, Facades → their pages; Interiors → quote form. Shopfront on a 12 s timeline. **`live` goes on each interior card, not the block.** The dressing room sits in its own `overflow-x: auto` box with a 760 px minimum width. |
 | C5 | 8 Appointment form | `#visit` | The `visit` form from phase 2, styled like the prototype. **In place since C1 with the site's form styling; C5 restyles it.** |
 | C5 | 9 Footer | `.foot` | Already done in phase 2. |
 
