@@ -3,7 +3,7 @@
 > Sources, all in the repo root: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026), the prototype **`spectrum-homepage-prototype-standalone.html`** (copy markup, CSS and script from it), and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s, gitignored; to view it, pull frames with the ffmpeg in `C:/Users/01/AppData/Local/Temp/claude/s/665333147817/scratchpad/ffpkg/imageio_ffmpeg/binaries/`).
 > Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
 
-## Status (21 Dec 2026): phase 3 under way, C1 done, next is C2
+## Status (21 Dec 2026): phase 3 under way, C1 and C2 done, next is C3
 
 | Phase | State | Commit on `staging` |
 |---|---|---|
@@ -11,7 +11,7 @@
 | 2a Switch, offices, meeting places, appointment form, quote pre-fill | Done | `4932965` |
 | 2b Footer | Done | `5fcd63c` |
 | 2c Palette, Matrix tokens, Syncopate | Done | `ca737ce` |
-| **3 Home rebuild, bands C1 to C5** | **C1 done, not committed yet; next C2** | (C1) |
+| **3 Home rebuild, bands C1 to C5** | **C1 done; C2 done, not committed yet; next C3** | C1 `cf4c627`, (C2) |
 | 4 Final checks | To do | |
 | 5 Real material from the owner | Waiting on the owner | |
 
@@ -92,7 +92,7 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 
 ## Phase 3: home page rebuild, band by band (needs the prototype) → commits C1 to C5 on `staging`
 
-> **C1 done (21 Dec 2026), waiting for the user to commit.** `home.tsx` and `home.css` (scoped under `.home`) rebuilt from the prototype: intro, hero, two brands, capability figures and glass range, plus the appointment band. How it was done, and where it differs from the setup notes below:
+> **C1 done and committed: `cf4c627` (21 Dec 2026).** `home.tsx` and `home.css` (scoped under `.home`) rebuilt from the prototype: intro, hero, two brands, capability figures and glass range, plus the appointment band. How it was done, and where it differs from the setup notes below:
 > - **Intro outside React.** An inline script at the top of `<body>` in `index.html` adds the `.shatter` overlay before first paint (first load of `/` only, once per tab via `sessionStorage`, never with reduced motion) and loads `public/intro.js`, the prototype's `runIntro()` as plain JS. Nothing about it is in the prerendered HTML or in React, so hydration can't flash or mismatch. If the script fails or hasn't started within 4 s, the overlay is removed. `html.shatter-on` delays the hero reveals by the prototype's 0.9 to 1.65 s. Named `.shatter`, because `.intro` is the inner pages' intro.
 > - **Reduced motion** follows the prototype: `html:not(.motion-ok)` keeps the page still (the global rule in `site.css`); the hero shows "Animations are turned off on this device" with a Play animations button, placed under the hero buttons rather than fixed to the bottom of the screen, where the dock is. `playMotion()` (`motion.ts`) sets `motion-ok` and `useReveal` runs again. Play doesn't replay the intro.
 > - **Reveals:** the prototype's `[data-split]`, `.rv` and `.clip` already work through our `useReveal` (phase 1), so no new reveal module; text-only `h1`/`h2` split by themselves.
@@ -102,6 +102,13 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 > - **Removed:** every old home section, the hero and plants videos and stills, `heroImage`/`heroVideo`/`heroImagePortrait`/`heroVideoPortrait`/`heroAlt` (settings, type, CMS) and three register entries. `og:image` stays `/images/hero.webp`.
 > - Title and description in `routes.tsx` are now the headline and the lede.
 > - Checked: build and type check (66 pages); 1440, 900, 400, 390, 320 px with no sideways scroll and no console errors; intro once per tab, skipped on reload and on in-app navigation; reduced motion still, Play starts the reveals; every home link resolves; wording search clean ("the largest" only appears about our own maximum sizes; LNBF correct).
+
+> **C2 done (21 Dec 2026), waiting for the user to commit.** Bands 4 (laminated glass and the autoclave) and 5 (double glazing), in `home.tsx` (`Laminated`, `DoubleGlazing`).
+> - **Artwork** in `src/pages/home-art.ts` (`PVB_ART`, `AC_ART`, `LENS_ART`, `CHART_ART`, `DGU_ART`): the inner markup of the prototype's SVGs, copied by a script so it is identical, rendered with `dangerouslySetInnerHTML` inside an `<svg>` that carries the viewBox and the prototype's `aria-label`. The script (scratchpad, not kept) also ported the CSS: lines 175 to 176, 214 to 337, 339 to 412 and 464 to 519 of the prototype, every selector prefixed with `.home`, small type raised to 0.75rem. `.film` and `.dot` were narrowed to `.dgu-stage`, because C1 uses those names. `.home` maps the prototype's variable names (`--night`, `--glass`, `--mx-gold`, `--heat`, `--deep` …) to the site's tokens, so later bands port the same way.
+> - **`useLive(ref)`** is the prototype's `live` observer (25 % visible) and **`useSteps(steps)`** its `cycler()`: 5.2 s per step while live and motion is on, stopped for good by a tab press. `live` and `.in` are set on the DOM, never through `className`; the prototype's `.auto` is the attribute `data-auto` on the tabs for the same reason. Every observer and timer is cleaned up when the page is left.
+> - **Autoclave:** one 16 s linear timeline, durations as in the prototype; `.live` goes on the whole `.ac` block.
+> - **"Ask about laminated glass"** → `/quote?product=PVB%20laminated%20glass&family=laminated`; **"Ask about double glazing"** → `/quote?product=Double-glazed%20units&family=insulating` (the prototype sent both to `#visit`).
+> - Checked: build and type check (66 pages, home chunk 9 KB gzipped with the artwork); 1440 px: steps advance only on screen, a tab press stops them, every step and all five glazing modes drawn as in the prototype, the autoclave frames match; 900, 400, 390, 320 px: one column, square stages below 35rem, no sideways scroll; reduced motion: still, tabs work, Play starts the cycling; no console or hydration errors.
 
 **Setup (with the first band)**
 - New `src/styles/home.css`, ported from the prototype's `<style>` and scoped under `.home` so nothing leaks to inner pages. It uses the live fonts (Geist and Geist Mono), not the prototype's stand-ins.
