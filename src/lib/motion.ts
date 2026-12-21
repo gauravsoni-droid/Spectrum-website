@@ -1,11 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 
-// Motion after https://fluid.glass/: eased (Lenis) wheel scrolling, headings that rise line by line,
-// hairlines that draw in and photographs that drift at their own speed.
+// Motion: eased (Lenis) wheel scrolling and photographs that drift at their own speed (after https://fluid.glass/),
+// and the client prototype's reveals on entry, which never hide anything at rest (useReveal).
 // Nothing moves, and scrolling stays native, for people who ask for reduced motion.
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
@@ -42,6 +42,8 @@ export function pageLeave() {
   // no duplicate ids (getElementById would find the copy first) and no second video download
   ghost.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'))
   ghost.querySelectorAll('video').forEach((el) => el.remove())
+  // a copied .in would replay its entry keyframe in the copy
+  ghost.querySelectorAll('.in').forEach((el) => el.classList.remove('in'))
   document.body.prepend(ghost)
   gsap.to(ghost, { opacity: 0.5, duration: 1.3 })
 }
@@ -64,60 +66,16 @@ export function pageEnter() {
   })
 }
 
-/** Wraps each rendered line of a text-only heading in a mask; returns a function that puts the original text back. */
-function splitLines(el: HTMLElement) {
-  const original = [...el.childNodes]
-  const words = (el.textContent ?? '').trim().split(/\s+/)
-  const spans = words.map((w) => Object.assign(document.createElement('span'), { textContent: w }))
-  el.replaceChildren(...spans.flatMap((s, i) => (i ? [document.createTextNode(' '), s] : [s])))
-  const lines: string[][] = []
-  let top = -1
-  for (const s of spans) {
-    if (s.offsetTop !== top) lines.push([])
-    top = s.offsetTop
-    lines[lines.length - 1].push(s.textContent!)
-  }
-  el.replaceChildren(
-    ...lines.map((l) => {
-      const mask = Object.assign(document.createElement('span'), { className: 'ln' })
-      mask.append(Object.assign(document.createElement('span'), { textContent: l.join(' ') }))
-      return mask
-    }),
-  )
-  el.setAttribute('aria-label', words.join(' '))
-  return () => {
-    el.replaceChildren(...original)
-    el.removeAttribute('aria-label')
-  }
-}
-
 /**
  * Site-wide scroll motion, re-run on every page:
- * - h1 and h2 in the page (and anything with data-lines) rise line by line from a mask as they enter;
- * - [data-draw] hairlines draw from the left;
- * - [data-speed="0.1"] elements drift against the scroll (positive is slower than the page).
+ * - [data-speed="0.1"] elements drift against the scroll (positive is slower than the page);
+ * - the footer's contents come in at half speed.
+ * Entry reveals (headings, blocks, hairlines) are in useReveal.
  */
 export function useFluidMotion(dep: unknown) {
   useEffect(() => {
     if (reducedMotion()) return
-    const restores: (() => void)[] = []
     const ctx = gsap.context(() => {
-      document.querySelectorAll<HTMLElement>('main :is(h1, h2), [data-lines]').forEach((el) => {
-        if (el.children.length || !el.textContent?.trim() || el.closest('[data-no-lines]')) return
-        const restore = splitLines(el)
-        restores.push(restore)
-        gsap.from(el.querySelectorAll('.ln > span'), {
-          yPercent: 115,
-          duration: 1.3,
-          ease: 'expo.out',
-          stagger: 0.09,
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-          onComplete: restore,
-        })
-      })
-      document.querySelectorAll<HTMLElement>('[data-draw]').forEach((el) => {
-        gsap.from(el, { scaleX: 0, transformOrigin: '0 50%', duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 95%', once: true } })
-      })
       document.querySelectorAll<HTMLElement>('[data-speed]').forEach((el) => {
         const d = Number(el.dataset.speed) * 100
         gsap.fromTo(el, { yPercent: -d }, { yPercent: d, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
@@ -132,39 +90,64 @@ export function useFluidMotion(dep: unknown) {
     return () => {
       clearTimeout(t)
       ctx.revert()
-      restores.forEach((r) => r())
     }
   }, [dep])
 }
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
+/** Wraps each word of a text-only heading in a clip and a riser (.w > span); returns a function that puts the text back. */
+function splitWords(el: HTMLElement) {
+  const original = [...el.childNodes]
+  const words = (el.textContent ?? '').trim().split(/\s+/)
+  const spans = words.map((w, i) => {
+    const clip = Object.assign(document.createElement('span'), { className: 'w' })
+    clip.style.setProperty('--wi', String(i))
+    clip.append(Object.assign(document.createElement('span'), { textContent: w }))
+    return clip
+  })
+  el.replaceChildren(...spans.flatMap((s, i) => (i ? [document.createTextNode(' '), s] : [s])))
+  return () => el.replaceChildren(...original)
+}
+
 /**
- * Scroll reveal: elements with data-reveal rise 24px and fade in once as they enter.
- * Children of a [data-stagger] parent follow one another 0.08s apart. CSS does the moving;
- * content stays visible when scripts are off.
+ * Reveal on entry, after the client's prototype. Nothing is hidden at rest: every element's resting style is its
+ * finished state. When an element first enters the screen it gets .in, and a CSS keyframe runs from hidden to
+ * visible (site.css), so fast scrollers, crawlers and failed scripts always see the content.
+ * - [data-reveal]: fades up; children of a [data-stagger] parent follow one another 0.08s apart;
+ * - h1 and h2 in the page, and [data-split]: words rise from a clipped line, 42ms apart;
+ * - [data-draw]: hairlines draw from the left.
  */
 export function useReveal(dep: unknown) {
   useEffect(() => {
     if (reducedMotion()) return
-    const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)')]
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue
-          e.target.classList.add('is-in')
-          io.unobserve(e.target)
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px' },
-    )
+    const restores: (() => void)[] = []
+    const els = [...document.querySelectorAll<HTMLElement>('[data-reveal], .rv, .clip, [data-draw], main :is(h1, h2), [data-split]')].filter((el) => {
+      if (!el.matches(':is(h1, h2), [data-split]') || el.matches('[data-reveal], .rv, .clip, [data-draw]')) return true
+      // headings with markup inside (links, line breaks) are left alone
+      if (el.children.length || !el.textContent?.trim() || el.closest('[data-no-lines]')) return false
+      const restore = splitWords(el)
+      restores.push(restore)
+      // put the plain text back once the last word has risen
+      el.lastElementChild?.firstElementChild?.addEventListener('animationend', restore, { once: true })
+      return true
+    })
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        e.target.classList.add('in')
+        io.unobserve(e.target)
+      }
+    })
     for (const el of els) {
       const parent = el.parentElement?.closest('[data-stagger]')
-      if (parent) el.style.setProperty('--i', String([...parent.querySelectorAll('[data-reveal]')].indexOf(el)))
-      el.classList.add('will-reveal')
+      if (parent && el.matches('[data-reveal]')) el.style.setProperty('--d', `${[...parent.querySelectorAll('[data-reveal]')].indexOf(el) * 80}ms`)
       io.observe(el)
     }
-    return () => io.disconnect()
+    return () => {
+      io.disconnect()
+      restores.forEach((r) => r())
+    }
   }, [dep])
 }
 
@@ -176,29 +159,4 @@ export function useGsap(ref: RefObject<HTMLElement | null>, setup: (el: HTMLElem
     return () => ctx.revert()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
-}
-
-/** Counts a number up from zero once it scrolls into view (1.2s). Returns the text to show. */
-export function useCountUp(value: number, decimals = 0) {
-  const ref = useRef<HTMLElement>(null)
-  const [shown, setShown] = useState(value.toFixed(decimals))
-  useEffect(() => {
-    const el = ref.current
-    if (!el || reducedMotion()) return
-    setShown((0).toFixed(decimals))
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      io.disconnect()
-      const start = performance.now()
-      const step = (t: number) => {
-        const k = Math.min(1, (t - start) / 1200)
-        setShown((value * (1 - (1 - k) ** 3)).toFixed(decimals))
-        if (k < 1) requestAnimationFrame(step)
-      }
-      requestAnimationFrame(step)
-    })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [value, decimals])
-  return [ref, shown] as const
 }

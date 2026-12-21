@@ -1,0 +1,1619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Spectrum homepage prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Working prototype of a redesigned homepage for Spectrum Safety Glass and its sister brand Matrix Aluminium. It opens with a toughened-glass shatter intro, then shows the glass range, a switchable smart glass demo you can toggle, an animated PVB laminating sequence (lay-up, press, autoclave, and a cracked panel that holds together), a double-glazed unit cross-section that animates five benefits (quiet, cool, lasting, safe, private), an automatic sliding door animation, aluminium doors, windows, facades, a shopfront that builds itself, interior doors, partitions, showers, wardrobes and an animated dressing room, and an appointment form. Dark and warm off-white bands, minimalist luxury website mockup, landing page concept.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Syncopate:wght@400;700&display=swap">
+<style>
+/* Layout: full-width colour bands, one inner wrapper (max 1240px), type-led, one visual per band.
+   Spectrum = warm paper, night ink, glass-edge green. Matrix = graphite, brushed metal, champagne anodise. */
+:root{
+  color-scheme:light;
+  --paper:#f1eee8; --paper-2:#e6e2d9; --ink:#1a1c1e; --ink-2:#55595a; --ink-3:#85888a; --rule:rgba(26,28,30,.16);
+  --night:#16181a; --night-2:#202326; --on-night:#f1eee8; --on-night-2:#a6aaa8; --rule-night:rgba(241,238,232,.17);
+  --glass:#9cc9ba; --glass-deep:#2f6157; --glass-pale:#dfeae5;
+  --mx-bg:#0f1113; --mx-panel:#15181b; --mx-metal:#d3d6d8; --mx-metal-2:#8f9497; --mx-gold:#c9ae80; --mx-rule:rgba(211,214,216,.17);
+  --heat:#e08a5b; --deep:#1c3833; --deep-2:#13282a; --frame:#2a2d30; --warm-wall:#d8cdbb; --warm-floor:#a8997f; --warm-dark:#2b2622; --lamp:#f6e9c6;
+  --f-display:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --f-matrix:"Syncopate","Geist","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-display);font-size:16px;line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,5.25rem)}
+h2{font-size:clamp(2rem,4.3vw,3.5rem)}
+h3{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.025em}
+svg{display:block}
+:focus-visible{outline:2px solid var(--glass-deep);outline-offset:3px}
+.hero :focus-visible,.mx :focus-visible,.foot :focus-visible,.house-mx:focus-visible{outline-color:var(--glass)}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(clamp(16px,4vw,48px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,48px),env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.label{font-family:var(--f-mono);font-size:.69rem;letter-spacing:.13em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.6em;color:var(--ink-2)}
+.label::before{content:"";width:5px;height:5px;background:currentColor;flex:none}
+.lede{font-size:clamp(1.02rem,1.4vw,1.16rem);color:var(--ink-2);max-width:34em;line-height:1.55}
+.btn{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.75em;padding:.95rem 1.3rem;border:1px solid var(--ink);color:var(--paper);background:linear-gradient(var(--paper),var(--paper)) no-repeat 0 100%/100% 0,var(--ink);cursor:pointer;transition:background-size .45s var(--ease),color .3s;border-radius:0}
+.btn:hover{background-size:100% 100%,auto;color:var(--ink)}
+.btn svg{width:11px;height:11px;flex:none}
+.btn.ghost{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 100%/100% 0,transparent;color:var(--ink)}
+.btn.ghost:hover{color:var(--paper)}
+.btn.light{border-color:var(--on-night);color:var(--ink);background:linear-gradient(var(--night),var(--night)) no-repeat 0 100%/100% 0,var(--on-night)}
+.btn.light:hover{color:var(--on-night)}
+.btn.line{border-color:var(--rule-night);color:var(--on-night);background:linear-gradient(var(--on-night),var(--on-night)) no-repeat 0 100%/100% 0,transparent}
+.btn.line:hover{color:var(--ink)}
+.btn.gold{border-color:var(--mx-gold);color:var(--mx-bg);background:linear-gradient(var(--mx-bg),var(--mx-bg)) no-repeat 0 100%/100% 0,var(--mx-gold)}
+.btn.gold:hover{color:var(--mx-gold)}
+
+/* ---------- reveal motion (resting state is always the visible one) ---------- */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.02em .05em .16em;margin:-.02em -.05em -.16em}
+.w>span{display:inline-block}
+@keyframes rise{from{transform:translateY(115%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes clipIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.1)}to{transform:none}}
+@keyframes drawRule{from{transform:scaleX(0)}to{transform:none}}
+.in .w>span{animation:rise 1s var(--ease) both;animation-delay:calc(var(--i)*42ms + var(--d,0ms))}
+.rv.in{animation:fadeUp .95s var(--ease) both;animation-delay:var(--d,0ms)}
+.clip.in{animation:clipIn 1.15s cubic-bezier(.7,0,.2,1) both;animation-delay:var(--d,0ms)}
+.clip.in>*{animation:settle 1.6s var(--ease) both;animation-delay:var(--d,0ms)}
+
+/* ---------- intro: toughened pane breaks into dice ---------- */
+.intro{position:fixed;inset:0;z-index:100;cursor:pointer;transition:opacity .25s}
+.intro.gone{opacity:0;pointer-events:none}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro-mark{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.5rem;color:var(--ink);transition:opacity .22s;pointer-events:none}
+.intro-mark b{font-weight:400;font-size:clamp(1.7rem,5vw,3rem);letter-spacing:.34em;margin-right:-.34em}
+.intro-mark small{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.42em;margin-right:-.42em;color:var(--ink-2)}
+.intro.hit .intro-mark{opacity:0}
+.intro-skip{position:absolute;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid var(--ink-3);color:var(--ink-2);padding:.3rem 0;cursor:pointer}
+.intro.hit .intro-skip{opacity:0}
+
+/* ---------- hero ---------- */
+.hero{background:var(--night);color:var(--on-night);position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.25rem)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 80% 62%,rgba(156,201,186,.14),transparent 70%);pointer-events:none}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap}
+.brand{display:grid;gap:.2rem;line-height:1}
+.brand b{font-weight:400;font-size:1.02rem;letter-spacing:.3em}
+.brand small{font-family:var(--f-mono);font-size:.54rem;letter-spacing:.36em;color:var(--on-night-2)}
+.houses-switch{display:inline-flex;border:1px solid var(--rule-night);padding:3px;gap:3px}
+.houses-switch a{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:.55rem .95rem;color:var(--on-night-2);transition:background .3s,color .3s;display:inline-flex;align-items:center;gap:.55em}
+.houses-switch a[aria-current]{background:var(--on-night);color:var(--ink)}
+.houses-switch a:hover:not([aria-current]){color:var(--on-night)}
+.houses-switch .dot{width:6px;height:6px;background:var(--mx-gold);flex:none}
+.top-right{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.tel{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--on-night-2);user-select:all}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:end;padding-top:clamp(3.5rem,9vw,7rem)}
+.hero-copy{padding-bottom:clamp(3rem,7vw,5.5rem);display:grid;gap:1.75rem;justify-items:start}
+.hero .label{color:var(--glass)}
+.hero .lede{color:var(--on-night-2)}
+.cta-row{display:flex;gap:.75rem;flex-wrap:wrap}
+.panes{position:relative;height:clamp(17rem,40vw,31rem);border-bottom:1px solid var(--rule-night)}
+.pane{position:absolute;bottom:0;aspect-ratio:2.8/5;max-width:100%;border:1px solid rgba(223,234,229,.34);
+  background:linear-gradient(112deg,rgba(156,201,186,.17),rgba(156,201,186,.04) 44%,rgba(255,255,255,.11) 45%,rgba(156,201,186,.05) 58%,rgba(156,201,186,.15));
+  box-shadow:inset 4px 0 0 rgba(156,201,186,.6),inset 0 0 50px rgba(156,201,186,.07);
+  transform:translate3d(calc(var(--px,0)*var(--k)*1px),calc(var(--py,0)*var(--k)*.5px),0);transition:transform .6s var(--ease)}
+.pane::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%) no-repeat;background-size:260% 100%;background-position:130% 0;animation:sheen 8s ease-in-out infinite}
+.pane.p1{left:0;height:70%;--k:6}
+.pane.p2{left:28%;height:100%;--k:12}
+.pane.p3{right:0;height:52%;--k:20}
+.pane.p2::after{animation-delay:1.2s}.pane.p3::after{animation-delay:2.4s}
+@keyframes sheen{0%,55%{background-position:130% 0}85%,100%{background-position:-60% 0}}
+.dim{position:absolute;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;color:var(--glass);white-space:nowrap}
+.dim.v{left:14px;top:12px;bottom:34px;border-left:1px solid rgba(156,201,186,.6);padding-left:8px;display:flex;align-items:center}
+.dim.v::before,.dim.v::after,.dim.h::before,.dim.h::after{content:"";position:absolute;background:rgba(156,201,186,.6)}
+.dim.v::before,.dim.v::after{left:-4px;width:7px;height:1px}.dim.v::before{top:0}.dim.v::after{bottom:0}
+.dim.h{left:14px;right:12px;bottom:10px;border-top:1px solid rgba(156,201,186,.6);padding-top:5px;text-align:center}
+.dim.h::before,.dim.h::after{top:-4px;width:1px;height:7px}.dim.h::before{left:0}.dim.h::after{right:0}
+.pane-note{position:absolute;left:0;top:0;max-width:27%;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--on-night-2);text-align:left;line-height:1.7}
+
+/* ---------- two houses ---------- */
+.houses{display:grid;grid-template-columns:1fr 1fr}
+.house{position:relative;overflow:hidden;display:grid;align-content:space-between;gap:3.5rem;min-height:clamp(19rem,34vw,27rem);padding-block:clamp(2rem,4vw,3.25rem);padding-left:max(clamp(16px,4vw,48px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,48px),env(safe-area-inset-right,0px))}
+.house-glass{background:var(--paper-2);color:var(--ink)}
+.house-mx{background:var(--mx-bg);color:var(--mx-metal)}
+.house-mx .label{color:var(--mx-gold)}
+.house-name{font-size:clamp(2rem,4.2vw,3.5rem);font-weight:300;letter-spacing:-.035em;line-height:1.02;position:relative}
+.house-mx .house-name{font-family:var(--f-matrix);font-weight:400;letter-spacing:.08em;font-size:clamp(1.5rem,3.1vw,2.6rem);line-height:1.15;text-transform:uppercase}
+.house-mx .house-name small{display:block;font-size:.42em;letter-spacing:.5em;color:var(--mx-gold);margin-top:.5em}
+.house-foot{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;position:relative}
+.house-list{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);line-height:1.9}
+.house-mx .house-list{color:var(--mx-metal-2)}
+.go{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.7em;border-bottom:1px solid currentColor;padding-bottom:.35rem}
+.go svg{width:11px;height:11px;transition:transform .4s var(--ease)}
+.house:hover .go svg,.row:hover .go svg{transform:translate(3px,3px)}
+.house-art{position:absolute;right:2%;top:44%;width:36%;transform:translateY(-50%);transition:transform .9s var(--ease);pointer-events:none}
+.house:hover .house-art{transform:translateY(-50%) scale(1.05)}
+.house-art svg{width:100%;height:auto}
+
+/* ---------- glass range ---------- */
+.range-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.range-head .label{margin-bottom:1.25rem}
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) 130px minmax(0,5fr) auto;gap:1.5rem;align-items:center;padding-block:clamp(1.25rem,2.4vw,1.9rem);border-bottom:1px solid var(--rule);position:relative;transition:padding .5s var(--ease)}
+.row::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease)}
+.row:hover::after{transform:none}
+.row:hover{padding-left:.9rem}
+.row h3{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.new{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:var(--glass-deep);color:var(--paper);padding:.25rem .5rem;font-weight:400;transform:translateY(-.5em)}
+.row p{color:var(--ink-2);font-size:.98rem;max-width:26em}
+.sect{width:130px;height:46px;color:var(--ink-3);transition:color .4s,transform .6s var(--ease)}
+.row:hover .sect{color:var(--glass-deep);transform:scale(1.06)}
+.sect .fill{fill:currentColor;opacity:.22}
+.sect .solid{fill:currentColor}
+.sect .ln{fill:none;stroke:currentColor;stroke-width:1.3}
+.sect .film{stroke-dasharray:5 4}
+.row:hover .film{animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.row .go{border:0;padding:0}
+
+/* capability facts: the figures are the point here */
+.facts{display:grid;grid-template-columns:1.25fr 1fr 1fr;margin:0 0 clamp(2.75rem,6vw,4.5rem);border-top:1px solid var(--ink)}
+.facts>div{display:grid;gap:.7rem;align-content:start;padding:1.4rem 1.75rem 0 0;min-width:0}
+.facts>div+div{padding-left:1.75rem;border-left:1px solid var(--rule)}
+.facts dt{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.facts dd{margin:0}
+.facts .fig{font-size:clamp(2.3rem,4.8vw,4rem);font-weight:300;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.facts .lead .fig{color:var(--glass-deep)}
+.facts .note{color:var(--ink-2);font-size:.96rem;line-height:1.5;max-width:23em}
+.facts .note strong{font-weight:500;color:var(--ink)}
+
+/* ---------- new: switchable + auto doors ---------- */
+.fresh{background:var(--paper-2)}
+.feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.75rem,5vw,5rem);align-items:center}
+.feature + .feature{margin-top:clamp(4.5rem,9vw,7.5rem)}
+.feature.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.feature.flip .stage{order:2}
+.feature-copy{display:grid;gap:1.4rem;justify-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.chips li{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule);padding:.4rem .65rem;color:var(--ink-2)}
+.stage{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;border:6px solid var(--frame);background:var(--warm-wall)}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.sw-panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.sw-panels i{position:relative;border-right:5px solid var(--frame)}
+.sw-panels i:last-child{border-right:0}
+.sw-panels i::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(242,245,243,.9),rgba(223,231,227,.94));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .55s ease}
+.sw-panels i:nth-child(2)::before{transition-delay:.09s}.sw-panels i:nth-child(3)::before{transition-delay:.18s}
+.sw-panels i::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.16) 0 10%,transparent 10% 42%,rgba(255,255,255,.08) 42% 47%,transparent 47%)}
+.stage[data-state="on"] .sw-panels i::before{opacity:0}
+.sw-chip{position:absolute;left:12px;bottom:12px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;background:var(--night);color:var(--on-night);padding:.45rem .7rem;display:flex;align-items:center;gap:.6em}
+.sw-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3);transition:background .3s,box-shadow .3s}
+.stage[data-state="on"] .sw-chip::before{background:var(--glass);box-shadow:0 0 0 3px rgba(156,201,186,.3)}
+.switch-row{display:flex;align-items:center;gap:.9rem;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.switch{width:66px;height:34px;border:1px solid var(--ink);background:transparent;padding:0;position:relative;cursor:pointer;border-radius:0;transition:background .35s}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;background:var(--ink);transition:transform .45s var(--ease),background .35s}
+.switch[aria-checked="true"]{background:var(--glass-deep);border-color:var(--glass-deep)}
+.switch[aria-checked="true"]::after{transform:translateX(32px);background:var(--paper)}
+.switch-row span[data-on]{transition:color .3s}
+.switch-row.on span[data-on="1"],.switch-row:not(.on) span[data-on="0"]{color:var(--ink)}
+
+/* automatic door scene */
+.door-stage{background:var(--paper)}
+.leaf-l,.leaf-r,.walker,.beam{will-change:transform}
+.walker{transform:translate(118px,446px)}
+.beam{opacity:0}
+.led{fill:var(--glass)}
+.live .leaf-l{animation:leafL 9s ease-in-out infinite}
+.live .leaf-r{animation:leafR 9s ease-in-out infinite}
+.live .walker{animation:walk 9s linear infinite}
+.live .beam{animation:beam 9s linear infinite}
+.live .led{animation:led 1.2s ease-in-out infinite}
+@keyframes leafL{0%,24%{transform:none}36%,60%{transform:translateX(-154px)}72%,100%{transform:none}}
+@keyframes leafR{0%,24%{transform:none}36%,60%{transform:translateX(154px)}72%,100%{transform:none}}
+@keyframes walk{0%{transform:translate(118px,446px);opacity:0}4%{opacity:1}26%,38%{transform:translate(400px,446px) scale(1);opacity:1}52%,100%{transform:translate(400px,426px) scale(.76);opacity:0}}
+@keyframes beam{0%,19%{opacity:0}25%,54%{opacity:.5}60%,100%{opacity:0}}
+@keyframes led{50%{opacity:.25}}
+
+/* ---------- double-glazed units: one cross-section, five jobs ---------- */
+.dgu{background:var(--night);color:var(--on-night)}
+.dgu .label{color:var(--glass)}
+.dgu .lede{color:var(--on-night-2)}
+.dgu-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.dgu-head .label{margin-bottom:1.25rem}
+.dgu-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.dgu-side{display:grid;gap:2rem;justify-items:start}
+.dgu-tabs{display:grid;border-top:1px solid var(--rule-night);width:100%}
+.dgu-tab{font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule-night);padding:1.1rem 0;display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;align-items:baseline;cursor:pointer;position:relative;border-radius:0;opacity:.5;transition:opacity .4s,padding .5s var(--ease)}
+.dgu-tab b{font-weight:300;font-size:clamp(1.35rem,2.1vw,1.75rem);letter-spacing:-.025em;line-height:1.1}
+.dgu-tab span{color:var(--on-night-2);font-size:.94rem;line-height:1.5}
+.dgu-tab:hover{opacity:.85}
+.dgu-tab[aria-pressed="true"]{opacity:1;padding-left:.9rem}
+.dgu-tab::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--glass);transform:scaleX(0);transform-origin:0 50%}
+.dgu-tab[aria-pressed="true"]::after{transform:none}
+.dgu-tabs.auto .dgu-tab[aria-pressed="true"]::after{animation:tabFill 5.2s linear both}
+@keyframes tabFill{from{transform:scaleX(0)}to{transform:none}}
+.dgu-stage{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:var(--night-2);border:1px solid var(--rule-night)}
+.dgu-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.dgu-stage .z-out{fill:var(--mx-gold);fill-opacity:.07}
+.dgu-stage .z-in{fill:var(--glass);fill-opacity:.06}
+.dgu-stage .t{font-family:var(--f-mono);font-size:13px;letter-spacing:2px;fill:var(--on-night-2)}
+.dgu-stage .cav{fill:var(--night)}
+.dgu-stage .pn{fill:var(--glass);fill-opacity:.32;stroke:var(--glass);stroke-width:1.5}
+.dgu-stage .sp{fill:var(--mx-metal-2)}
+.dgu-stage .lead{stroke:var(--on-night-2);stroke-width:1;fill:none}
+.m{opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+[data-mode="quiet"] .m-quiet,[data-mode="cool"] .m-cool,[data-mode="last"] .m-last,[data-mode="safe"] .m-safe,[data-mode="priv"] .m-priv{opacity:1;visibility:visible}
+.wv,.wv-in,.sun,.drop,.ring{transform-box:fill-box;transform-origin:center}
+.wv{fill:none;stroke:var(--mx-gold);stroke-width:3}
+.wv-in{fill:none;stroke:var(--glass);stroke-width:1.5;opacity:.6}
+.src{fill:var(--mx-gold)}
+.live[data-mode="quiet"] .wv,.live[data-mode="quiet"] .wv-in{animation:ripple 2.4s linear infinite}
+.live[data-mode="quiet"] .w2{animation-delay:.8s}.live[data-mode="quiet"] .w3{animation-delay:1.6s}
+@keyframes ripple{from{transform:scale(.08);opacity:1}to{transform:scale(1);opacity:0}}
+.sun{fill:var(--lamp)}
+.heat{fill:none;stroke:var(--heat);stroke-width:4;stroke-dasharray:14 10;stroke-linecap:round}
+.heat.thin{stroke-width:1.5;opacity:.6}
+.lowe{stroke:var(--mx-gold);stroke-width:3;fill:none}
+.live[data-mode="cool"] .heat{animation:flow .9s linear infinite}
+.live[data-mode="cool"] .sun{animation:sunPulse 3s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes sunPulse{50%{transform:scale(1.14)}}
+.sp-hi{fill:none;stroke:var(--mx-gold);stroke-width:2.5}
+.dot{fill:var(--night)}
+.drop{fill:var(--glass)}
+.seal{stroke:var(--mx-gold);stroke-width:5;fill:none}
+.live[data-mode="last"] .drop.up{animation:dropUp 3s ease-in infinite}
+.live[data-mode="last"] .drop.dn{animation:dropDn 3s ease-in infinite}
+.live[data-mode="last"] .d2{animation-delay:.7s}.live[data-mode="last"] .d3{animation-delay:1.4s}
+.live[data-mode="last"] .sp-hi{animation:spPulse 3s ease-in-out infinite}
+@keyframes dropUp{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(-120px) scale(.4)}}
+@keyframes dropDn{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(120px) scale(.4)}}
+@keyframes spPulse{50%{stroke-opacity:.25}}
+.ball{fill:var(--on-night)}
+.ring{fill:none;stroke:var(--on-night);stroke-width:2;opacity:0}
+.crk{fill:none;stroke:var(--on-night);stroke-width:1.1}
+.live[data-mode="safe"] .ball{animation:hit 3.6s linear infinite}
+.live[data-mode="safe"] .crk{animation:crack 3.6s linear infinite}
+.live[data-mode="safe"] .ring{animation:ring 3.6s linear infinite}
+@keyframes hit{0%{transform:translate(-70px,0);opacity:0}8%{opacity:1}32%{transform:translate(126px,0)}58%{transform:translate(72px,96px);opacity:1}74%,100%{transform:translate(62px,134px);opacity:0}}
+@keyframes crack{0%,31%{opacity:0}33%,88%{opacity:1}100%{opacity:0}}
+@keyframes ring{0%,31%{opacity:0;transform:scale(.2)}35%{opacity:.9}56%,100%{opacity:0;transform:scale(1.7)}}
+.eye{fill:none;stroke:var(--on-night);stroke-width:2}
+.pupil,.who{fill:var(--on-night)}
+.sight,.sight-full{stroke:var(--on-night);stroke-width:1.5;stroke-dasharray:6 6;fill:none}
+.sight-full{opacity:0}
+.who{opacity:.14}
+.frost{fill:var(--glass-pale);opacity:.8}
+.live[data-mode="priv"] .frost{animation:frost 5s ease-in-out infinite}
+.live[data-mode="priv"] .who{animation:who 5s ease-in-out infinite}
+.live[data-mode="priv"] .sight-full{animation:sightFull 5s ease-in-out infinite}
+@keyframes frost{0%,25%{opacity:0}40%,88%{opacity:.8}100%{opacity:0}}
+@keyframes who{0%,25%{opacity:.9}40%,88%{opacity:.14}100%{opacity:.9}}
+@keyframes sightFull{0%,25%{opacity:1}40%,88%{opacity:0}100%{opacity:1}}
+
+/* ---------- flagship: PVB laminated glass, made in four steps ---------- */
+.pvb{background:var(--deep)}
+.pvb .dgu-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.pvb .dgu-stage{order:-1;background:var(--deep-2)}
+.pvb .dgu-tab{grid-template-columns:8.2rem minmax(0,1fr)}
+.pvb .dgu-tab b i{display:block;font-family:var(--f-mono);font-style:normal;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--glass);margin-bottom:.35rem}
+.pvb .chips li{border-color:var(--rule-night);color:var(--on-night-2)}
+[data-mode="lay"] .m-lay,[data-mode="press"] .m-press,[data-mode="auto"] .m-auto,[data-mode="hold"] .m-hold{opacity:1;visibility:visible}
+.film{fill:var(--mx-gold);fill-opacity:.6}
+.live[data-mode="lay"] .lay-film{animation:layFilm 4.8s var(--ease) infinite}
+.live[data-mode="lay"] .lay-top{animation:layTop 4.8s var(--ease) infinite}
+@keyframes layFilm{0%{transform:translateX(-470px);opacity:0}8%{opacity:1}38%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes layTop{0%,40%{transform:translateY(-96px)}66%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.roll{fill:var(--deep);stroke:var(--mx-metal);stroke-width:3}
+.spoke{stroke:var(--mx-metal-2);stroke-width:2}
+.spin{transform-box:fill-box;transform-origin:center}
+.bub{fill:var(--on-night)}
+.live[data-mode="press"] .press-move{animation:pressMove 4.8s linear infinite}
+.live[data-mode="press"] .spin{animation:spin 1.6s linear infinite}
+.live[data-mode="press"] .spin.rev{animation-direction:reverse}
+@keyframes pressMove{0%{transform:translateX(-40px)}90%,100%{transform:translateX(400px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vessel{fill:var(--night);stroke:var(--mx-metal-2);stroke-width:3}
+.vline{stroke:var(--mx-metal-2);stroke-width:2;fill:none}
+.gauge{fill:var(--deep-2);stroke:var(--mx-metal);stroke-width:2}
+.needle{stroke:var(--mx-gold);stroke-width:2.5;stroke-linecap:round;transform:rotate(50deg)}
+.wave{fill:none;stroke:var(--heat);stroke-width:2.5;stroke-linecap:round}
+.parrow{fill:none;stroke:var(--on-night);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.auto-film{fill:var(--mx-gold);fill-opacity:.16}
+.live[data-mode="auto"] .needle{animation:needle 4.8s ease-in-out infinite}
+.live[data-mode="auto"] .wave{animation:wave 1.6s linear infinite}
+.live[data-mode="auto"] .parrow.dn{animation:pushDn 1.2s ease-in-out infinite}
+.live[data-mode="auto"] .parrow.up{animation:pushUp 1.2s ease-in-out infinite}
+.live[data-mode="auto"] .auto-film{animation:cure 4.8s ease-in-out infinite}
+@keyframes needle{0%,6%{transform:rotate(-60deg)}55%,92%{transform:rotate(50deg)}100%{transform:rotate(-60deg)}}
+@keyframes wave{0%{transform:translateY(14px);opacity:0}30%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+@keyframes pushDn{50%{transform:translateY(7px)}}
+@keyframes pushUp{50%{transform:translateY(-7px)}}
+@keyframes cure{0%,18%{fill-opacity:.85}78%,94%{fill-opacity:.16}100%{fill-opacity:.85}}
+.web path{fill:none;stroke:var(--on-night);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:0}
+.ball2{fill:var(--on-night);opacity:0;transform-box:fill-box;transform-origin:center}
+.live[data-mode="hold"] .web path{animation:webDraw 4.8s ease-out infinite}
+.live[data-mode="hold"] .web .ring2{animation-name:webDraw2}
+.live[data-mode="hold"] .ball2{animation:ballIn 4.8s ease-in infinite}
+@keyframes webDraw{0%,22%{stroke-dashoffset:1}36%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes webDraw2{0%,30%{stroke-dashoffset:1}48%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ballIn{0%{transform:scale(4);opacity:0}6%{opacity:.9}22%{transform:scale(1);opacity:1}40%,100%{transform:scale(2.4) translateY(60px);opacity:0}}
+
+/* autoclave, up close: one 16 s cycle; every moving part is keyed to the same five phases (0-14-36-62-84-100 %) */
+.ac{margin-top:clamp(3.5rem,7vw,6rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--rule-night)}
+.ac-head{display:grid;gap:1rem;justify-items:start;margin-bottom:clamp(1.75rem,3.5vw,2.75rem)}
+.ac-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.ac-side{display:grid;gap:1.5rem;min-width:0}
+.ac-chart{background:var(--deep-2);border:1px solid var(--rule-night);padding:.75rem .75rem .25rem}
+.ac-chart svg{width:100%;height:auto;overflow:hidden}
+.ac-note{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--on-night-2);margin-top:.6rem}
+.ac-phases{list-style:none;margin:clamp(1.5rem,3vw,2.5rem) 0 0;padding:0;counter-reset:ph;display:grid;grid-template-columns:14fr 22fr 26fr 22fr 16fr;border-top:1px solid var(--rule-night);position:relative}
+.ac-phases::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:3px;background:var(--heat);transform-origin:0 50%}
+.live .ac-phases::before{animation:acBar 16s linear infinite}
+@keyframes acBar{from{transform:scaleX(0)}to{transform:none}}
+.ac-phases li{counter-increment:ph;display:grid;gap:.35rem;align-content:start;padding:1rem 1rem 0 0;min-width:0}
+.ac-phases li+li{padding-left:1rem;border-left:1px solid var(--rule-night)}
+.ac-phases li::before{content:counter(ph);font-family:var(--f-mono);font-size:.7rem;color:var(--glass)}
+.ac-phases b{font-weight:400;font-size:1.05rem;letter-spacing:-.01em}
+.ac-phases span{color:var(--on-night-2);font-size:.9rem;line-height:1.5}
+.ac-stage .shell{fill:var(--night);stroke:var(--mx-metal);stroke-width:3}
+.ac-stage .metal{fill:var(--mx-metal-2)}
+.ac-stage .ac-flange{fill:var(--mx-metal-2);stroke:var(--mx-metal);stroke-width:1.5}
+.ac-door{fill:var(--deep);stroke:var(--mx-metal);stroke-width:3;transform-origin:612px 116px}
+.ac-fan{transform-box:fill-box;transform-origin:center}
+.ac-fan circle{fill:none;stroke:var(--mx-metal-2);stroke-width:2}
+.ac-fan path{fill:var(--mx-metal)}
+.ac-coil{fill:none;stroke:var(--heat);stroke-width:3;stroke-linejoin:round}
+.ac-flow{fill:none;stroke:var(--on-night);stroke-opacity:.38;stroke-width:1.5;stroke-dasharray:8 10}
+.ac-push{fill:none;stroke:var(--on-night);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ac-film{fill:var(--mx-gold);fill-opacity:.16}
+.ac-lamp{fill:var(--heat)}
+.ac-nt,.ac-np{stroke:var(--mx-gold);stroke-width:2.5;stroke-linecap:round;transform:rotate(50deg)}
+.ac-curve{fill:none;stroke-width:3;stroke-linejoin:round}
+.ac-curve.h,.ac-ghost.h{stroke:var(--heat)}.ac-curve.p,.ac-ghost.p{stroke:var(--glass)}
+.ac-ghost{fill:none;stroke-width:1;stroke-opacity:.3;stroke-dasharray:3 4}
+.ac-cover{fill:var(--deep-2);transform:translateX(432px)}
+.ac-grid-l{stroke:var(--rule-night);stroke-width:1;fill:none}
+.ac-play{stroke:var(--on-night);stroke-width:1.5;opacity:0}
+.ac-chart .t{font-family:var(--f-mono);font-size:12px;letter-spacing:1.5px;fill:var(--on-night-2)}
+.live .ac-rack{animation:acRack 16s linear infinite}
+.live .ac-door{animation:acDoor 16s linear infinite}
+.live .ac-fan{animation:acFan 16s linear infinite}
+.live .ac-coil{animation:acCoil 16s linear infinite}
+.live .ac-run{animation:acRun 16s linear infinite}
+.live .ac-flow{animation:acFlow 1.2s linear infinite}
+.live .ac-push{animation:acPulse 1.2s ease-in-out infinite}
+.live .ac-film{animation:acCure 16s linear infinite}
+.live .ac-nt{animation:acNT 16s linear infinite}
+.live .ac-np{animation:acNP 16s linear infinite}
+.live .ac-lamp{animation:acLamp 16s linear infinite}
+.live .ac-flange{animation:acLock 16s linear infinite}
+.live .ac-cover{animation:acSweep 16s linear infinite}
+.live .ac-play{animation:acSweep 16s linear infinite;opacity:1}
+@keyframes acRack{0%,2%{transform:translateX(520px)}11%,88%{transform:none}98%,100%{transform:translateX(520px)}}
+@keyframes acDoor{0%,10.5%{transform:rotate(-100deg)}14%,84%{transform:none}87.5%,100%{transform:rotate(-100deg)}}
+@keyframes acFan{0%,14%{transform:rotate(0)}84%,100%{transform:rotate(7200deg)}}
+@keyframes acCoil{0%,14%{stroke:var(--mx-metal-2)}30%,62%{stroke:var(--heat)}80%,100%{stroke:var(--mx-metal-2)}}
+@keyframes acRun{0%,14%{opacity:0}18%,80%{opacity:1}84%,100%{opacity:0}}
+@keyframes acFlow{to{stroke-dashoffset:-36}}
+@keyframes acPulse{50%{opacity:.3}}
+@keyframes acCure{0%,36%{fill-opacity:.85}60%,99%{fill-opacity:.16}100%{fill-opacity:.85}}
+@keyframes acNT{0%,14%{transform:rotate(-60deg)}36%,62%{transform:rotate(50deg)}84%,100%{transform:rotate(-60deg)}}
+@keyframes acNP{0%,14%{transform:rotate(-60deg)}36%,79%{transform:rotate(50deg)}84%,100%{transform:rotate(-60deg)}}
+@keyframes acLamp{0%,14%{fill:var(--glass)}14.5%,84%{fill:var(--heat)}84.5%,100%{fill:var(--glass)}}
+@keyframes acLock{0%,13.5%{fill:var(--mx-metal-2)}14.5%,84%{fill:var(--mx-gold)}85%,100%{fill:var(--mx-metal-2)}}
+@keyframes acSweep{from{transform:translateX(0)}to{transform:translateX(432px)}}
+@keyframes acP1{0%,13.98%{opacity:1}14%,100%{opacity:.38}}
+.live .ac-phases li:nth-child(1){animation:acP1 16s linear infinite}
+@keyframes acP2{0%,13.99%{opacity:.38}14%,35.98%{opacity:1}36%,100%{opacity:.38}}
+.live .ac-phases li:nth-child(2){animation:acP2 16s linear infinite}
+@keyframes acP3{0%,35.99%{opacity:.38}36%,61.98%{opacity:1}62%,100%{opacity:.38}}
+.live .ac-phases li:nth-child(3){animation:acP3 16s linear infinite}
+@keyframes acP4{0%,61.99%{opacity:.38}62%,83.98%{opacity:1}84%,100%{opacity:.38}}
+.live .ac-phases li:nth-child(4){animation:acP4 16s linear infinite}
+@keyframes acP5{0%,83.99%{opacity:.38}84%,99.98%{opacity:1}}
+.live .ac-phases li:nth-child(5){animation:acP5 16s linear infinite}
+
+/* ---------- Matrix Aluminium: its own world ---------- */
+.mx{background:var(--mx-bg);color:var(--mx-metal);position:relative;overflow:hidden}
+.mx::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(211,214,216,.045) 0 1px,transparent 1px 88px),
+  repeating-linear-gradient(0deg,rgba(211,214,216,.045) 0 1px,transparent 1px 88px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);pointer-events:none}
+.mx .wrap{position:relative}
+.mx-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:end}
+.mx-lockup{display:flex;align-items:center;gap:1rem;margin-bottom:clamp(2rem,4vw,3.25rem)}
+.mx-mark{display:grid;grid-template-columns:repeat(3,9px);gap:4px}
+.mx-mark i{width:9px;height:9px;background:var(--mx-metal-2)}
+.mx-mark i:nth-child(5){background:var(--mx-gold)}
+.mx-word{font-family:var(--f-matrix);text-transform:uppercase;line-height:1;display:grid;gap:.45rem}
+.mx-word b{font-weight:700;font-size:1.25rem;letter-spacing:.3em;color:var(--mx-metal)}
+.mx-word small{font-size:.5rem;letter-spacing:.62em;color:var(--mx-gold)}
+.mx h2{font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.18;font-size:clamp(1.4rem,2.9vw,2.4rem);color:var(--mx-metal)}
+.mx h2 em{font-style:normal;color:var(--mx-gold)}
+.mx-side{display:grid;gap:1.5rem;justify-items:start}
+.mx .lede{color:var(--mx-metal-2)}
+.mx-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--mx-rule);border-bottom:1px solid var(--mx-rule)}
+.mx-card{padding:clamp(1.25rem,2.2vw,2rem);min-width:0;display:grid;gap:1.25rem;align-content:start;border-left:1px solid var(--mx-rule);transition:background .5s}
+.mx-card:first-child{border-left:0}
+.mx-card:hover{background:rgba(201,174,128,.05)}
+.mx-card h3{font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.16em;font-size:1.02rem;color:var(--mx-metal);display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.mx-card h3 span{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;color:var(--mx-gold)}
+.mx-card p{color:var(--mx-metal-2);font-size:.95rem}
+.mx-draw{width:100%;max-width:240px;height:auto;margin-inline:auto}
+.mx-draw .fr,.mx-stage .fr,.dw-scroll .fr{fill:none;stroke:var(--mx-metal);stroke-width:2.4}
+.mx-draw .lf,.mx-stage .lf,.dw-scroll .lf{fill:rgba(156,201,186,.07);stroke:var(--mx-metal);stroke-width:1.5}
+.mx-draw .pn,.mx-stage .pn,.dw-scroll .pn{fill:var(--mx-panel);stroke:var(--mx-metal);stroke-width:1.5}
+.mx-draw .th,.mx-stage .th,.dw-scroll .th{stroke:var(--mx-metal-2);stroke-width:1;fill:none}
+.mx-draw .hd,.mx-stage .hd,.dw-scroll .hd{stroke:var(--mx-gold);stroke-width:3;stroke-linecap:square}
+.mx-draw .sh,.mx-stage .sh,.dw-scroll .sh{stroke:rgba(211,214,216,.4);stroke-width:1}
+.d-slide,.w-open,.f-vent,.k-top{transform-box:fill-box;transition:transform .9s var(--ease)}
+.w-open{transform-origin:100% 50%}
+.f-vent{transform-origin:50% 0}
+.mx-card:hover .d-slide{transform:translateX(78px)}
+.mx-card:hover .w-open{transform:scaleX(.6) skewY(-7deg)}
+.mx-card:hover .f-vent{transform:scaleY(.78) skewX(-12deg)}
+.mx-card:hover .k-top{transform:translateX(-62px)}
+.live .d-slide{animation:dSlide 7s ease-in-out infinite}
+.live .w-open{animation:wOpen 7s ease-in-out infinite 1.2s}
+.live .f-vent{animation:fVent 7s ease-in-out infinite 2.4s}
+.live .k-top{animation:kTop 7s ease-in-out infinite 3.6s}
+@keyframes dSlide{0%,12%{transform:none}40%,62%{transform:translateX(78px)}90%,100%{transform:none}}
+@keyframes wOpen{0%,12%{transform:none}40%,62%{transform:scaleX(.6) skewY(-7deg)}90%,100%{transform:none}}
+@keyframes fVent{0%,12%{transform:none}40%,62%{transform:scaleY(.78) skewX(-12deg)}90%,100%{transform:none}}
+@keyframes kTop{0%,12%{transform:none}40%,62%{transform:translateX(-62px)}90%,100%{transform:none}}
+.mx-also{display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.75rem;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--mx-metal-2)}
+
+/* autoclave drama: glow, shimmer, pressure rings, lock shake, vapour, and a magnified interlayer */
+.ac-lens{background:var(--deep-2);border:1px solid var(--rule-night);padding:.75rem .75rem .5rem}
+.ac-lens svg{width:100%;height:auto;overflow:hidden}
+.ac-lens .t{font-family:var(--f-mono);font-size:12px;letter-spacing:1.5px;fill:var(--on-night-2)}
+.ac-bloom{opacity:.35}
+.ac-hot{opacity:.5}.ac-cool{opacity:0}
+.ac-shim{fill:none;stroke:var(--heat);stroke-width:2;stroke-linecap:round;opacity:.7}
+.ac-ring{fill:none;stroke:var(--on-night);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.ac-halo{fill:var(--heat);opacity:.25}
+.ac-vap{fill:var(--on-night);opacity:0;transform-box:fill-box;transform-origin:center}
+.ac-arc{fill:none;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:.12;stroke-linecap:round}
+.ac-arc.h{stroke:var(--heat)}.ac-arc.p{stroke:var(--glass)}
+.ac-sheen{fill:var(--on-night);opacity:0}
+.lens-glass{fill:var(--glass);fill-opacity:.3}
+.lens-edge{fill:none;stroke:var(--mx-metal);stroke-width:2}
+.lens-bub{fill:var(--on-night);transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.lens-a{opacity:0}
+.lens-sq{fill:none;stroke:var(--on-night);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.live .ac-body{animation:acShake 16s linear infinite}
+.live .ac-bloom{animation:acBloom 16s linear infinite}
+.live .ac-hot{animation:acHot 16s linear infinite}
+.live .ac-cool{animation:acCoolK 16s linear infinite}
+.live .ac-heatph{animation:acHeatPh 16s linear infinite}
+.live .ac-shim{animation:acShim 1.4s linear infinite}
+.live .ac-shim:nth-child(2n){animation-delay:.5s}.live .ac-shim:nth-child(3n){animation-delay:.9s}
+.live .ac-ring{animation:acRing 1.8s ease-out infinite}
+.live .ac-ring.r2{animation-delay:.9s}
+.live .ac-halo{animation:acPulse .8s ease-in-out infinite}
+.live .ac-vap{animation:acVap 16s linear infinite}
+.live .ac-arc.h{animation:acArcH 16s linear infinite}
+.live .ac-arc.p{animation:acArcP 16s linear infinite}
+.live .ac-sheen:not(.lens-glint){animation:acSheen 16s linear infinite}
+.live .lens-bub.b1{animation:lensB1 16s linear infinite}
+.live .lens-bub.b2{animation:lensB2 16s linear infinite}
+.live .lens-bub.b3{animation:lensB3 16s linear infinite}
+.live .lens-a{animation:lensA 16s linear infinite}
+.live .lens-b{animation:lensB 16s linear infinite}
+.live .lens-sq{animation:acPulse 1.2s ease-in-out infinite}
+.live .lens-glint{animation:lensGlint 16s linear infinite}
+@keyframes acShake{0%,13.6%{transform:none}14%{transform:translate(-4px,1px)}14.3%{transform:translate(4px,-1px)}14.6%{transform:translate(-2px,0)}15%,100%{transform:none}}
+@keyframes acBloom{0%,14%{opacity:0}36%{opacity:.45}50%{opacity:.62}62%{opacity:.5}80%,100%{opacity:0}}
+@keyframes acHot{0%,14%{opacity:0}36%{opacity:.72}42%{opacity:.92}48%{opacity:.7}54%{opacity:.94}62%{opacity:.76}78%,100%{opacity:0}}
+@keyframes acCoolK{0%,60%{opacity:0}72%{opacity:.34}86%,100%{opacity:0}}
+@keyframes acHeatPh{0%,16%{opacity:0}22%,60%{opacity:1}68%,100%{opacity:0}}
+@keyframes acShim{0%{transform:translateY(12px);opacity:0}30%{opacity:.9}100%{transform:translateY(-28px);opacity:0}}
+@keyframes acRing{from{transform:scale(1);opacity:.75}to{transform:scale(.78);opacity:0}}
+@keyframes acVap{0%,84%{opacity:0;transform:scale(.4)}86.5%{opacity:.5}95%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(2.4)}}
+@keyframes acArcH{0%,14%{stroke-dashoffset:1}36%,62%{stroke-dashoffset:.12}84%,100%{stroke-dashoffset:1}}
+@keyframes acArcP{0%,14%{stroke-dashoffset:1}36%,79%{stroke-dashoffset:.12}84%,100%{stroke-dashoffset:1}}
+@keyframes acSheen{0%,60%{opacity:0;transform:translateX(0)}62.5%{opacity:.5}69%,100%{opacity:0;transform:translateX(320px)}}
+@keyframes lensB1{0%,20%{transform:scale(1)}44%,98%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes lensB2{0%,26%{transform:scale(1)}52%,98%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes lensB3{0%,32%{transform:scale(1)}58%,98%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes lensA{0%,46%{opacity:1}54%,100%{opacity:0}}
+@keyframes lensB{0%,50%{opacity:0}58%,98%{opacity:1}100%{opacity:0}}
+@keyframes lensGlint{0%,60%{opacity:0;transform:translateX(0)}62.5%{opacity:.45}69%,100%{opacity:0;transform:translateX(470px)}}
+
+/* ---------- Matrix: shopfront build and interior solutions ---------- */
+.mx .label{color:var(--mx-gold)}
+.mx-feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.75rem,5vw,5rem);align-items:center;margin-top:clamp(4rem,8vw,7rem)}
+.mx-feature-copy{display:grid;gap:1.4rem;justify-items:start;min-width:0}
+.mx .mx-h{font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.03em;line-height:1.22;font-size:clamp(1.15rem,2.2vw,1.8rem);color:var(--mx-metal)}
+.mx-stage{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:var(--mx-panel);border:1px solid var(--mx-rule)}
+.mx-stage.sq{aspect-ratio:16/15}
+.mx-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.mx-steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;border-top:1px solid var(--mx-rule);width:100%}
+.mx-steps li{counter-increment:st;display:grid;grid-template-columns:1.5rem 4.6rem minmax(0,1fr);gap:.75rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--mx-rule)}
+.mx-steps li::before{content:counter(st);font-family:var(--f-mono);font-size:.7rem;color:var(--mx-gold)}
+.mx-steps b{font-weight:400;color:var(--mx-metal)}
+.mx-steps span{color:var(--mx-metal-2);font-size:.92rem;line-height:1.5}
+.sf-fr{fill:none;stroke:var(--mx-metal);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:0;stroke-linecap:square}
+.sf-gl{fill:rgba(156,201,186,.15);stroke:var(--mx-metal-2);stroke-width:1.5}
+.sf-leaf{fill:rgba(156,201,186,.2);stroke:var(--mx-metal);stroke-width:3}
+.sf-dl,.sf-dr{transform-box:fill-box}
+.sf-dl{transform-origin:0 50%}.sf-dr{transform-origin:100% 50%}
+.sf-sign{font-family:var(--f-matrix);font-size:19px;letter-spacing:9px;fill:var(--mx-gold)}
+.sf-walk{fill:var(--mx-metal);transform:translate(150px,440px);opacity:0}
+.live .sf-all{animation:sfAll 12s linear infinite}
+.live .sf-fr.d1{animation:sfD1 12s linear infinite}.live .sf-fr.d2{animation:sfD2 12s linear infinite}.live .sf-fr.d3{animation:sfD3 12s linear infinite}
+.live .sf-gl.g1{animation:sfG1 12s linear infinite}.live .sf-gl.g2{animation:sfG2 12s linear infinite}.live .sf-gl.g3{animation:sfG3 12s linear infinite}
+.live .sf-dl,.live .sf-dr{animation:sfDoor 12s linear infinite}
+.live .sf-sign{animation:sfSign 12s linear infinite}
+.live .sf-glow{animation:sfGlowK 12s linear infinite}
+.live .sf-walk{animation:sfWalk 12s linear infinite}
+@keyframes sfAll{0%{opacity:0}3%,95%{opacity:1}100%{opacity:0}}
+@keyframes sfD1{0%,2%{stroke-dashoffset:1}12%,100%{stroke-dashoffset:0}}
+@keyframes sfD2{0%,8%{stroke-dashoffset:1}18%,100%{stroke-dashoffset:0}}
+@keyframes sfD3{0%,14%{stroke-dashoffset:1}24%,100%{stroke-dashoffset:0}}
+@keyframes sfG1{0%,24%{transform:translateY(-380px);opacity:0}25%{opacity:1}34%,100%{transform:none;opacity:1}}
+@keyframes sfG2{0%,30%{transform:translateY(-380px);opacity:0}31%{opacity:1}40%,100%{transform:none;opacity:1}}
+@keyframes sfG3{0%,36%{transform:translateY(-380px);opacity:0}37%{opacity:1}47%,100%{transform:none;opacity:1}}
+@keyframes sfDoor{0%,48%{transform:scaleX(0)}60%,78%{transform:none}85%,100%{transform:scaleX(.3)}}
+@keyframes sfSign{0%,66%{fill:var(--mx-metal-2)}70%,100%{fill:var(--mx-gold)}}
+@keyframes sfGlowK{0%,66%{opacity:0}74%,100%{opacity:1}}
+@keyframes sfWalk{0%,74%{transform:translate(150px,440px);opacity:0}76%{opacity:1}86%{transform:translate(400px,440px) scale(1);opacity:1}93%,100%{transform:translate(400px,424px) scale(.78);opacity:0}}
+@keyframes sfP1{0%,23.98%{opacity:1}24%,100%{opacity:.38}}
+#sfBlock.live .mx-steps li:nth-child(1){animation:sfP1 12s linear infinite}
+@keyframes sfP2{0%,23.99%{opacity:.38}24%,47.98%{opacity:1}48%,100%{opacity:.38}}
+#sfBlock.live .mx-steps li:nth-child(2){animation:sfP2 12s linear infinite}
+@keyframes sfP3{0%,47.99%{opacity:.38}48%,65.98%{opacity:1}66%,100%{opacity:.38}}
+#sfBlock.live .mx-steps li:nth-child(3){animation:sfP3 12s linear infinite}
+@keyframes sfP4{0%,65.99%{opacity:.38}66%,99.98%{opacity:1}}
+#sfBlock.live .mx-steps li:nth-child(4){animation:sfP4 12s linear infinite}
+.mx-int{margin-top:clamp(4rem,8vw,7rem)}
+.mx-int-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem;align-items:end;margin-bottom:clamp(2rem,4vw,3rem)}
+.mx-int-head .label{margin-bottom:1.1rem}
+.mx-int-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem)}
+.mx-int-card{display:grid;gap:.8rem;align-content:start;min-width:0}
+.mx-int-card h4{margin:.5rem 0 0;font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.84rem;color:var(--mx-metal)}
+.mx-int-card p{color:var(--mx-metal-2);font-size:.95rem}
+.mx-stage .soft,.dw-scroll .soft{fill:var(--mx-metal-2);opacity:.5}
+.mx-stage .gold,.dw-scroll .gold{fill:var(--mx-gold)}
+.i-door,.i-p2,.i-p3,.i-sh,.i-flush,.i-pivot,.i-ghost{transform-box:fill-box;transition:transform .9s var(--ease)}
+.i-sh{transform-origin:100% 50%}
+.i-flush{transform-origin:0 50%}
+.i-pivot{transform-origin:25% 50%}
+.i-water{fill:none;stroke:var(--glass);stroke-width:1.6;stroke-dasharray:4 10;stroke-linecap:round}
+.mx-int-card:hover .i-door{transform:translateX(-94px)}
+.mx-int-card:hover .i-p2{transform:translateX(-88px)}
+.mx-int-card:hover .i-p3{transform:translateX(-176px)}
+.mx-int-card:hover .i-sh{transform:scaleX(.38) skewY(-6deg)}
+.live .i-door{animation:iDoor 8s ease-in-out infinite}
+.live .i-p2{animation:iP2 8s ease-in-out infinite 1s}
+.live .i-p3{animation:iP3 8s ease-in-out infinite 1s}
+.live .i-sh{animation:iSh 8s ease-in-out infinite 2s}
+.live .i-water{animation:iWater .5s linear infinite}
+@keyframes iDoor{0%,15%{transform:none}42%,66%{transform:translateX(-94px)}92%,100%{transform:none}}
+@keyframes iP2{0%,15%{transform:none}42%,66%{transform:translateX(-88px)}92%,100%{transform:none}}
+@keyframes iP3{0%,15%{transform:none}42%,66%{transform:translateX(-176px)}92%,100%{transform:none}}
+@keyframes iSh{0%,15%{transform:none}42%,66%{transform:scaleX(.38) skewY(-6deg)}92%,100%{transform:none}}
+@keyframes iWater{to{stroke-dashoffset:-14}}
+
+.mx-int-card:hover .i-flush{transform:scaleX(.3) skewY(7deg)}
+.mx-int-card:hover .i-pivot{transform:scaleX(.1)}
+.mx-int-card:hover .i-ghost{transform:translateX(-96px)}
+.live .i-flush{animation:iFlush 8s ease-in-out infinite}
+.live .i-pivot{animation:iPivot 8s ease-in-out infinite}
+.live .i-ghost{animation:iGhost 8s ease-in-out infinite}
+@keyframes iFlush{0%,15%{transform:none}42%,66%{transform:scaleX(.3) skewY(7deg)}92%,100%{transform:none}}
+@keyframes iPivot{0%,15%{transform:none}42%,66%{transform:scaleX(.1)}92%,100%{transform:none}}
+@keyframes iGhost{0%,15%{transform:none}42%,66%{transform:translateX(-96px)}92%,100%{transform:none}}
+.mx-int-grid{row-gap:clamp(2rem,4vw,3rem)}
+.mx-sub{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;border-top:1px solid var(--mx-rule);padding-top:1.1rem;margin:clamp(2.75rem,5.5vw,4.25rem) 0 1.6rem}
+.mx-sub h4{margin:0;font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.98rem;color:var(--mx-metal)}
+.mx-sub span{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;color:var(--mx-gold)}
+.dw{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem}
+.dw-scroll{overflow-x:auto;border:1px solid var(--mx-rule);background:var(--mx-panel);min-width:0}
+.dw-scroll svg{display:block;width:100%;min-width:760px;height:auto}
+.dw-scroll .t{font-family:var(--f-mono);font-size:13px;letter-spacing:2px;fill:var(--mx-metal-2)}
+.led{fill:none;stroke:var(--mx-gold);stroke-width:3;stroke-linecap:round}
+.dw-dl,.dw-dr,.dw-sl,.dw-d{transform-box:fill-box}
+.dw-dl{transform-origin:0 50%}.dw-dr{transform-origin:100% 50%}
+.mx-steps.dw-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mx-steps.dw-steps li{grid-template-columns:minmax(0,1fr);gap:.35rem;align-content:start;padding:1rem 1rem .2rem 0;border-bottom:0}
+.mx-steps.dw-steps li+li{padding-left:1rem;border-left:1px solid var(--mx-rule)}
+.mx-chips li{border-color:var(--mx-rule);color:var(--mx-metal-2)}
+.live .dw-dl,.live .dw-dr{animation:dwDoor 14s linear infinite}
+.live .dw-led{animation:dwLed 14s linear infinite}
+.live .dw-s{animation:dwS1 14s linear infinite}
+.live .dw-s.s2{animation-name:dwS2}.live .dw-s.s3{animation-name:dwS3}.live .dw-s.s4{animation-name:dwS4}.live .dw-s.s5{animation-name:dwS5}.live .dw-s.s6{animation-name:dwS6}.live .dw-s.s7{animation-name:dwS7}
+.live .dw-sl{animation:dwSlide 14s linear infinite}
+.live .dw-d.d1,.live .dw-d.d4{animation:dwDrA 14s linear infinite}
+.live .dw-d.d2,.live .dw-d.d3{animation:dwDrB 14s linear infinite}
+.live .dw-base{animation:dwBase 14s linear infinite}
+@keyframes dwDoor{0%,3%{transform:none}11%,21%{transform:scaleX(.28)}28%,100%{transform:none}}
+@keyframes dwLed{0%,5%{opacity:.15}12%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwSlide{0%,52%{transform:none}62%,70%{transform:translateX(154px)}78%,100%{transform:none}}
+@keyframes dwDrA{0%,77%{transform:none}83%,91%{transform:translate(-5px,5px)}97%,100%{transform:none}}
+@keyframes dwDrB{0%,80%{transform:none}86%,92%{transform:translate(5px,5px)}98%,100%{transform:none}}
+@keyframes dwBase{0%,75%{opacity:.15}80%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS1{0%,26%{opacity:.15}28%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS2{0%,29%{opacity:.15}31%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS3{0%,32%{opacity:.15}34%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS4{0%,35%{opacity:.15}37%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS5{0%,38%{opacity:.15}40%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS6{0%,41%{opacity:.15}43%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwS7{0%,44%{opacity:.15}46%,96%{opacity:1}100%{opacity:.15}}
+@keyframes dwP1{0%,24.98%{opacity:1}25%,100%{opacity:.38}}
+#dwBlock.live .mx-steps li:nth-child(1){animation:dwP1 14s linear infinite}
+@keyframes dwP2{0%,24.99%{opacity:.38}25%,49.98%{opacity:1}50%,100%{opacity:.38}}
+#dwBlock.live .mx-steps li:nth-child(2){animation:dwP2 14s linear infinite}
+@keyframes dwP3{0%,49.99%{opacity:.38}50%,74.98%{opacity:1}75%,100%{opacity:.38}}
+#dwBlock.live .mx-steps li:nth-child(3){animation:dwP3 14s linear infinite}
+@keyframes dwP4{0%,74.99%{opacity:.38}75%,99.98%{opacity:1}}
+#dwBlock.live .mx-steps li:nth-child(4){animation:dwP4 14s linear infinite}
+
+/* ---------- appointment ---------- */
+.visit-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.visit-copy{display:grid;gap:1.5rem;justify-items:start}
+.contact{display:grid;gap:.9rem;margin:0;padding-top:1.5rem;border-top:1px solid var(--rule);width:100%}
+.contact div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;align-items:baseline}
+.contact dt{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.contact dd{margin:0;user-select:all;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.5rem}
+.f{display:grid;gap:.45rem;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.f input,.f select,.f textarea{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink-3);padding:.6rem 0;border-radius:0;width:100%;min-width:0;transition:border-color .3s}
+.f textarea{min-height:5.5rem;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.f [aria-invalid="true"]{border-bottom-color:#a3402c;box-shadow:0 1px 0 #a3402c}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.form-msg{font-size:.92rem;color:var(--ink-2);min-height:1.5em;margin:0}
+.form-msg.err{color:#a3402c}
+.form-msg.ok{color:var(--glass-deep)}
+
+/* ---------- footer ---------- */
+.foot{background:var(--night);color:var(--on-night-2);padding-block:clamp(3rem,6vw,5rem) calc(1.5rem + env(safe-area-inset-bottom,0px));overflow:hidden}
+.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.foot h4{margin:0 0 .9rem;font-family:var(--f-mono);font-weight:400;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--on-night)}
+.foot p{font-size:.95rem;line-height:1.75}
+.foot-word{font-weight:300;letter-spacing:-.05em;line-height:.8;font-size:clamp(4.5rem,21vw,17rem);color:rgba(241,238,232,.16);margin:clamp(2.5rem,6vw,4.5rem) 0 1.25rem -.05em;white-space:nowrap}
+.foot-base{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid var(--rule-night);padding-top:1.1rem}
+.replay{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;border-bottom:1px solid currentColor;color:var(--on-night);padding:0 0 .2rem;cursor:pointer}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px) and (min-width:901px){
+  .mx-grid{grid-template-columns:repeat(2,1fr)}
+  .mx-card:nth-child(odd){border-left:0}
+  .mx-card:nth-child(n+3){border-top:1px solid var(--mx-rule)}
+}
+@media (max-width:900px){
+  .hero-grid,.range-head,.feature,.feature.flip,.mx-head,.visit-grid,.dgu-head,.dgu-grid,.pvb .dgu-grid,.ac-grid{grid-template-columns:minmax(0,1fr)}
+  .dgu-stage{order:-1}
+  .ac-phases{grid-template-columns:minmax(0,1fr)}
+  .ac-phases::before{display:none}
+  .ac-phases li,.ac-phases li+li{padding:.8rem 0;border-left:0;border-bottom:1px solid var(--rule-night)}
+  .mx-feature,.mx-int-head,.mx-int-grid{grid-template-columns:minmax(0,1fr)}
+  .mx-steps.dw-steps{grid-template-columns:minmax(0,1fr)}
+  .mx-steps.dw-steps li,.mx-steps.dw-steps li+li{padding:.8rem 0;border-left:0;border-bottom:1px solid var(--mx-rule)}
+  .hero-copy{padding-bottom:0}
+  .panes{height:clamp(15rem,62vw,22rem);margin-top:1rem}
+  .feature.flip .stage{order:0}
+  .houses{grid-template-columns:1fr}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts>div,.facts>div+div{padding:1.25rem 0;border-left:0;border-bottom:1px solid var(--rule)}
+  .facts>div:last-child{border-bottom:0;padding-bottom:0}
+  .row{grid-template-columns:minmax(0,1fr) 96px;gap:.6rem 1rem}
+  .row .sect{width:96px;height:34px;grid-column:2;grid-row:1}
+  .row p{grid-column:1/-1}
+  .row .go{display:none}
+  .mx-grid{grid-template-columns:1fr}
+  .mx-card{border-left:0;border-top:1px solid var(--mx-rule)}
+  .mx-card:first-child{border-top:0}
+  .mx-draw{max-width:190px}
+  .foot-cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .dgu-stage{aspect-ratio:1/1}
+  .dgu-tab{grid-template-columns:5.2rem minmax(0,1fr)}
+  form{grid-template-columns:1fr}
+  .top{justify-content:space-between}
+  .houses-switch{order:3;width:100%}
+  .houses-switch a{flex:1;justify-content:center}
+  .tel{display:none}
+  .house-art{opacity:.5;width:58%}
+}
+/* Devices with animations switched off get a still page and a button to play them anyway. */
+@media (prefers-reduced-motion:reduce){
+  html:not(.motion-ok){scroll-behavior:auto}
+  html:not(.motion-ok) *,html:not(.motion-ok) *::before,html:not(.motion-ok) *::after{animation:none!important;transition:none!important}
+}
+.motion-note{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;justify-content:center;gap:.6rem 1rem;flex-wrap:wrap;width:max-content;max-width:calc(100% - 32px);background:var(--mx-gold);color:var(--ink);padding:.65rem .7rem .65rem 1.1rem;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.motion-note button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:var(--ink);color:var(--paper);border:0;padding:.6rem .9rem;cursor:pointer;border-radius:0}
+</style>
+
+</head>
+<body>
+<!-- Intro: a toughened pane breaks into small blunt dice and clears. Click or press any key to skip. -->
+<div class="intro" id="intro">
+  <canvas id="introCanvas"></canvas>
+  <div class="intro-mark"><b>SPECTRUM</b><small>SAFETY GLASS</small></div>
+  <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+</div>
+
+<div class="motion-note" id="motionNote" hidden>
+  <span>Animations are turned off on this device.</span>
+  <button type="button" id="motionPlay">Play animations</button>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#top" aria-label="Spectrum Safety Glass, home"><b>SPECTRUM</b><small>SAFETY GLASS</small></a>
+      <nav class="houses-switch" aria-label="Brands">
+        <a href="#glass" aria-current="true">Glass</a>
+        <a href="#aluminium"><span class="dot"></span>Aluminium</a>
+      </nav>
+      <div class="top-right">
+        <span class="tel">+91 93650 31524</span>
+        <a class="btn line" href="#visit"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1v6h9M7 4l3 3-3 3"/></svg>Get a quote</a>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="label rv" style="--d:900ms">Glass specialists, Assam</span>
+        <h1 data-split style="--d:950ms">Safety glass for those who build the Northeast.</h1>
+        <p class="lede rv" style="--d:1500ms">We make our own glass and our own aluminium profiles. So your doors, windows, facades and interiors come complete, from one company.</p>
+        <div class="cta-row rv" style="--d:1650ms">
+          <a class="btn light" href="#glass"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1v6h9M7 4l3 3-3 3"/></svg>View the glass</a>
+          <a class="btn line" href="#visit">Book an appointment</a>
+        </div>
+      </div>
+      <div class="panes" id="panes" aria-hidden="true">
+        <div class="pane-note">Largest toughened panel<br>Pathsala furnace</div>
+        <div class="pane p1"></div>
+        <div class="pane p2"><span class="dim v">5.0 m</span><span class="dim h">2.8 m</span></div>
+        <div class="pane p3"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- Two houses, equal weight -->
+<section class="houses" aria-label="Our two brands">
+  <a class="house house-glass" href="#glass">
+    <span class="house-art" aria-hidden="true">
+      <svg viewBox="0 0 300 260" fill="none">
+        <g stroke="#2f6157" stroke-width="1.2">
+          <rect x="40" y="30" width="150" height="200" fill="rgba(156,201,186,.28)"/>
+          <rect x="85" y="55" width="150" height="200" fill="rgba(156,201,186,.22)"/>
+          <rect x="130" y="15" width="150" height="200" fill="rgba(156,201,186,.16)"/>
+        </g>
+      </svg>
+    </span>
+    <span class="label">Glass</span>
+    <span class="house-name">Spectrum<br>Safety Glass</span>
+    <span class="house-foot">
+      <span class="house-list">Toughened · Laminated<br>Insulating · Switchable</span>
+      <span class="go">See the glass <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l8 8M4 10h6V4"/></svg></span>
+    </span>
+  </a>
+  <a class="house house-mx" href="#aluminium">
+    <span class="house-art" aria-hidden="true">
+      <svg viewBox="0 0 300 260" fill="none" stroke="#c9ae80" stroke-width="1.3">
+        <path d="M60 30h180v200H60z"/><path d="M78 48h144v164H78z"/>
+        <path d="M150 48v164"/><path d="M60 30l18 18M240 30l-18 18M60 230l18-18M240 230l-18-18"/>
+        <path d="M140 118v26M160 118v26" stroke-width="3"/>
+      </svg>
+    </span>
+    <span class="label">Aluminium</span>
+    <span class="house-name">Matrix<small>Aluminium</small></span>
+    <span class="house-foot">
+      <span class="house-list">Doors · Windows<br>Facades · Interiors</span>
+      <span class="go">See the aluminium <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l8 8M4 10h6V4"/></svg></span>
+    </span>
+  </a>
+</section>
+
+<!-- Glass range: five lines, each with its cross-section -->
+<section class="band" id="glass">
+  <div class="wrap">
+    <div class="range-head">
+      <div>
+        <span class="label rv">The glass</span>
+        <h2 data-split>Five kinds of glass. One standard of work.</h2>
+      </div>
+      <p class="lede rv">Each is cut, edged and drilled to your drawing at our own plants, then processed and delivered across the Northeast.</p>
+    </div>
+    <dl class="facts rv">
+      <div class="lead"><dt>Laminating line with autoclave</dt><dd class="fig">3 × 6 m</dd><dd class="note"><strong>One of the largest laminating lines in the Northeast.</strong> A fully automatic LNBF line with autoclave, for panels up to 3 × 6 m.</dd></div>
+      <div><dt>Toughening furnace</dt><dd class="fig">2.8 × 5.0 m</dd><dd class="note">Large facade panels, toughened at Pathsala.</dd></div>
+      <div><dt>Plants in Assam</dt><dd class="fig">2</dd><dd class="note">Sonai, near Silchar, and Pathsala, near Guwahati.</dd></div>
+    </dl>
+    <div class="rows">
+      <a class="row rv" href="#pvb">
+        <h3>Laminated glass <span class="new">Flagship</span></h3>
+        <svg class="sect" viewBox="0 0 130 46" aria-hidden="true"><rect class="fill" x="6" y="11" width="118" height="10"/><rect class="ln" x="6" y="11" width="118" height="10"/><rect class="solid" x="6" y="21" width="118" height="4"/><rect class="fill" x="6" y="25" width="118" height="10"/><rect class="ln" x="6" y="25" width="118" height="10"/></svg>
+        <p>Our most important product. PVB and EVA interlayers, bonded on our fully automatic 3 × 6 m LNBF line with autoclave.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l8 8M4 10h6V4"/></svg></span>
+      </a>
+      <a class="row rv" href="#visit">
+        <h3>Toughened glass</h3>
+        <svg class="sect" viewBox="0 0 130 46" aria-hidden="true"><rect class="fill" x="6" y="15" width="118" height="16"/><rect class="ln" x="6" y="15" width="118" height="16"/></svg>
+        <p>Four to five times stronger than ordinary glass. Panels up to 2.8 × 5.0 m.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l8 8M4 10h6V4"/></svg></span>
+      </a>
+      <a class="row rv" href="#dgu">
+        <h3>Insulating glass</h3>
+        <svg class="sect" viewBox="0 0 130 46" aria-hidden="true"><rect class="fill" x="6" y="5" width="118" height="9"/><rect class="ln" x="6" y="5" width="118" height="9"/><rect class="solid" x="6" y="14" width="9" height="18"/><rect class="solid" x="115" y="14" width="9" height="18"/><rect class="fill" x="6" y="32" width="118" height="9"/><rect class="ln" x="6" y="32" width="118" height="9"/></svg>
+        <p>Double-glazed units that keep heat and noise out. See what they do.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l8 8M4 10h6V4"/></svg></span>
+      </a>
+      <a class="row rv" href="#visit">
+        <h3>Decorative glass</h3>
+        <svg class="sect" viewBox="0 0 130 46" aria-hidden="true"><rect class="fill" x="6" y="17" width="118" height="14"/><rect class="ln" x="6" y="17" width="118" height="14"/><path class="ln" stroke-dasharray="1.5 3.5" d="M8 13h114M10 9h110"/></svg>
+        <p>Frosted and sandblasted finishes, with holes, cut-outs and edges made to drawing.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l8 8M4 10h6V4"/></svg></span>
+      </a>
+      <a class="row rv" href="#switchable">
+        <h3>Switchable glass <span class="new">New</span></h3>
+        <svg class="sect" viewBox="0 0 130 46" aria-hidden="true"><rect class="fill" x="6" y="9" width="118" height="10"/><rect class="ln" x="6" y="9" width="118" height="10"/><path class="ln film" d="M6 23h118"/><rect class="fill" x="6" y="27" width="118" height="10"/><rect class="ln" x="6" y="27" width="118" height="10"/></svg>
+        <p>Clear to private at the touch of a switch.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l8 8M4 10h6V4"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Flagship: PVB laminated glass, made in four animated steps -->
+<section class="band dgu pvb" id="pvb">
+  <div class="wrap">
+    <div class="dgu-head">
+      <div>
+        <span class="label rv">Our most important product · PVB laminated glass</span>
+        <h2 data-split>Laminated glass, bonded in our own autoclave.</h2>
+      </div>
+      <p class="lede rv">Two panes and a PVB interlayer become one panel on our fully automatic 3 × 6 m LNBF line with autoclave, one of the largest in the Northeast.</p>
+    </div>
+    <div class="dgu-grid">
+      <div class="dgu-stage clip" id="pvbStage" data-mode="lay">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="How PVB laminated glass is made: an interlayer is laid between two panes, rollers press out the air, an autoclave bonds the panel with heat and pressure, and the finished panel stays in one piece when cracked.">
+          <defs>
+            <clipPath id="cPre"><rect width="400" height="500"/></clipPath>
+            <clipPath id="cPane"><rect x="270" y="70" width="260" height="340"/></clipPath>
+          </defs>
+
+          <g class="m m-lay">
+            <rect class="pn" x="200" y="290" width="400" height="24"/>
+            <rect class="film lay-film" x="200" y="280" width="400" height="10"/>
+            <rect class="pn lay-top" x="200" y="256" width="400" height="24"/>
+            <path class="lead" d="M604 285H636"/><text class="t" x="642" y="290">PVB</text>
+            <text class="t" x="400" y="446" text-anchor="middle">INTERLAYER BETWEEN TWO PANES</text>
+          </g>
+
+          <g class="m m-press">
+            <g class="press-move"><rect class="pn" x="0" y="226" width="400" height="22"/><rect class="film" x="0" y="248" width="400" height="8"/><rect class="pn" x="0" y="256" width="400" height="22"/></g>
+            <g clip-path="url(#cPre)"><g class="press-move"><circle class="bub" cx="30" cy="252" r="2.6"/><circle class="bub" cx="74" cy="252" r="2"/><circle class="bub" cx="118" cy="252" r="3"/><circle class="bub" cx="160" cy="252" r="2.2"/><circle class="bub" cx="206" cy="252" r="2.8"/><circle class="bub" cx="250" cy="252" r="2"/><circle class="bub" cx="296" cy="252" r="3"/><circle class="bub" cx="338" cy="252" r="2.4"/><circle class="bub" cx="372" cy="252" r="2"/></g></g>
+            <g class="spin"><circle class="roll" cx="400" cy="195" r="30"/><path class="spoke" d="M400 165V225M370 195H430"/></g>
+            <g class="spin rev"><circle class="roll" cx="400" cy="309" r="30"/><path class="spoke" d="M400 279V339M370 309H430"/></g>
+            <text class="t" x="300" y="150" text-anchor="middle">AIR IN</text><text class="t" x="520" y="150" text-anchor="middle">AIR OUT</text>
+            <text class="t" x="400" y="446" text-anchor="middle">ROLLERS PRESS OUT THE AIR</text>
+          </g>
+
+          <g class="m m-auto">
+            <text class="t" x="330" y="40" text-anchor="middle">HEAT</text><text class="t" x="470" y="40" text-anchor="middle">PRESSURE</text>
+            <circle class="gauge" cx="330" cy="84" r="26"/><circle class="gauge" cx="470" cy="84" r="26"/>
+            <g transform="translate(330 84)"><line class="needle" x2="0" y2="-19"/></g><g transform="translate(470 84)"><line class="needle" x2="0" y2="-19"/></g>
+            <path class="vline" d="M330 110V134M470 110V134"/>
+            <rect class="vessel" x="170" y="134" width="460" height="230" rx="115"/>
+            <path class="vline" d="M572 152V346M252 180V318M548 180V318M244 318H556"/>
+            <rect class="pn" x="262" y="192" width="276" height="9"/><rect class="auto-film" x="262" y="201" width="276" height="9"/><rect class="pn" x="262" y="210" width="276" height="9"/><rect class="pn" x="262" y="236" width="276" height="9"/><rect class="auto-film" x="262" y="245" width="276" height="9"/><rect class="pn" x="262" y="254" width="276" height="9"/><rect class="pn" x="262" y="280" width="276" height="9"/><rect class="auto-film" x="262" y="289" width="276" height="9"/><rect class="pn" x="262" y="298" width="276" height="9"/>
+            <path class="parrow dn" d="M340 150v22m-7-8l7 8 7-8M400 150v22m-7-8l7 8 7-8M460 150v22m-7-8l7 8 7-8"/>
+            <path class="parrow up" d="M340 350v-22m-7 8l7-8 7 8M400 350v-22m-7 8l7-8 7 8M460 350v-22m-7 8l7-8 7 8"/>
+            <path class="wave" d="M218 296q10-10 0-20t0-20"/><path class="wave" d="M596 296q10-10 0-20t0-20" style="animation-delay:.6s"/>
+            <text class="t" x="400" y="446" text-anchor="middle">HEAT AND PRESSURE BOND THE PANEL</text>
+          </g>
+
+          <g class="m m-hold">
+            <rect class="pn" x="270" y="70" width="260" height="340"/>
+            <g class="web" clip-path="url(#cPane)"><path pathLength="1" d="M400 240 L453 236 L527 226 L584 233 L662 228"/><path pathLength="1" d="M400 240 L454 271 L499 295 L558 309 L605 335 L675 361"/><path pathLength="1" d="M400 240 L424 303 L447 360 L477 403 L482 462 L518 515"/><path pathLength="1" d="M400 240 L400 308 L394 366 L406 437 L397 505"/><path pathLength="1" d="M400 240 L348 295 L304 335 L277 382 L236 444"/><path pathLength="1" d="M400 240 L340 265 L271 279 L206 295 L150 318"/><path pathLength="1" d="M400 240 L333 230 L271 215 L192 211 L121 217"/><path pathLength="1" d="M400 240 L355 185 L307 121 L261 84 L204 41"/><path pathLength="1" d="M400 240 L379 180 L359 130 L336 61 L325 4 L289 -64"/><path pathLength="1" d="M400 240 L426 182 L461 114 L479 39 L505 -18"/><path pathLength="1" d="M400 240 L461 194 L496 150 L538 112 L594 78 L621 22"/><path class="ring2" pathLength="1" d="M437 238 L434 259 L415 275 L400 279 L378 271 L362 253 L360 235 L376 214 L389 208 L413 208 L426 217Z"/><path class="ring2" pathLength="1" d="M468 236 L463 271 L428 303 L399 320 L353 294 L330 264 L331 228 L343 182 L378 174 L427 172 L455 185Z"/><path class="ring2" pathLength="1" d="M510 234 L521 294 L441 353 L399 362 L310 339 L280 277 L285 224 L315 148 L363 129 L444 120 L503 154Z"/><path class="ring2" pathLength="1" d="M582 230 L560 309 L463 390 L399 387 L295 358 L233 301 L236 213 L276 97 L353 91 L462 98 L518 127Z"/></g>
+            <circle class="ball2" cx="400" cy="240" r="15"/>
+            <text class="t" x="400" y="446" text-anchor="middle">CRACKED, STILL IN ONE PIECE</text>
+          </g>
+        </svg>
+      </div>
+      <div class="dgu-side">
+        <div class="dgu-tabs rv" id="pvbTabs" role="group" aria-label="How laminated glass is made">
+          <button class="dgu-tab" type="button" data-mode="lay" aria-pressed="true"><b><i>Step 1</i>Lay-up</b><span>A PVB interlayer is laid between two washed panes.</span></button>
+          <button class="dgu-tab" type="button" data-mode="press" aria-pressed="false"><b><i>Step 2</i>Press</b><span>Rollers press the layers together and push out the air.</span></button>
+          <button class="dgu-tab" type="button" data-mode="auto" aria-pressed="false"><b><i>Step 3</i>Autoclave</b><span>Heat and pressure bond glass and interlayer into one panel. The cloudy interlayer turns clear.</span></button>
+          <button class="dgu-tab" type="button" data-mode="hold" aria-pressed="false"><b><i>The result</i>It holds</b><span>If the glass breaks, the pieces stay on the interlayer and the opening stays closed.</span></button>
+        </div>
+        <ul class="chips rv" aria-label="Where it is used"><li>Overhead glazing</li><li>Facades</li><li>Railings</li><li>Windows</li></ul>
+        <a class="btn light rv" href="#visit"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1v6h9M7 4l3 3-3 3"/></svg>Ask about laminated glass</a>
+      </div>
+    </div>
+    <div class="ac" id="acBlock">
+      <div class="ac-head">
+        <span class="label rv">Step 3, up close</span>
+        <h3 data-split>Inside the autoclave: one full cycle.</h3>
+      </div>
+      <div class="ac-grid">
+        <div class="dgu-stage ac-stage clip" id="acStage">
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cutaway of the autoclave. A rack of laminated panels rolls in, the door locks, heaters and a fan raise the temperature while pressure builds, the panels turn clear, the vessel cools and the rack rolls out.">
+            <defs>
+              <radialGradient id="acHotG"><stop offset="0" stop-color="#ffb37a" stop-opacity=".95"/><stop offset=".55" stop-color="#e08a5b" stop-opacity=".55"/><stop offset="1" stop-color="#e08a5b" stop-opacity="0"/></radialGradient>
+              <radialGradient id="acCoolG"><stop offset="0" stop-color="#9cc9ba" stop-opacity=".9"/><stop offset="1" stop-color="#9cc9ba" stop-opacity="0"/></radialGradient>
+              <filter id="acBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
+              <clipPath id="acShellClip"><path d="M600 130H240Q170 130 170 265Q170 400 240 400H600Z"/></clipPath>
+            </defs>
+            <g class="ac-body">
+            <path class="vline" d="M140 432H800M612 374H800M700 374V432M790 374V432"/>
+            <rect class="metal" x="258" y="400" width="30" height="32"/><rect class="metal" x="500" y="400" width="30" height="32"/>
+            <text class="t" x="330" y="46" text-anchor="middle">HEAT</text><text class="t" x="420" y="46" text-anchor="middle">PRESSURE</text>
+            <circle class="gauge" cx="330" cy="88" r="25"/><circle class="gauge" cx="420" cy="88" r="25"/><circle class="ac-arc h" pathLength="1" cx="330" cy="88" r="25" transform="rotate(-90 330 88)"/><circle class="ac-arc p" pathLength="1" cx="420" cy="88" r="25" transform="rotate(-90 420 88)"/>
+            <g transform="translate(330 88)"><line class="ac-nt" x2="0" y2="-18"/></g><g transform="translate(420 88)"><line class="ac-np" x2="0" y2="-18"/></g>
+            <path class="vline" d="M330 113V130M420 113V130"/>
+            <ellipse class="ac-bloom" cx="390" cy="265" rx="290" ry="185" fill="url(#acHotG)" filter="url(#acBlur)"/>
+            <path class="shell" d="M600 130H240Q170 130 170 265Q170 400 240 400H600Z"/>
+            <g clip-path="url(#acShellClip)"><rect class="ac-hot" x="170" y="130" width="430" height="270" fill="url(#acHotG)"/><rect class="ac-cool" x="170" y="130" width="430" height="270" fill="url(#acCoolG)"/></g>
+            <path class="vline" d="M250 374H600"/>
+            <g class="ac-run"><rect class="ac-ring" x="188" y="146" width="396" height="238" rx="100"/><rect class="ac-ring r2" x="188" y="146" width="396" height="238" rx="100"/><circle class="ac-halo" cx="560" cy="112" r="15"/><path class="ac-flow" d="M258 248Q264 182 302 178H554Q580 178 580 204V324Q580 350 554 350H302Q264 346 258 284"/>
+              <path class="ac-push" d="M360 160v18m-6-7l6 7 6-7M470 160v18m-6-7l6 7 6-7M592 236h-18m7-6l-7 6 7 6M592 300h-18m7-6l-7 6 7 6"/></g>
+            <g class="ac-heatph"><path class="ac-shim" d="M326 344q8-12 0-24t0-24t0-24t0-24"/><path class="ac-shim" d="M364 344q8-12 0-24t0-24t0-24t0-24"/><path class="ac-shim" d="M402 344q8-12 0-24t0-24t0-24t0-24"/><path class="ac-shim" d="M440 344q8-12 0-24t0-24t0-24t0-24"/><path class="ac-shim" d="M478 344q8-12 0-24t0-24t0-24t0-24"/><path class="ac-shim" d="M516 344q8-12 0-24t0-24t0-24t0-24"/></g>
+            <path class="ac-coil" d="M270 152l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12"/>
+            <g class="ac-fan"><circle cx="222" cy="265" r="31"/><path transform="rotate(0 222 265)" d="M222 265c-9-12-8-24 0-29c8 5 9 17 0 29z"/><path transform="rotate(120 222 265)" d="M222 265c-9-12-8-24 0-29c8 5 9 17 0 29z"/><path transform="rotate(240 222 265)" d="M222 265c-9-12-8-24 0-29c8 5 9 17 0 29z"/></g>
+            <g class="ac-rack">
+              <path class="vline" d="M292 190V356M550 190V356"/><rect class="pn" x="300" y="196" width="5" height="160"/><rect class="ac-film" x="305" y="196" width="5" height="160"/><rect class="pn" x="310" y="196" width="5" height="160"/><rect class="pn" x="338" y="196" width="5" height="160"/><rect class="ac-film" x="343" y="196" width="5" height="160"/><rect class="pn" x="348" y="196" width="5" height="160"/><rect class="pn" x="376" y="196" width="5" height="160"/><rect class="ac-film" x="381" y="196" width="5" height="160"/><rect class="pn" x="386" y="196" width="5" height="160"/><rect class="pn" x="414" y="196" width="5" height="160"/><rect class="ac-film" x="419" y="196" width="5" height="160"/><rect class="pn" x="424" y="196" width="5" height="160"/><rect class="pn" x="452" y="196" width="5" height="160"/><rect class="ac-film" x="457" y="196" width="5" height="160"/><rect class="pn" x="462" y="196" width="5" height="160"/><rect class="pn" x="490" y="196" width="5" height="160"/><rect class="ac-film" x="495" y="196" width="5" height="160"/><rect class="pn" x="500" y="196" width="5" height="160"/><rect class="pn" x="528" y="196" width="5" height="160"/><rect class="ac-film" x="533" y="196" width="5" height="160"/><rect class="pn" x="538" y="196" width="5" height="160"/>
+              <path class="ac-sheen" d="M262 192h26l-22 166h-26z"/><rect class="metal" x="286" y="356" width="270" height="8"/><circle class="metal" cx="310" cy="369" r="5"/><circle class="metal" cx="532" cy="369" r="5"/>
+            </g>
+            <rect class="ac-flange" x="598" y="118" width="12" height="294"/>
+            <path class="ac-door" d="M612 120Q676 265 612 410Z"/>
+            <circle class="metal" cx="612" cy="116" r="5"/><circle class="ac-lamp" cx="560" cy="112" r="6"/>
+            <circle class="ac-vap" cx="622" cy="128" r="12" style="--dx:34px;--dy:-78px"/><circle class="ac-vap" cx="636" cy="150" r="9" style="--dx:58px;--dy:-52px"/><circle class="ac-vap" cx="616" cy="112" r="8" style="--dx:10px;--dy:-92px"/><circle class="ac-vap" cx="644" cy="176" r="10" style="--dx:70px;--dy:-30px"/><circle class="ac-vap" cx="628" cy="140" r="7" style="--dx:44px;--dy:-104px"/>
+            <text class="t" x="222" y="324" text-anchor="middle">FAN</text>
+            <text class="t" x="420" y="470" text-anchor="middle">RACK OF LAMINATED PANELS</text>
+          </g>
+          </svg>
+        </div>
+        <div class="ac-side">
+          <div class="ac-lens rv">
+            <svg viewBox="0 0 480 214" role="img" aria-label="The interlayer, magnified. It starts cloudy with trapped air. Under heat and pressure the air disappears and it turns clear.">
+              <defs><clipPath id="lensClip"><rect x="30" y="30" width="420" height="150" rx="75"/></clipPath></defs>
+              <text class="t" x="30" y="18">INTERLAYER, MAGNIFIED</text>
+              <g clip-path="url(#lensClip)">
+                <rect x="30" y="30" width="420" height="150" style="fill:var(--night)"/>
+                <rect class="lens-glass" x="30" y="30" width="420" height="50"/><rect class="lens-glass" x="30" y="130" width="420" height="50"/>
+                <rect class="ac-film" x="30" y="80" width="420" height="50"/>
+                <circle class="lens-bub b1" cx="78" cy="104" r="7"/><circle class="lens-bub b2" cx="118" cy="116" r="5"/><circle class="lens-bub b3" cx="150" cy="98" r="8"/><circle class="lens-bub b1" cx="196" cy="112" r="6"/><circle class="lens-bub b2" cx="232" cy="100" r="9"/><circle class="lens-bub b3" cx="268" cy="118" r="5"/><circle class="lens-bub b1" cx="300" cy="102" r="7"/><circle class="lens-bub b2" cx="338" cy="114" r="6"/><circle class="lens-bub b3" cx="372" cy="100" r="8"/><circle class="lens-bub b1" cx="404" cy="116" r="5"/>
+                <g class="ac-run"><path class="lens-sq" d="M150 40v24m-7-8l7 8 7-8M240 40v24m-7-8l7 8 7-8M330 40v24m-7-8l7 8 7-8M150 170v-24m-7 8l7-8 7 8M240 170v-24m-7 8l7-8 7 8M330 170v-24m-7 8l7-8 7 8"/></g>
+                <path class="ac-sheen lens-glint" d="M10 30h34l-40 150h-34z"/>
+              </g>
+              <rect class="lens-edge" x="30" y="30" width="420" height="150" rx="75"/>
+              <text class="t lens-a" x="30" y="204">CLOUDY, AIR TRAPPED</text><text class="t lens-b" x="30" y="204">CLEAR AND BONDED</text>
+            </svg>
+          </div>
+          <div class="ac-chart rv">
+            <svg viewBox="0 0 480 232" role="img" aria-label="Schematic of one cycle. Heat and pressure rise together and are held. Heat then falls first, and pressure is released last.">
+              <text class="t" x="30" y="16" style="fill:var(--heat)">HEAT</text><text class="t" x="92" y="16" style="fill:var(--glass)">PRESSURE</text>
+              <path class="ac-curve h" d="M30 184H90L185 62H297L391 184H460"/><path class="ac-curve p" d="M30 190H90L185 86H370L391 190H460"/>
+              <rect class="ac-cover" x="30" y="26" width="434" height="170"/>
+              <path class="ac-ghost h" d="M30 184H90L185 62H297L391 184H460"/><path class="ac-ghost p" d="M30 190H90L185 86H370L391 190H460"/>
+              <path class="ac-grid-l" d="M30 198H460M90 30V198M185 30V198M297 30V198M391 30V198"/>
+              <text class="t" x="60" y="218" text-anchor="middle">1</text><text class="t" x="137" y="218" text-anchor="middle">2</text><text class="t" x="241" y="218" text-anchor="middle">3</text><text class="t" x="344" y="218" text-anchor="middle">4</text><text class="t" x="426" y="218" text-anchor="middle">5</text>
+              <path class="ac-play" d="M30 26V198"/>
+            </svg>
+            <p class="ac-note">Schematic of one cycle. Not to scale.</p>
+          </div>
+        </div>
+      </div>
+      <ol class="ac-phases rv">
+            <li><b>Load</b><span>Pressed panels stand on a rack and roll into the vessel. The door locks.</span></li>
+            <li><b>Heat up</b><span>Heaters and a fan bring the air up to temperature while the pressure builds.</span></li>
+            <li><b>Hold</b><span>Heat and pressure are held. The interlayer flows, the last air dissolves into it and the panels turn clear.</span></li>
+            <li><b>Cool down</b><span>The vessel cools with the pressure still on, so no bubbles form.</span></li>
+            <li><b>Unload</b><span>The pressure is released, the door opens and the finished panels roll out.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Double-glazed units: one cross-section, five animated benefits -->
+<section class="band dgu" id="dgu">
+  <div class="wrap">
+    <div class="dgu-head">
+      <div>
+        <span class="label rv">Insulating glass · Double-glazed units</span>
+        <h2 data-split>Double glazing that does five jobs.</h2>
+      </div>
+      <p class="lede rv">Two panes sealed around a dry cavity. Fitted in our aluminium windows, they make a room quieter, cooler and safer.</p>
+    </div>
+    <div class="dgu-grid">
+      <div class="dgu-side">
+        <div class="dgu-tabs rv" id="dguTabs" role="group" aria-label="What a double-glazed unit does">
+          <button class="dgu-tab" type="button" data-mode="quiet" aria-pressed="true"><b>Quiet</b><span>Two panes and a sealed cavity take the edge off traffic and street noise. Acoustic units go further.</span></button>
+          <button class="dgu-tab" type="button" data-mode="cool" aria-pressed="false"><b>Cool</b><span>A standard unit lets through roughly half the heat of a single pane. Low-E and solar control coatings cut it further.</span></button>
+          <button class="dgu-tab" type="button" data-mode="last" aria-pressed="false"><b>Lasting</b><span>A drying agent in the spacer keeps the sealed cavity clear. Coatings sit inside the unit, out of the weather.</span></button>
+          <button class="dgu-tab" type="button" data-mode="safe" aria-pressed="false"><b>Safe</b><span>Either pane can be toughened or laminated, so the unit is safety glass as well.</span></button>
+          <button class="dgu-tab" type="button" data-mode="priv" aria-pressed="false"><b>Private</b><span>Build it with a frosted, reflective or switchable pane and the view stops at the glass.</span></button>
+        </div>
+        <a class="btn light rv" href="#visit"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1v6h9M7 4l3 3-3 3"/></svg>Ask about double glazing</a>
+      </div>
+      <div class="dgu-stage clip" id="dguStage" data-mode="quiet">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cross-section of a double-glazed unit: an outer pane, a sealed cavity held by spacers, and an inner pane, with the outside on the left and the room on the right.">
+          <defs>
+            <clipPath id="cOut"><rect width="340" height="500"/></clipPath>
+            <clipPath id="cIn"><rect x="460" width="340" height="500"/></clipPath>
+          </defs>
+          <rect class="z-out" width="340" height="500"/><rect class="z-in" x="460" width="340" height="500"/>
+          <text class="t" x="168" y="46">OUTSIDE</text><text class="t" x="632" y="46" text-anchor="end">INSIDE</text>
+          <rect class="cav" x="362" y="30" width="76" height="440"/>
+          <rect class="pn" x="340" y="30" width="22" height="440"/><rect class="pn" x="438" y="30" width="22" height="440"/>
+          <rect class="sp" x="362" y="30" width="76" height="34"/><rect class="sp" x="362" y="436" width="76" height="34"/>
+
+          <g class="m m-quiet">
+            <g clip-path="url(#cOut)"><circle class="wv w1" cx="200" cy="250" r="150"/><circle class="wv w2" cx="200" cy="250" r="150"/><circle class="wv w3" cx="200" cy="250" r="150"/></g>
+            <circle class="src" cx="200" cy="250" r="9"/>
+            <g clip-path="url(#cIn)"><circle class="wv-in w1" cx="460" cy="250" r="84"/><circle class="wv-in w3" cx="460" cy="250" r="84"/></g>
+            <text class="t" x="200" y="446" text-anchor="middle">STREET NOISE</text><text class="t" x="560" y="446" text-anchor="middle">QUIETER ROOM</text>
+          </g>
+
+          <g class="m m-cool">
+            <circle class="sun" cx="200" cy="112" r="30"/>
+            <path class="heat" d="M196 200H334"/><path class="heat" d="M196 262H334"/><path class="heat" d="M196 324H334"/>
+            <path class="heat" d="M334 212L250 240"/><path class="heat" d="M334 274L250 302"/><path class="heat" d="M334 336L250 364"/>
+            <path class="heat thin" d="M464 200H540"/><path class="heat thin" d="M464 262H540"/><path class="heat thin" d="M464 324H540"/>
+            <path class="lowe" d="M363.5 66V434"/>
+            <path class="lead" d="M366 112H476"/><text class="t" x="482" y="117">LOW-E COATING</text>
+            <text class="t" x="200" y="446" text-anchor="middle">SUN'S HEAT</text><text class="t" x="560" y="446" text-anchor="middle">COOLER ROOM</text>
+          </g>
+
+          <g class="m m-last">
+            <rect class="sp-hi" x="362" y="30" width="76" height="34"/><rect class="sp-hi" x="362" y="436" width="76" height="34"/>
+            <circle class="dot" cx="376" cy="47" r="2.6"/><circle class="dot" cx="388" cy="47" r="2.6"/><circle class="dot" cx="400" cy="47" r="2.6"/><circle class="dot" cx="412" cy="47" r="2.6"/><circle class="dot" cx="424" cy="47" r="2.6"/><circle class="dot" cx="376" cy="453" r="2.6"/><circle class="dot" cx="388" cy="453" r="2.6"/><circle class="dot" cx="400" cy="453" r="2.6"/><circle class="dot" cx="412" cy="453" r="2.6"/><circle class="dot" cx="424" cy="453" r="2.6"/>
+            <circle class="drop up" cx="380" cy="190" r="5"/><circle class="drop up d2" cx="416" cy="170" r="4"/><circle class="drop up d3" cx="398" cy="222" r="5"/>
+            <circle class="drop dn" cx="412" cy="300" r="5"/><circle class="drop dn d2" cx="384" cy="322" r="4"/><circle class="drop dn d3" cx="402" cy="276" r="5"/>
+            <path class="seal" d="M340 30H460M340 470H460"/>
+            <path class="lead" d="M440 47H468V88H476"/><text class="t" x="482" y="93">DRYING AGENT</text>
+            <path class="lead" d="M462 468H476"/><text class="t" x="482" y="472">EDGE SEAL</text>
+            <text class="t" x="232" y="254" text-anchor="middle">STAYS CLEAR</text>
+          </g>
+
+          <g class="m m-safe">
+            <circle class="ball" cx="200" cy="250" r="14"/>
+            <circle class="ring" cx="340" cy="250" r="26"/>
+            <path class="crk" d="M342 196l8 12-6 10 12 8-10 12 9 10-8 12 10 10-7 12 8 10M352 190l-5 16 9 12-7 14 8 14-9 12 7 16-6 12 6 10M360 200l-6 12 5 14-8 10 9 16-6 14 5 12-6 12M341 232l19 6M342 262l18-8M343 286l17 6M344 214l14-6"/>
+            <text class="t" x="200" y="446" text-anchor="middle">IMPACT</text><text class="t" x="560" y="446" text-anchor="middle">INNER PANE HOLDS</text>
+          </g>
+
+          <g class="m m-priv">
+            <path class="eye" d="M168 250q32-28 64 0q-32 28-64 0z"/><circle class="pupil" cx="200" cy="250" r="8"/>
+            <path class="sight-full" d="M240 250H574"/><path class="sight" d="M240 250H334"/>
+            <g class="who"><circle cx="600" cy="214" r="16"/><rect x="578" y="236" width="44" height="100" rx="18"/></g>
+            <rect class="frost" x="340" y="30" width="120" height="440"/>
+            <text class="t" x="200" y="446" text-anchor="middle">VIEW FROM OUTSIDE</text><text class="t" x="566" y="446" text-anchor="middle">PRIVATE INSIDE</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- New: switchable glass and automatic sliding doors -->
+<section class="band fresh" id="switchable">
+  <div class="wrap">
+    <div class="feature">
+      <div class="stage clip" id="swStage" data-state="on">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow"><stop offset="0" stop-color="#fff3cf" stop-opacity=".85"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="800" height="362" style="fill:var(--warm-wall)"/>
+          <rect y="360" width="800" height="140" style="fill:var(--warm-floor)"/>
+          <rect y="360" width="800" height="3" fill="#8d7f68"/>
+          <rect x="84" y="84" width="150" height="196" fill="#efe7d8" stroke="#6b5f4d" stroke-width="4"/>
+          <circle cx="159" cy="166" r="44" style="fill:var(--glass-deep)"/>
+          <rect x="114" y="226" width="90" height="8" style="fill:var(--mx-gold)"/>
+          <g stroke="#3a2f22" stroke-width="2"><path d="M340 0v96M410 0v130M480 0v96"/></g>
+          <circle cx="340" cy="112" r="64" fill="url(#glow)"/><circle cx="410" cy="146" r="64" fill="url(#glow)"/><circle cx="480" cy="112" r="64" fill="url(#glow)"/>
+          <g style="fill:var(--lamp)"><circle cx="340" cy="112" r="16"/><circle cx="410" cy="146" r="16"/><circle cx="480" cy="112" r="16"/></g>
+          <ellipse cx="430" cy="416" rx="240" ry="34" fill="#b7a98f"/>
+          <rect x="296" y="262" width="268" height="78" rx="16" style="fill:var(--glass-deep)"/>
+          <rect x="278" y="312" width="304" height="56" rx="14" fill="#3b7468"/>
+          <rect x="330" y="282" width="72" height="44" rx="9" style="fill:var(--mx-gold)"/>
+          <rect x="462" y="282" width="72" height="44" rx="9" fill="#e9dfcc"/>
+          <g fill="#3a2f22"><rect x="296" y="368" width="8" height="18"/><rect x="556" y="368" width="8" height="18"/><rect x="606" y="330" width="76" height="8"/><rect x="614" y="338" width="6" height="48"/><rect x="668" y="338" width="6" height="48"/></g>
+          <path d="M644 330v-70" stroke="#3a2f22" stroke-width="3"/><path d="M620 260h48l-10-42h-28z" style="fill:var(--lamp)"/>
+          <rect x="700" y="336" width="48" height="50" rx="4" fill="#efe7d8"/>
+          <g style="fill:var(--glass-deep)"><ellipse cx="712" cy="300" rx="12" ry="40" transform="rotate(-18 712 300)"/><ellipse cx="736" cy="296" rx="12" ry="44" transform="rotate(14 736 296)"/><ellipse cx="724" cy="286" rx="10" ry="48"/></g>
+        </svg>
+        <div class="sw-panels" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sw-chip" id="swChip" aria-live="polite">Power on · Clear</div>
+      </div>
+      <div class="feature-copy">
+        <span class="label rv">New · Switchable glass</span>
+        <h2 data-split>Clear when you want to show. Private when you don't.</h2>
+        <p class="lede rv">A liquid-crystal film is laminated between two panes. With the power on, the glass is clear. Switch it off and it turns frosted. It works from a wall switch or a remote.</p>
+        <div class="switch-row on rv" id="swRow">
+          <span data-on="0">Private</span>
+          <button class="switch" id="swToggle" type="button" role="switch" aria-checked="true" aria-label="Glass power"></button>
+          <span data-on="1">Clear</span>
+        </div>
+        <ul class="chips rv" aria-label="Where it is used"><li>Showroom fronts</li><li>Cabins and meeting rooms</li><li>Clinics</li><li>Bathrooms</li></ul>
+        <a class="btn ghost rv" href="#visit">Ask about switchable glass</a>
+      </div>
+    </div>
+
+    <div class="feature flip" id="autodoors">
+      <div class="stage door-stage clip" id="doorStage">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A showroom entrance. The sliding glass doors open as a person approaches and close behind them.">
+          <rect width="800" height="500" fill="#ddd8ce"/>
+          <rect x="86" y="96" width="628" height="350" style="fill:var(--warm-dark)"/>
+          <circle cx="300" cy="190" r="70" fill="url(#glow)" opacity=".55"/><circle cx="500" cy="190" r="70" fill="url(#glow)" opacity=".55"/>
+          <g style="fill:var(--lamp)"><circle cx="300" cy="190" r="9"/><circle cx="500" cy="190" r="9"/></g>
+          <g fill="#4a4038"><rect x="150" y="350" width="60" height="96"/><rect x="590" y="330" width="60" height="116"/><rect x="368" y="372" width="64" height="74"/></g>
+          <g style="fill:var(--mx-gold)"><rect x="166" y="318" width="28" height="32"/><circle cx="620" cy="308" r="20"/><rect x="386" y="346" width="28" height="26"/></g>
+          <g class="leaf-l"><rect x="242" y="134" width="158" height="312" fill="rgba(156,201,186,.24)" style="stroke:var(--frame)" stroke-width="4"/><path d="M260 170l40 80" stroke="rgba(255,255,255,.35)" stroke-width="2"/></g>
+          <g class="leaf-r"><rect x="400" y="134" width="158" height="312" fill="rgba(156,201,186,.24)" style="stroke:var(--frame)" stroke-width="4"/><path d="M418 170l40 80" stroke="rgba(255,255,255,.35)" stroke-width="2"/></g>
+          <rect x="88" y="134" width="154" height="312" fill="rgba(156,201,186,.2)" style="stroke:var(--frame)" stroke-width="4"/>
+          <rect x="558" y="134" width="154" height="312" fill="rgba(156,201,186,.2)" style="stroke:var(--frame)" stroke-width="4"/>
+          <rect x="86" y="96" width="628" height="38" style="fill:var(--frame)"/>
+          <rect x="80" y="30" width="640" height="46" style="fill:var(--night)"/>
+          <text x="400" y="59" text-anchor="middle" style="fill:var(--on-night);font-family:var(--f-mono);font-size:15px;letter-spacing:9px">SHOWROOM</text>
+          <polygon class="beam" points="400,120 322,446 478,446" style="fill:var(--glass)"/>
+          <circle class="led" cx="400" cy="115" r="4.5"/>
+          <rect y="446" width="800" height="54" fill="#c6c0b3"/><rect y="446" width="800" height="2" fill="#9b9588"/>
+          <g class="walker" style="fill:var(--ink)"><circle cx="0" cy="-134" r="13"/><rect x="-16" y="-118" width="32" height="72" rx="14"/><rect x="-13" y="-50" width="11" height="50" rx="4"/><rect x="2" y="-50" width="11" height="50" rx="4"/></g>
+        </svg>
+      </div>
+      <div class="feature-copy">
+        <span class="label rv">New · Automatic sliding doors</span>
+        <h2 data-split>An entrance that opens itself.</h2>
+        <p class="lede rv">Sensor-operated sliding doors for stores and showrooms. They open on approach and close behind you. The leaves are our toughened glass, set in Matrix Aluminium frames.</p>
+        <ul class="chips rv" aria-label="Where they are used"><li>Showrooms</li><li>Retail stores</li><li>Banks</li><li>Hospitals</li><li>Hotels</li></ul>
+        <a class="btn ghost rv" href="#visit">Ask about automatic doors</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Matrix Aluminium -->
+<section class="band mx" id="aluminium">
+  <div class="wrap">
+    <div class="mx-lockup rv">
+      <span class="mx-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="mx-word"><b>Matrix</b><small>Aluminium</small></span>
+    </div>
+    <div class="mx-head">
+      <h2 data-split>Doors, windows, facades and interiors. One source.</h2>
+      <div class="mx-side">
+        <p class="lede rv">We make the glass at Spectrum and the aluminium profiles at Matrix. You get the complete solution from one group, and one company answers for it.</p>
+        <a class="btn gold rv" href="#visit"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1v6h9M7 4l3 3-3 3"/></svg>Explore Matrix Aluminium</a>
+      </div>
+    </div>
+    <div class="mx-grid" id="mxGrid">
+      <article class="mx-card rv">
+        <svg class="mx-draw" viewBox="0 0 240 280" aria-hidden="true">
+          <rect class="fr" x="28" y="18" width="184" height="244"/><path class="th" d="M28 30h184M12 262h216"/>
+          <g><rect class="lf" x="122" y="34" width="86" height="224"/><path class="sh" d="M134 58l26 56"/></g>
+          <g class="d-slide"><rect class="lf" x="32" y="34" width="90" height="224"/><path class="hd" d="M112 128v40"/><path class="sh" d="M44 58l26 56"/></g>
+        </svg>
+        <h3>Doors</h3>
+        <p>Sliding, hinged and slim-profile doors, glazed with our own glass.</p>
+      </article>
+      <article class="mx-card rv">
+        <svg class="mx-draw" viewBox="0 0 240 280" aria-hidden="true">
+          <rect class="fr" x="24" y="50" width="192" height="176"/><path class="th" d="M12 232h216"/>
+          <rect class="lf" x="30" y="56" width="88" height="164"/><path class="sh" d="M42 76l24 50"/>
+          <g class="w-open"><rect class="lf" x="122" y="56" width="88" height="164"/><path class="hd" d="M131 128v20"/><path class="sh" d="M134 76l24 50"/></g>
+        </svg>
+        <h3>Windows</h3>
+        <p>Sliding and casement windows, glazed with our double-glazed units for a quieter, cooler room.</p>
+      </article>
+      <article class="mx-card rv">
+        <svg class="mx-draw" viewBox="0 0 240 280" aria-hidden="true">
+          <path class="th" d="M12 262h216"/>
+          <rect class="pn" x="90" y="79" width="60" height="61"/>
+          <rect class="lf" x="30" y="18" width="60" height="61"/><rect class="lf" x="90" y="18" width="60" height="61"/><rect class="lf" x="150" y="18" width="60" height="61"/><rect class="lf" x="30" y="79" width="60" height="61"/><rect class="lf" x="150" y="79" width="60" height="61"/><rect class="lf" x="30" y="140" width="60" height="61"/><rect class="lf" x="90" y="140" width="60" height="61"/><rect class="lf" x="150" y="140" width="60" height="61"/><rect class="lf" x="30" y="201" width="60" height="61"/><rect class="lf" x="90" y="201" width="60" height="61"/><rect class="lf" x="150" y="201" width="60" height="61"/>
+          <path class="sh" d="M40 30l16 34M160 152l16 34"/>
+          <g class="f-vent"><rect class="lf" x="90" y="79" width="60" height="61"/><path class="hd" d="M112 133h16" style="stroke-width:2"/></g>
+          <rect class="fr" x="30" y="18" width="180" height="244"/>
+        </svg>
+        <h3>Facades</h3>
+        <p>Curtain walling and shopfronts, in our profiles and our glass.</p>
+      </article>
+      <article class="mx-card rv">
+        <svg class="mx-draw" viewBox="0 0 240 280" aria-hidden="true">
+          <path class="th" d="M12 262h216M16 34h208"/>
+          <rect class="lf" x="24" y="38" width="64" height="224"/><rect class="lf" x="152" y="38" width="64" height="224"/>
+          <path class="sh" d="M36 60l16 34M164 60l16 34"/>
+          <g class="k-top"><rect class="lf" x="88" y="38" width="64" height="224"/><path class="hd" d="M98 132v36"/></g>
+          <rect class="fr" x="24" y="38" width="192" height="224"/>
+        </svg>
+        <h3>Interiors</h3>
+        <p>Doors, partitions, showers, wardrobes and dressing rooms.</p>
+      </article>
+    </div>
+    <div class="mx-also rv"><span>Glass and aluminium profiles, both made in-house</span><span>Shopfronts and interiors, in detail below</span></div>
+
+    <div class="mx-feature" id="sfBlock">
+      <div class="mx-stage clip" id="sfStage">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A shopfront being built. The aluminium frame goes up, the glass panels are set, the doors are hung, then the lights come on and a customer walks in.">
+          <defs><radialGradient id="sfGlow"><stop offset="0" stop-color="#f6e9c6" stop-opacity=".62"/><stop offset="1" stop-color="#f6e9c6" stop-opacity="0"/></radialGradient></defs>
+          <rect x="140" y="40" width="520" height="402" style="fill:var(--mx-bg)"/>
+          <rect y="442" width="800" height="58" style="fill:var(--mx-bg)"/><path class="th" d="M0 442H800"/>
+          <g class="sf-all">
+            <rect x="170" y="130" width="460" height="312" style="fill:var(--night)"/>
+            <g class="sf-glow">
+              <ellipse cx="400" cy="300" rx="260" ry="175" fill="url(#sfGlow)"/>
+              <g style="fill:var(--lamp)"><circle cx="250" cy="236" r="8"/><circle cx="550" cy="236" r="8"/></g>
+              <g class="soft"><rect x="214" y="352" width="54" height="90"/><rect x="532" y="332" width="54" height="110"/></g>
+              <g class="gold"><rect x="228" y="322" width="26" height="30"/><circle cx="559" cy="310" r="20"/></g>
+            </g>
+            <rect x="160" y="58" width="480" height="54" style="fill:var(--mx-panel);stroke:var(--mx-rule)"/>
+            <text class="sf-sign" x="404" y="92" text-anchor="middle">YOUR STORE</text>
+            <rect class="sf-gl g1" x="174" y="200" width="154" height="240"/>
+            <rect class="sf-gl g2" x="472" y="200" width="154" height="240"/>
+            <g class="sf-gl g3"><rect x="174" y="134" width="224" height="60"/><rect x="402" y="134" width="224" height="60"/></g>
+            <g class="sf-dl"><rect class="sf-leaf" x="334" y="201" width="66" height="240"/><path class="hd" d="M390 300v44"/></g>
+            <g class="sf-dr"><rect class="sf-leaf" x="400" y="201" width="66" height="240"/><path class="hd" d="M410 300v44"/></g>
+            <path class="sf-fr d1" pathLength="1" d="M170 442V130H630V442"/>
+            <path class="sf-fr d2" pathLength="1" d="M170 197H630"/>
+            <path class="sf-fr d3" pathLength="1" d="M330 197V442"/><path class="sf-fr d3" pathLength="1" d="M470 197V442"/><path class="sf-fr d3" pathLength="1" d="M400 130V197"/>
+            <g class="sf-walk"><circle cx="0" cy="-134" r="13"/><rect x="-16" y="-118" width="32" height="72" rx="14"/><rect x="-13" y="-50" width="11" height="50" rx="4"/><rect x="2" y="-50" width="11" height="50" rx="4"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="mx-feature-copy">
+        <span class="label rv">Shopfronts</span>
+        <h3 class="mx-h" data-split>A shopfront, from bare opening to open doors.</h3>
+        <p class="lede rv">Our aluminium profiles and our own glass, supplied together for stores and showrooms.</p>
+        <ol class="mx-steps rv">
+          <li><b>Frame</b><span>Matrix aluminium profiles go up first.</span></li>
+          <li><b>Glass</b><span>Toughened or laminated panels from our plants are set in.</span></li>
+          <li><b>Doors</b><span>The door leaves are hung and fitted with hardware.</span></li>
+          <li><b>Open</b><span>Lights on. Frame and glass came from one company.</span></li>
+        </ol>
+        <a class="btn gold rv" href="#visit"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1v6h9M7 4l3 3-3 3"/></svg>Ask about shopfronts</a>
+      </div>
+    </div>
+
+    <div class="mx-int" id="mxInt">
+      <div class="mx-int-head">
+        <div><span class="label rv">Interior solutions</span><h3 class="mx-h" data-split>Interiors, framed in aluminium.</h3></div>
+        <p class="lede rv">Slim aluminium systems with our own glass, for every room. Doors, partitions, showers, wardrobes and dressing rooms: we make all of them.</p>
+      </div>
+
+      <div class="mx-sub rv"><h4>Doors, partitions and showers</h4><span>Six systems</span></div>
+      <div class="mx-int-grid">
+        <article class="mx-int-card rv">
+          <div class="mx-stage sq"><svg viewBox="0 0 320 300" aria-hidden="true">
+            <rect x="0" y="22" width="320" height="250" style="fill:var(--mx-metal);fill-opacity:.07"/>
+            <path class="th" d="M0 272h320"/>
+            <rect x="116" y="64" width="92" height="208" style="fill:var(--mx-gold);fill-opacity:.22"/>
+            <g class="i-flush"><rect x="116" y="64" width="92" height="208" style="fill:var(--mx-panel);stroke:var(--mx-metal-2);stroke-width:1"/><rect x="116" y="64" width="92" height="208" style="fill:var(--mx-metal);fill-opacity:.07"/><path class="hd" d="M198 160v26"/></g>
+            <g class="soft"><rect x="236" y="214" width="56" height="8"/><rect x="242" y="222" width="5" height="50"/><rect x="281" y="222" width="5" height="50"/></g><circle class="gold" cx="264" cy="200" r="9"/>
+          </svg></div>
+          <h4>Flush doors</h4>
+          <p>Door and wall in one plane, with the aluminium frame hidden. Wood or glass leaf.</p>
+        </article>
+        <article class="mx-int-card rv">
+          <div class="mx-stage sq"><svg viewBox="0 0 320 300" aria-hidden="true">
+            <path class="th" d="M0 272h320M0 30h320"/>
+            <rect class="lf" x="20" y="34" width="62" height="238"/><rect class="lf" x="238" y="34" width="62" height="238"/>
+            <g class="soft"><rect x="126" y="226" width="96" height="30" rx="8"/><rect x="118" y="244" width="112" height="22" rx="8"/></g>
+            <g class="i-pivot"><rect class="lf" x="86" y="34" width="148" height="238"/><path class="th" d="M86 152h148"/><path class="hd" d="M222 132v40"/><path class="sh" d="M104 56l22 46"/></g>
+            <circle class="gold" cx="123" cy="34" r="4"/><circle class="gold" cx="123" cy="272" r="4"/>
+          </svg></div>
+          <h4>Pivot doors</h4>
+          <p>Tall glass doors that turn on a floor pivot, with no side hinges.</p>
+        </article>
+        <article class="mx-int-card rv">
+          <div class="mx-stage sq"><svg viewBox="0 0 320 300" aria-hidden="true">
+            <path class="th" d="M0 272h320M112 272v-92"/><path class="gold" d="M98 180h28l-6-26h-16z"/>
+            <g class="soft"><rect x="160" y="212" width="124" height="36" rx="9"/><rect x="150" y="236" width="144" height="28" rx="9"/></g>
+            <g><rect class="lf" x="14" y="36" width="96" height="236"/><path class="th" d="M14 114h96M14 194h96"/></g>
+            <g class="i-p2"><rect class="lf" x="112" y="36" width="96" height="236"/><path class="th" d="M112 114h96M112 194h96"/></g>
+            <g class="i-p3"><rect class="lf" x="210" y="36" width="96" height="236"/><path class="th" d="M210 114h96M210 194h96"/><path class="hd" d="M220 134v40"/></g>
+            <rect x="8" y="26" width="304" height="10" style="fill:var(--mx-metal-2)"/>
+          </svg></div>
+          <h4>Sliding doors</h4>
+          <p>Slim linked panels that follow each other and stack to one side.</p>
+        </article>
+        <article class="mx-int-card rv">
+          <div class="mx-stage sq"><svg viewBox="0 0 320 300" aria-hidden="true">
+            <rect x="0" y="22" width="320" height="250" style="fill:var(--mx-metal);fill-opacity:.07"/>
+            <path class="th" d="M0 272h320"/>
+            <rect x="58" y="70" width="96" height="202" style="fill:var(--mx-bg)"/><rect x="58" y="70" width="96" height="202" style="fill:var(--mx-gold);fill-opacity:.16"/>
+            <g class="i-ghost"><rect class="pn" x="154" y="64" width="102" height="208"/><path class="th" d="M174 64v208M194 64v208M214 64v208M234 64v208"/><path class="hd" d="M164 150v36"/></g>
+          </svg></div>
+          <h4>Concealed-track doors</h4>
+          <p>A sliding door with no track in sight. It glides across the wall.</p>
+        </article>
+        <article class="mx-int-card rv">
+          <div class="mx-stage sq"><svg viewBox="0 0 320 300" aria-hidden="true">
+            <path class="th" d="M0 272h320M10 28h300M152 28v38"/><circle class="gold" cx="152" cy="73" r="7"/>
+            <g class="soft"><rect x="190" y="206" width="92" height="8"/><rect x="198" y="214" width="5" height="58"/><rect x="270" y="214" width="5" height="58"/><circle cx="236" cy="148" r="12"/><rect x="221" y="164" width="30" height="42" rx="10"/></g>
+            <rect class="lf" x="14" y="32" width="96" height="240"/><rect class="lf" x="210" y="32" width="96" height="240"/>
+            <g class="i-door"><rect class="lf" x="110" y="32" width="100" height="240"/><path class="hd" d="M122 132v40"/></g>
+            <rect x="14" y="184" width="292" height="40" style="fill:var(--mx-metal);fill-opacity:.13"/>
+            <rect class="fr" x="14" y="32" width="292" height="240"/>
+          </svg></div>
+          <h4>Partitions and cabins</h4>
+          <p>Glazed office walls with sliding or hinged doors, clear or with a frosted band.</p>
+        </article>
+        <article class="mx-int-card rv">
+          <div class="mx-stage sq"><svg viewBox="0 0 320 300" aria-hidden="true">
+            <path class="th" style="opacity:.45" d="M0 92h320M0 152h320M0 212h320M80 30v242M160 30v242M240 30v242"/>
+            <path class="th" d="M0 272h320"/><rect x="50" y="262" width="220" height="10" style="fill:var(--mx-metal-2)"/>
+            <path class="fr" style="stroke-width:2" d="M94 36v30h26"/><rect x="118" y="62" width="30" height="6" style="fill:var(--mx-metal)"/>
+            <path class="i-water" d="M123 72v186M133 72v186M143 72v186"/>
+            <rect class="lf" x="56" y="50" width="100" height="212"/>
+            <g class="i-sh"><rect class="lf" x="156" y="50" width="108" height="212"/><path class="hd" d="M168 136v40"/></g>
+            <g class="gold"><rect x="261" y="80" width="6" height="16"/><rect x="261" y="214" width="6" height="16"/></g>
+          </svg></div>
+          <h4>Shower enclosures</h4>
+          <p>Toughened glass enclosures, made to measure, with matching hardware.</p>
+        </article>
+      </div>
+
+      <div class="mx-sub rv"><h4>Wardrobes and dressing rooms</h4><span>One room, four systems</span></div>
+      <div class="dw" id="dwBlock">
+        <div class="dw-scroll clip" tabindex="0" role="img" aria-label="A dressing room. On the left a glass wardrobe opens and lights up inside. In the centre, lit shelves on floor-to-ceiling columns switch on one by one above a drawer island. On the right a sliding wardrobe door glides open.">
+          <svg viewBox="0 0 1200 460" aria-hidden="true">
+            <path class="th" d="M0 30H1200M0 410H1200"/>
+            <rect x="40" y="50" width="320" height="360" style="fill:var(--mx-bg)"/>
+            <path class="th" d="M46 130H354M46 300H354M56 160H344"/>
+            <g class="soft"><rect x="66" y="164" width="22" height="124" rx="6"/><rect x="101" y="164" width="22" height="110" rx="6"/><rect x="136" y="164" width="22" height="110" rx="6"/><rect x="171" y="164" width="22" height="124" rx="6"/><rect x="206" y="164" width="22" height="110" rx="6"/><rect x="241" y="164" width="22" height="110" rx="6"/><rect x="276" y="164" width="22" height="124" rx="6"/><rect x="311" y="164" width="22" height="110" rx="6"/><rect x="60" y="92" width="60" height="38"/><rect x="132" y="104" width="44" height="26"/><rect x="250" y="88" width="78" height="42"/><rect x="64" y="322" width="70" height="60"/><rect x="150" y="340" width="56" height="42"/><rect x="262" y="330" width="70" height="52"/></g>
+            <path class="led dw-led" d="M52 58H348M52 306H348"/>
+            <rect class="lf" x="40" y="50" width="80" height="360"/><path class="hd" d="M110 210v40"/>
+            <rect class="lf" x="280" y="50" width="80" height="360"/><path class="hd" d="M290 210v40"/>
+            <g class="dw-dl"><rect class="lf" x="120" y="50" width="80" height="360"/><path class="hd" d="M190 210v40"/></g>
+            <g class="dw-dr"><rect class="lf" x="200" y="50" width="80" height="360"/><path class="hd" d="M210 210v40"/></g>
+            <rect class="fr" x="40" y="50" width="320" height="360"/>
+            <path class="th" d="M548 110H655"/>
+            <g class="soft"><rect x="558" y="114" width="20" height="84" rx="6"/><rect x="582" y="114" width="20" height="96" rx="6"/><rect x="606" y="114" width="20" height="84" rx="6"/><rect x="630" y="114" width="20" height="96" rx="6"/><rect x="446" y="90" width="40" height="30"/><rect x="494" y="170" width="38" height="30"/><rect x="448" y="252" width="56" height="28"/><rect x="560" y="224" width="46" height="26"/><rect x="672" y="122" width="34" height="28"/><rect x="716" y="204" width="40" height="26"/><rect x="676" y="284" width="52" height="26"/></g>
+            <g class="gold"><circle cx="520" cy="108" r="10"/><rect x="620" y="232" width="18" height="18"/><circle cx="742" cy="296" r="12"/></g>
+            <rect x="433" y="120" width="112" height="6" style="fill:var(--mx-metal);fill-opacity:.55"/><path class="led dw-s s1" d="M439 130H539"/>
+            <rect x="433" y="200" width="112" height="6" style="fill:var(--mx-metal);fill-opacity:.55"/><path class="led dw-s s2" d="M439 210H539"/>
+            <rect x="433" y="280" width="112" height="6" style="fill:var(--mx-metal);fill-opacity:.55"/><path class="led dw-s s3" d="M439 290H539"/>
+            <rect x="548" y="250" width="107" height="6" style="fill:var(--mx-metal);fill-opacity:.55"/><path class="led dw-s s4" d="M554 260H649"/>
+            <rect x="658" y="150" width="112" height="6" style="fill:var(--mx-metal);fill-opacity:.55"/><path class="led dw-s s5" d="M664 160H764"/>
+            <rect x="658" y="230" width="112" height="6" style="fill:var(--mx-metal);fill-opacity:.55"/><path class="led dw-s s6" d="M664 240H764"/>
+            <rect x="658" y="310" width="112" height="6" style="fill:var(--mx-metal);fill-opacity:.55"/><path class="led dw-s s7" d="M664 320H764"/>
+            <rect x="430" y="30" width="6" height="380" style="fill:var(--mx-metal-2)"/>
+            <rect x="545" y="30" width="6" height="380" style="fill:var(--mx-metal-2)"/>
+            <rect x="655" y="30" width="6" height="380" style="fill:var(--mx-metal-2)"/>
+            <rect x="770" y="30" width="6" height="380" style="fill:var(--mx-metal-2)"/>
+            <path class="led dw-base" d="M506 414H694"/>
+            <rect class="pn" x="500" y="338" width="200" height="72"/>
+            <rect x="494" y="330" width="212" height="8" style="fill:var(--mx-gold);fill-opacity:.3;stroke:var(--mx-gold);stroke-width:1.5"/>
+            <g class="dw-d d1"><rect x="506" y="344" width="92" height="28" style="fill:var(--mx-bg);stroke:var(--mx-metal-2);stroke-width:1.2"/><path class="hd" style="stroke-width:2" d="M540 358h24"/></g>
+            <g class="dw-d d2"><rect x="602" y="344" width="92" height="28" style="fill:var(--mx-bg);stroke:var(--mx-metal-2);stroke-width:1.2"/><path class="hd" style="stroke-width:2" d="M636 358h24"/></g>
+            <g class="dw-d d3"><rect x="506" y="376" width="92" height="28" style="fill:var(--mx-bg);stroke:var(--mx-metal-2);stroke-width:1.2"/><path class="hd" style="stroke-width:2" d="M540 390h24"/></g>
+            <g class="dw-d d4"><rect x="602" y="376" width="92" height="28" style="fill:var(--mx-bg);stroke:var(--mx-metal-2);stroke-width:1.2"/><path class="hd" style="stroke-width:2" d="M636 390h24"/></g>
+            <rect x="840" y="50" width="320" height="360" style="fill:var(--mx-bg)"/>
+            <path class="th" d="M846 120H1154M846 300H1154"/>
+            <g class="soft"><rect x="858" y="126" width="22" height="132" rx="6"/><rect x="892" y="126" width="22" height="118" rx="6"/><rect x="926" y="126" width="22" height="132" rx="6"/><rect x="960" y="126" width="22" height="118" rx="6"/><rect x="994" y="126" width="22" height="132" rx="6"/><rect x="1028" y="126" width="22" height="118" rx="6"/><rect x="1062" y="126" width="22" height="132" rx="6"/><rect x="1096" y="126" width="22" height="118" rx="6"/><rect x="862" y="320" width="80" height="62"/><rect x="960" y="338" width="60" height="44"/><rect x="1052" y="326" width="84" height="56"/></g>
+            <path class="led dw-led" d="M852 58H1148"/>
+            <g><rect class="lf" x="1000" y="50" width="160" height="360"/><path class="th" d="M1000 170h160M1000 290h160"/></g>
+            <g class="dw-sl"><rect class="pn" x="840" y="50" width="160" height="360"/><path class="th" d="M840 140h160M840 230h160M840 320h160"/><path class="hd" d="M988 200v60"/></g>
+            <rect class="fr" x="840" y="50" width="320" height="360"/>
+            <text class="t" x="200" y="444" text-anchor="middle">GLASS WARDROBE</text><text class="t" x="600" y="444" text-anchor="middle">LED SHELVES, COLUMNS AND ISLAND</text><text class="t" x="1000" y="444" text-anchor="middle">SLIDING WARDROBE</text>
+          </svg>
+        </div>
+        <ol class="mx-steps dw-steps rv">
+          <li><b>Glass wardrobes</b><span>Aluminium-framed glass shutters on soft-closing hinges, lit from inside.</span></li>
+          <li><b>LED shelves and columns</b><span>Floor-to-ceiling columns carrying lit shelves and hanging rails.</span></li>
+          <li><b>Sliding wardrobes</b><span>Sliding fronts in glass or panel, in slim aluminium frames.</span></li>
+          <li><b>Dressing islands</b><span>Centre islands with drawers and a glass top.</span></li>
+        </ol>
+        <ul class="chips mx-chips rv" aria-label="Also made"><li>Walk-in closets</li><li>Edge handles</li><li>Kitchen profiles</li><li>Storage boxes</li><li>Hanging accessories</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Appointment -->
+<section class="band" id="visit">
+  <div class="wrap visit-grid">
+    <div class="visit-copy">
+      <span class="label rv">Talk to us</span>
+      <h2 data-split>Book an appointment</h2>
+      <p class="lede rv">Pick a date and a place. We will confirm by WhatsApp or phone.</p>
+      <dl class="contact rv">
+        <div><dt>Phone, WhatsApp</dt><dd>+91 93650 31524</dd></div>
+        <div><dt>Email</dt><dd>info@spectrumsafetyglass.com</dd></div>
+      </dl>
+    </div>
+    <form id="visitForm" class="rv" novalidate>
+      <div class="f"><label for="v-name">Name</label><input id="v-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="f"><label for="v-phone">Phone</label><input id="v-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      <div class="f"><label for="v-place">Where to meet</label>
+        <select id="v-place" name="place" required>
+          <option value="">Choose one</option>
+          <option>Corporate office, Beltola, Guwahati 781028</option>
+          <option>Silchar outlet, Assam</option>
+          <option>Pathsala plant, near Guwahati</option>
+          <option>Sonai plant, near Silchar</option>
+          <option>At my site</option>
+        </select>
+      </div>
+      <div class="f"><label for="v-date">Preferred date</label><input id="v-date" name="date" type="date"></div>
+      <div class="f full"><label for="v-note">What you need (optional)</label><textarea id="v-note" name="note"></textarea></div>
+      <div class="form-foot">
+        <button class="btn" type="submit"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1v6h9M7 4l3 3-3 3"/></svg>Book the appointment</button>
+        <p class="form-msg" id="visitMsg" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><h4>Plants</h4><p>Sonai, near Silchar, Assam<br>Pathsala, near Guwahati, Assam</p></div>
+      <div><h4>Offices</h4><p>Corporate office: Beltola, Guwahati 781028<br>Outlet: Silchar, Assam<br>Aizawl · Agartala · Imphal</p></div>
+      <div><h4>Contact</h4><p>+91 93650 31524<br>info@spectrumsafetyglass.com</p></div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Spectrum</div>
+    <div class="foot-base">
+      <span>© 2026, Neo Bharat Industries LLP</span>
+      <span>Prototype. Drawn artwork stands in for your photographs and video.</span>
+      <button class="replay" id="replay" type="button">Replay the intro</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, motion = false;
+
+  /* ---------- intro: pane cracks into dice, dice fall away ---------- */
+  var intro = document.getElementById('intro');
+  var raf = 0;
+  function endIntro(fast){
+    cancelAnimationFrame(raf);
+    if(fast){ intro.classList.add('gone'); setTimeout(function(){ intro.hidden = true; }, 260); }
+    else { intro.hidden = true; }
+  }
+  function runIntro(){
+    cancelAnimationFrame(raf);
+    intro.hidden = false; intro.classList.remove('gone','hit');
+    var cv = document.getElementById('introCanvas'), ctx = cv.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = window.innerWidth, H = window.innerHeight;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    var s = Math.max(20, Math.min(34, Math.round(Math.min(W,H)/24)));
+    var cols = Math.ceil(W/s)+2, rows = Math.ceil(H/s)+2, P = [], r, c;
+    for(r=0;r<=rows;r++){ P[r]=[]; for(c=0;c<=cols;c++){ P[r][c]=[(c-1)*s+(Math.random()-.5)*s*.62,(r-1)*s+(Math.random()-.5)*s*.62]; } }
+    var ix = W/2, iy = H/2, maxD = Math.hypot(Math.max(ix,W-ix), Math.max(iy,H-iy));
+    var HOLD = 380, CRACK = 320, SPREAD = 360, FADE = 560, G = 0.0042;
+    var pieces = [];
+    function ch(a,b,t,sh){ return Math.max(0, Math.min(255, Math.round(a+(b-a)*t+sh))); }
+    function add(pts){
+      var cx=0, cy=0, i; for(i=0;i<pts.length;i++){ cx+=pts[i][0]; cy+=pts[i][1]; } cx/=pts.length; cy/=pts.length;
+      var d = Math.hypot(cx-ix, cy-iy), t = Math.min(1, Math.max(0, cx/W*.6 + cy/H*.4)), sh = (Math.random()-.5)*14;
+      pieces.push({ p: pts.map(function(q){ return [q[0]-cx, q[1]-cy]; }), cx:cx, cy:cy,
+        tc: HOLD + d/maxD*CRACK, tf: HOLD + CRACK + d/maxD*SPREAD + Math.random()*110,
+        vx: (cx-ix)/Math.max(d,1)*(.02+Math.random()*.05), vr: (Math.random()-.5)*.005,
+        col: 'rgb('+ch(240,205,t,sh)+','+ch(244,223,t,sh)+','+ch(241,216,t,sh)+')' });
+    }
+    for(r=0;r<rows;r++) for(c=0;c<cols;c++){
+      var a=P[r][c], b=P[r][c+1], e=P[r+1][c+1], f=P[r+1][c], k=Math.random();
+      if(k<.16){ add([a,b,e]); add([a,e,f]); } else if(k<.32){ add([a,b,f]); add([b,e,f]); } else add([a,b,e,f]);
+    }
+    var sheet = ctx.createLinearGradient(0,0,W,H); sheet.addColorStop(0,'#f0f4f1'); sheet.addColorStop(1,'#cddfd8');
+    function trace(q, ox, oy){ ctx.moveTo(ox+q.p[0][0], oy+q.p[0][1]); for(var i=1;i<q.p.length;i++) ctx.lineTo(ox+q.p[i][0], oy+q.p[i][1]); ctx.closePath(); }
+    var t0 = performance.now(), end = HOLD + CRACK + SPREAD + 110 + FADE;
+    function frame(now){
+      var t = now - t0, i, q;
+      ctx.clearRect(0,0,W,H);
+      if(t >= HOLD) intro.classList.add('hit');
+      if(t < HOLD + CRACK){
+        ctx.fillStyle = sheet; ctx.fillRect(0,0,W,H);
+        if(t > HOLD){
+          ctx.beginPath(); for(i=0;i<pieces.length;i++){ q=pieces[i]; if(t>q.tc) trace(q,q.cx,q.cy); }
+          ctx.fillStyle='rgba(255,255,255,.2)'; ctx.fill();
+          ctx.strokeStyle='rgba(47,97,87,.42)'; ctx.lineWidth=1.6; ctx.stroke();
+          ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.lineWidth=.7; ctx.stroke();
+        }
+      } else {
+        ctx.beginPath(); for(i=0;i<pieces.length;i++){ q=pieces[i]; if(t<=q.tf) trace(q,q.cx,q.cy); }
+        ctx.fillStyle=sheet; ctx.fill(); ctx.fillStyle='rgba(255,255,255,.2)'; ctx.fill();
+        ctx.strokeStyle='rgba(47,97,87,.42)'; ctx.lineWidth=1.6; ctx.stroke();
+        ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.lineWidth=.7; ctx.stroke();
+        for(i=0;i<pieces.length;i++){ q=pieces[i]; var dt=t-q.tf; if(dt<=0||dt>=FADE) continue;
+          var u=dt/FADE; ctx.save(); ctx.globalAlpha=1-u*u; ctx.translate(q.cx+q.vx*dt, q.cy+.5*G*dt*dt); ctx.rotate(q.vr*dt);
+          ctx.beginPath(); trace(q,0,0); ctx.fillStyle=q.col; ctx.fill(); ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.lineWidth=.8; ctx.stroke(); ctx.restore(); }
+      }
+      if(t < end) raf = requestAnimationFrame(frame); else endIntro(false);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  intro.addEventListener('click', function(){ endIntro(true); });
+  window.addEventListener('keydown', function(){ if(!intro.hidden) endIntro(true); });
+  document.getElementById('replay').addEventListener('click', function(){ if(motion) runIntro(); });
+  intro.hidden = true;
+
+  /* ---------- text and image reveals ---------- */
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var text = el.textContent.trim(), words = text.split(/\s+/);
+    el.setAttribute('aria-label', text); el.textContent = '';
+    words.forEach(function(w,i){
+      var o = document.createElement('span'), n = document.createElement('span');
+      o.className = 'w'; o.setAttribute('aria-hidden','true'); n.style.setProperty('--i', i); n.textContent = w;
+      o.appendChild(n); el.appendChild(o); if(i < words.length-1) el.appendChild(document.createTextNode(' '));
+    });
+  });
+  document.querySelectorAll('.rows .row').forEach(function(el,i){ el.style.setProperty('--d', (i*70)+'ms'); });
+  document.querySelectorAll('.mx-card').forEach(function(el,i){ el.style.setProperty('--d', (i*120)+'ms'); });
+  function startReveals(){
+    if(!('IntersectionObserver' in window)) return;
+    var once = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); once.unobserve(e.target); } }); }, {threshold:0});
+    document.querySelectorAll('[data-split],.rv,.clip').forEach(function(el){ once.observe(el); });
+    var live = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('live', e.isIntersecting); }); }, {threshold:.25});
+    document.querySelectorAll('#doorStage,#mxGrid,#swStage,#dguStage,#pvbStage,#acBlock,#sfBlock,#dwBlock,.mx-int-card').forEach(function(el){ live.observe(el); });
+  }
+
+  /* ---------- hero panes follow the pointer ---------- */
+  var hero = document.getElementById('top'), panes = document.getElementById('panes');
+  function startParallax(){
+    if(!window.matchMedia('(hover:hover)').matches) return;
+    hero.addEventListener('pointermove', function(e){
+      panes.style.setProperty('--px', ((e.clientX/window.innerWidth)-.5)*2);
+      panes.style.setProperty('--py', ((e.clientY/window.innerHeight)-.5)*2);
+    });
+  }
+
+  /* ---------- switchable glass ---------- */
+  var sw = document.getElementById('swStage'), tg = document.getElementById('swToggle'), chip = document.getElementById('swChip'), row = document.getElementById('swRow'), touched = false;
+  function setGlass(on){
+    sw.setAttribute('data-state', on ? 'on' : 'off'); tg.setAttribute('aria-checked', on ? 'true' : 'false');
+    row.classList.toggle('on', on); chip.textContent = on ? 'Power on · Clear' : 'Power off · Private';
+  }
+  tg.addEventListener('click', function(){ touched = true; setGlass(tg.getAttribute('aria-checked') !== 'true'); });
+  sw.addEventListener('click', function(){ touched = true; setGlass(sw.getAttribute('data-state') !== 'on'); });
+  setInterval(function(){ if(motion && !touched && sw.classList.contains('live')) setGlass(sw.getAttribute('data-state') !== 'on'); }, 2800);
+
+  /* ---------- animated stages that step through modes (laminating steps, double-glazing benefits) ---------- */
+  function cycler(stageId, tabsId){
+    var stage = document.getElementById(stageId), box = document.getElementById(tabsId), tabs = [].slice.call(box.querySelectorAll('button[data-mode]')), idx = 0, picked = false;
+    function setMode(i){
+      idx = i; stage.setAttribute('data-mode', tabs[i].getAttribute('data-mode'));
+      tabs.forEach(function(t,k){ t.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    }
+    tabs.forEach(function(t,i){ t.addEventListener('click', function(){ picked = true; box.classList.remove('auto'); setMode(i); }); });
+    setInterval(function(){
+      var run = motion && !picked && stage.classList.contains('live');
+      box.classList.toggle('auto', run);
+      if(run) setMode((idx + 1) % tabs.length);
+    }, 5200);
+  }
+  cycler('pvbStage', 'pvbTabs');
+  cycler('dguStage', 'dguTabs');
+
+  /* ---------- appointment form (prototype: nothing is sent) ---------- */
+  var form = document.getElementById('visitForm'), msg = document.getElementById('visitMsg'), dateEl = document.getElementById('v-date');
+  var d = new Date(); dateEl.min = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('v-name'), phone = document.getElementById('v-phone'), place = document.getElementById('v-place'), bad = null, text = '';
+    [name,phone,place].forEach(function(el){ el.removeAttribute('aria-invalid'); });
+    if(!name.value.trim()){ bad = name; text = 'Enter your name.'; }
+    else if(phone.value.replace(/\D/g,'').length < 10){ bad = phone; text = 'Enter a phone number with at least 10 digits.'; }
+    else if(!place.value){ bad = place; text = 'Choose where to meet.'; }
+    if(bad){ bad.setAttribute('aria-invalid','true'); bad.focus(); msg.className = 'form-msg err'; msg.textContent = text; return; }
+    msg.className = 'form-msg ok';
+    msg.textContent = 'Form checks passed for ' + place.value + '. This prototype does not send anything; the live site will.';
+  });
+
+  /* ---------- start motion now, or on request where the device has animations off ---------- */
+  function startMotion(){ motion = true; document.documentElement.classList.add('motion-ok'); runIntro(); startReveals(); startParallax(); }
+  var note = document.getElementById('motionNote');
+  if(reduce){
+    note.hidden = false;
+    document.getElementById('motionPlay').addEventListener('click', function(){ note.hidden = true; window.scrollTo(0,0); startMotion(); });
+  } else startMotion();
+})();
+</script>
+</body>
+</html>

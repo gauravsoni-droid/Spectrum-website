@@ -45,8 +45,9 @@ export function ServiceMap() {
 
   useGsap(ref, (el) => {
     const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 75%', once: true } })
-    tl.from(el.querySelectorAll('.smap-pin'), { y: -40, opacity: 0, duration: 0.45, ease: 'power3.out', stagger: 0.12 })
-      .from(el.querySelectorAll('.smap-city'), { opacity: 0, duration: 0.45, ease: 'power2.out', stagger: 0.03 }, '>-0.05')
+    // immediateRender false: pins and cities stay visible until the trigger fires (nothing waits for a scroll)
+    tl.from(el.querySelectorAll('.smap-pin'), { y: -40, opacity: 0, duration: 0.45, ease: 'power3.out', stagger: 0.12, immediateRender: false })
+      .from(el.querySelectorAll('.smap-city'), { opacity: 0, duration: 0.45, ease: 'power2.out', stagger: 0.03, immediateRender: false }, '>-0.05')
   })
 
   const summary = settings.plants.map((p) => `${p.name} serves ${p.serves.join(', ')}`).join('. ')

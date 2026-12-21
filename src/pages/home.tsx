@@ -153,7 +153,7 @@ function Collection() {
           </div>
           {families.map((f, i) => (
             <Link key={f.slug} to={familyHref(f)} className="coll__item" style={{ '--n': i } as CSSProperties} data-speed={DRIFT[i % DRIFT.length]}>
-              <Img src={f.image} alt="" sizes="(min-width: 64rem) 300px, 50vw" />
+              <Img src={f.image} alt={f.alt} sizes="(min-width: 64rem) 300px, 50vw" />
               <span>{f.name}</span>
             </Link>
           ))}
@@ -220,7 +220,7 @@ function Plants() {
             <h2 id="plants-title">Two plants in Assam, close to the sites we supply.</h2>
           </div>
           <div className="sr__media">
-            <Img src="/images/plants-map.webp" alt="" sizes="100vw" />
+            <Img src="/images/plants-map.webp" alt="Map of Assam with the Pathsala and Sonai plants marked" sizes="100vw" />
             {video && near && <video ref={film} src={src} poster="/images/plants-map.webp" muted loop playsInline preload="auto" aria-hidden="true" />}
           </div>
           <div className="sr__side">
@@ -331,7 +331,7 @@ function Aluminium() {
             <Img src="/images/alu-windows.webp" alt="An aluminium sliding window frame with clear glass" sizes="(min-width: 64rem) 400px, 50vw" />
           </div>
           <div className="duo__b" data-speed="-0.06">
-            <Img src="/images/alu-facades.webp" alt="" sizes="(min-width: 64rem) 640px, 50vw" />
+            <Img src="/images/alu-facades.webp" alt="Aluminium curtain wall framing on a glazed building" sizes="(min-width: 64rem) 640px, 50vw" />
           </div>
         </div>
       </div>

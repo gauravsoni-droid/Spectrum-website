@@ -60,7 +60,7 @@ export function ApplicationPage({ application: a }: { application: Application }
             {recommended.map(({ product: p, buildup }) => (
               <li key={p!.slug} className="rec" data-reveal>
                 <div className="rec__media">
-                  <Img src={p!.image} alt="" sizes="160px" />
+                  <Img src={p!.image} alt={p!.alt} sizes="160px" />
                 </div>
                 <div className="grid gap-2 content-start">
                   <Link to={productHref(p!)} className="rec__name link">

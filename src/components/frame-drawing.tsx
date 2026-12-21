@@ -77,7 +77,8 @@ export function FrameDrawing({ kind, label }: { kind: AluminiumSystem['drawing']
           ? { scaleY: 0.82, transformOrigin: '50% 0%' }
           : { scaleX: 0.35, transformOrigin: '0% 50%' }
     const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 80%', once: true } })
-    tl.fromTo(lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.out', stagger: 0.02 })
+    // immediateRender false: the drawing stays visible until the trigger fires (nothing waits for a scroll)
+    tl.fromTo(lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.out', stagger: 0.02, immediateRender: false })
       .to(sash, { ...open, duration: 0.35, ease: 'power2.out' })
       .to(sash, { x: 0, scaleX: 1, scaleY: 1, duration: 0.35, ease: 'power2.out' })
     gsap.set(lines, { strokeDasharray: 1 })

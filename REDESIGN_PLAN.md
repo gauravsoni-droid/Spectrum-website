@@ -1,0 +1,110 @@
+# Home page redesign: plan of action
+
+> Source: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026) and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s).
+> Still missing: **`spectrum-homepage-prototype-standalone.html`**, which the handover says to copy from. Phase 1 and part of phase 2 can start without it; phase 3 can't.
+> Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
+
+## Decisions (agreed with the user, 21 Dec 2026)
+
+| Topic | Decision |
+|---|---|
+| Header | Keep our top bar and dock menu on every page. Add the prototype's **Glass / Aluminium switch** to the top bar. |
+| Hero | Use the prototype's **CSS glass panes** now. The watermarked AI hero video leaves the site; the real factory video replaces the panes when it arrives. |
+| Palette | **Glass green replaces the navy accent across the whole site** (shared tokens). Inner page layouts don't change. |
+| Matrix logo | On the graphite Matrix band: the client's **silver and orange** `Matrix-Aluminium-Metallic-Logo.png` (repo root). The light aluminium inner pages keep the black and orange logo. |
+| Footer | The **prototype's near-black footer on every page**, replacing the Fluid photo footer. It lists the corporate office (Beltola, Guwahati 781028), the Silchar outlet and the two plants. |
+| Releases | Everything stays on **`staging`**, one commit per phase, so each phase has a rollback point. Nothing is merged to `main` until the user decides. The user commits; Claude doesn't. |
+| New products | Switchable glass, automatic sliding doors and Matrix Interiors get **no inner pages yet**. Their "Ask about…" buttons open the quote form with the product filled in. The user will review this after seeing it. |
+
+## Defaults I chose (say if you want otherwise)
+
+- **End-of-page menu:** the dock currently opens the menu by itself over the photo footer. With the photo footer gone, that behaviour (`mode: 'end'` and "back to top") is removed.
+- **Prototype SVG artwork** goes in as raw markup strings rendered with `dangerouslySetInnerHTML`, instead of being hand-converted to JSX (about 100 KB of SVG). It is still prerendered, so crawlers see it. Buttons, the switch and the form are real React.
+- **Sizes** follow our `--u` scale like the rest of the site, so the home page grows on wide screens the same way.
+- **Lenis smooth scroll and the page transition stay** (the user asked for them). GSAP stays for those and the parallax. The prototype's own animations use no library.
+- **Matrix typeface:** Syncopate, as in the prototype, on the Matrix band only, until the owner confirms the brand standard.
+- **Removed from home with their code and files:** the plant map film (`plants-*.mp4`, `plants-map.webp`), the six-step process, the applications list, product collection, featured projects and client logos. Each stays on its inner page. Files that no other page uses are deleted and taken out of `image-register.json`.
+
+---
+
+## Phase 0: preparation (now)
+
+- [ ] Get the prototype HTML from the client (blocker for phases 2c and 3). The zip of eleven separate clips is useful but optional, because the joined video covers them all.
+- [ ] When it arrives, save it as `docs/redesign/prototype.html`. Open it once with reduced motion off and once with it on (the owner's computer has it on).
+- [ ] Matrix logo: check whether `Matrix-Aluminium-Metallic-Logo.png` has a real transparent background (the earlier logos had a noisy one). Trim it and export `public/brand/matrix-logo-dark.webp` for dark grounds.
+- [ ] Tell the client: the silver logo's tagline says "Doors • Windows • Facades", but the handover lists four ranges, including Interiors.
+
+## Phase 1: fixes on the current site (no prototype needed) → commit A on `staging`
+
+> **Done 21 Dec 2026, waiting for the user to commit.** What was done: `useReveal` in `motion.ts` now uses `.in` plus keyframes (`fade-up`, `rise`, `draw-x` in `site.css`); headings split into words (`.w > span`) and get their plain text back after rising; `useFluidMotion` keeps only the parallax and the footer; `useCountUp` (unused) is gone; `pageLeave` strips `.in` from the page copy so the keyframes don't replay. The line drawings (`frame-drawing.tsx`) and map pins (`service-map.tsx`) use `immediateRender: false`, so they stay visible until their trigger fires. The scrubbed process line and build-up labels were left as they are, because they follow the scroll position rather than waiting for it. 4 alt texts filled in; the remaining 6 empty ones are decorative on purpose (logos inside named links, `aria-hidden` pictures). Netlify badge: dropped (user, 21 Dec).
+>
+> **Checked against the prototype (21 Dec, file now in the repo root):** same observer (threshold 0, `.in` once), same keyframes and timings (fade-up 26 px 0.95 s; words rise 115 % over 1 s, 42 ms apart; `.clip` wipe 1.15 s with a 1.1 settle), same easing (`--ease-reveal` = the prototype's `--ease`), same word clip padding, and the same `--d` delay variable (staggers now set `--d`). `.rv` and `.clip` work as in the prototype, so its markup can be pasted as is. Deliberate differences: (1) we also split every text-only `h1`/`h2` on inner pages, not only `[data-split]`; (2) the word spans are removed after the rise (the prototype keeps them with `aria-label` and `aria-hidden`), which keeps React's DOM clean and screen readers reading plain text; (3) the word index variable is `--wi`, because `--i` is already used by the menu and build-up. **Still for phase 3:** the prototype's reduced-motion model (`html:not(.motion-ok)` turns off all animations, and the Play button adds `motion-ok` and starts the reveals), in place of our global reduced-motion rule.
+
+1. **Nothing waits for a scroll to become visible** (build rule 1, the fault "sections stay blank until scrolled").
+   - Cause: `.js .will-reveal { opacity: 0 }` in `site.css` (used by `useReveal`), and `useFluidMotion` hiding heading lines (`gsap.from` on `.ln > span`) and hairlines (`[data-draw]`, scaleX 0) until ScrollTrigger fires.
+   - Fix: replace both with the prototype's pattern, site-wide. The resting style is always visible; an `IntersectionObserver` adds `in` once, and a CSS keyframe runs from hidden to visible. Put it in one small module (`src/lib/reveal.ts`) with `[data-split]` (words rise), `.rv` (fade up) and `.clip` (picture wipe). Delete `useReveal`, `.will-reveal`, and the split and draw parts of `useFluidMotion`. Phase 3 reuses this module.
+   - Reduced motion: the page stays still; this phase adds no Play button (the home page gets it in phase 3).
+2. **Empty alt text:** 10 `alt=""` in `layout.tsx`, `spectrum-logo.tsx`, `applications.tsx` and `home.tsx`. Describe the content images in a few words; leave truly decorative ones empty (the logo next to its text name, for example). Check the `content/` images too.
+3. **Netlify badge** (not code): check whether the current Netlify plan allows turning it off. If it doesn't, it's a budget question for the client.
+4. **Skipped on purpose:** the duplicate "Product collection" label and the application cards that repeat their title. Both sections leave the home page in phase 3.
+5. **Waiting on the owner:** street address, GST number, certificates.
+6. Check: build, type check, home and two inner pages at 1440 and 390 px, a fast scroll to the bottom with nothing blank, and reduced motion on.
+
+## Phase 2: shared pieces → commit B on `staging`
+
+**2a. No prototype needed**
+1. **Brand switch** in `Topbar` (`layout.tsx`): two links, Glass → `/glass/` and Aluminium → `/aluminium/`, with the current one marked by `aria-current`. Check the phone top bar (logo left, quote right) at 320 to 400 px; the switch may need to drop to the menu below a width.
+2. **Offices in content:** add the corporate office (Beltola, Guwahati 781028) and the Silchar outlet to `content/settings.json`, as a list next to `plants`, and to the CMS (`public/admin/config.yml`). Add the office to the LocalBusiness JSON-LD.
+3. **Appointment form (`visit`)**: add "Where to meet" as a required choice, in this order: Corporate office, Beltola, Guwahati 781028 · Silchar outlet, Assam · Pathsala plant, near Guwahati · Sonai plant, near Silchar · At my site. Add it to `FORMS.visit` so Netlify detects the field. Rules: name required, phone at least 10 digits (the existing check), a place chosen.
+4. **Quote form pre-fill:** `?product=…` fills the product field, for the "Ask about…" buttons.
+
+**2b. Footer** (layout from the prototype's `.foot`)
+5. Replace the photo footer on every page. Keep phone and email as selectable text (build rule 8). Remove `.footer__reveal`, the footer part of `useFluidMotion`, the dock's `end` mode and "back to top", and `facade-dusk.webp` if nothing else uses it.
+
+**2c. Needs the prototype's `:root` values**
+6. **Palette:** set the accent to glass green in the `@theme` tokens; add the Matrix tokens (graphite, metal, champagne) and the Syncopate font link. Check focus rings and link contrast (WCAG AA) on paper and on near-black. Update `theme-color`.
+7. Check: all 66 pages at 390 and 1440 px (footer, top bar, colours), the forms in the prerendered HTML, build and type check.
+
+## Phase 3: home page rebuild, band by band (needs the prototype) → commits C1 to C5 on `staging`
+
+**Setup (with the first band)**
+- New `src/styles/home.css`, ported from the prototype's `<style>` and scoped under `.home` so nothing leaks to inner pages. It uses the live fonts (Geist and Geist Mono), not the prototype's stand-ins.
+- `src/pages/home-art.ts`: the SVG stages as markup strings.
+- Port the prototype's script into the home page effect: the `live` observer (adds `live` while a stage is at least 25 % visible; loops are scoped to `.live`), `cycler()` for the step stages, `setGlass()`, and the hero pane pointer variables. **Disconnect every observer and timer when leaving the page**, because we are a single-page app and the prototype isn't.
+- **Play animations button:** shown with reduced motion; it adds `motion-ok` to `<html>`.
+- Remove the old home sections, the hero video code and settings (`heroVideo*`, `heroImage*`), their files in `public/video` and `public/images`, and their image register entries. Restore them from git if the factory video needs that code.
+
+**Bands, in order. After each band: 400 px with no sideways scroll, 1440 px, reduced motion, and compare with its reference clip.**
+
+| Commit | Band | Prototype id | Notes |
+|---|---|---|---|
+| C1 | 0 Shatter intro | `#intro`, `runIntro()` | Canvas, about 1.7 s, once per visit (`sessionStorage` flag in try/catch), click or any key skips. Only on a first load of `/`, never on in-app navigation. A tiny inline script in `index.html` must cover the page before first paint, otherwise the prerendered page flashes before the intro. |
+| C1 | 1 Hero | `#top`, `.pane`, `sheen` | Owner's wording exactly: "Safety glass for those who build the Northeast." and the hero line. "View the glass" → `#glass`, "Book an appointment" → `#visit`. |
+| C1 | 2 Two brands | `.houses` | Two equal panels, each one link: `/glass/` and `/aluminium/`. Matrix side uses the silver logo. |
+| C1 | 3 Capability strip and glass range | `#glass`, `.facts`, `.rows` | 3 × 6 m, 2.8 × 5.0 m, 2 plants. Five lines: Laminated (Flagship) → `/glass/laminated/`, Toughened, Insulating and Decorative → their family pages, Switchable (New) → `#switchable`. |
+| C2 | 4 PVB laminated glass and autoclave | `#pvb`, `#pvbStage`, `#acBlock` | Four steps as `<button aria-pressed>`, 5.2 s each, until clicked. Autoclave on one 16 s linear timeline; don't change any single duration. Stages switch to square below 560 px. |
+| C2 | 5 Double glazing | `#dgu`, `#dguStage` | Five benefits, same pattern as the steps. |
+| C3 | 6 Switchable glass and automatic doors | `#switchable`, `#swStage`, `#autodoors`, `#doorStage` | The switch is `role="switch"` and toggles itself every 2.8 s until touched. Door loop 9 s. "Ask about…" → quote form, pre-filled. |
+| C4 | 7 Matrix Aluminium | `#aluminium`, `#mxGrid`, `#sfBlock`, `#mxInt`, `#dwBlock` | Graphite, metal, champagne, Syncopate. Four ranges: Doors, Windows, Facades → their pages; Interiors → quote form. Shopfront on a 12 s timeline. **`live` goes on each interior card, not the block.** The dressing room sits in its own `overflow-x: auto` box with a 760 px minimum width. |
+| C5 | 8 Appointment form | `#visit` | The `visit` form from phase 2, styled like the prototype. |
+| C5 | 9 Footer | `.foot` | Already done in phase 2. |
+
+**Throughout phase 3**
+- Wording comes from the prototype as written. Afterwards, search the whole site for "the largest" (must be "one of the largest"), "cupboard", "countertop", and every spelling of the line maker (must be "LNBF").
+- Every stage SVG gets an `aria-label` saying what it shows.
+- Update the home title and meta description in `routes.tsx` to the new headline.
+- Don't invent figures: no autoclave temperatures, U-values or door specs until the owner sends them.
+
+## Phase 4: final checks → commit D on `staging`
+
+- `npm run build` and `npx tsc --noEmit`; the page count is unchanged (66) unless new pages were added.
+- Every page at 320, 390, 400, 768, 1440 and 1920 px: no sideways scroll (`scrollWidth` equals the width), no console errors, no hydration warnings (especially the SVG strings).
+- With reduced motion on: everything visible and still, and the Play button starts it all. Intro: once per tab, skip works, no flash.
+- Fast scroll from top to bottom: nothing blank. Turn JavaScript off: the page reads in full.
+- Size: home chunk, CSS and prerendered HTML (inline SVG) gzipped; main content time on throttled 4G.
+- Put frames from our page next to the 11 reference clips.
+- The QA scripts from the first build were in a temp folder and are probably gone; rewrite a small Playwright check if needed.
+
+## Phase 5: real material, as the owner sends it
+
+Photos and factory video (hero, two-brand panel, placeholders), logos, Matrix colours and typeface, interior photos or the supplier's permission, laminating line maximum panel, autoclave figures, double glazing figures and options, switchable and door specs, street addresses and GST number, certificates. See "Open items" in the handover.

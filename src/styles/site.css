@@ -40,6 +40,8 @@
   /* GSAP's power3.inOut and power3.out, as fluid.glass uses them for the menu */
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-p3-out: cubic-bezier(0.33, 1, 0.68, 1);
+  /* the client prototype's --ease, used by its reveals and loops */
+  --ease-reveal: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Fluid's two heading sizes: 6.4 units (77px at 1920) for page and section titles, 4.8 for the rest */
   --text-display: max(2.5rem, min(calc(var(--u) * 6.4), 10vw));
   --text-h2: clamp(1.875rem, 3.2vw, calc(var(--u) * 4.8));
@@ -114,9 +116,9 @@
 }
 
 @layer components {
-  /* heading lines rising from a mask (see useFluidMotion); the padding keeps descenders inside */
-  .ln { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-  .ln > span { display: block; }
+  /* heading words rising from a clipped line (see useReveal); the padding keeps descenders and overhangs inside */
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.02em 0.05em 0.16em; margin: -0.02em -0.05em -0.16em; }
+  .w > span { display: inline-block; }
   .rule-line { height: 1px; border: 0; margin: 0; background: var(--color-rule); }
   .section--night .rule-line, .on-night .rule-line { background: var(--hairline-night); }
   /* type */
@@ -362,9 +364,18 @@
   .tick-draw path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.5s var(--ease-out) 0.15s forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
 
-  /* scroll reveal: a block rises 24px and fades in, once */
-  .js .will-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); transition-delay: calc(var(--i, 0) * 0.08s); }
-  .js .will-reveal.is-in { opacity: 1; transform: none; }
+  /* reveal on entry (useReveal), as in the client prototype: nothing is hidden at rest; .in runs a keyframe from
+     hidden to visible, once. --d adds a delay (staggers). .rv and .clip are the prototype's own class names. */
+  :is([data-reveal], .rv).in { animation: fade-up 0.95s var(--ease-reveal) var(--d, 0ms) both; }
+  .in .w > span { animation: rise 1s var(--ease-reveal) calc(var(--wi, 0) * 42ms + var(--d, 0ms)) both; }
+  .clip.in { animation: clip-in 1.15s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0ms) both; }
+  .clip.in > * { animation: settle 1.6s var(--ease-reveal) var(--d, 0ms) both; }
+  [data-draw].in { transform-origin: 0 50%; animation: draw-x 1.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes rise { from { transform: translateY(115%); } }
+  @keyframes clip-in { from { clip-path: inset(100% 0 0 0); } }
+  @keyframes settle { from { transform: scale(1.1); } }
+  @keyframes draw-x { from { transform: scaleX(0); } }
 
   /* long text */
   .prose { max-width: 68ch; }
@@ -410,7 +421,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
-  .js .will-reveal { opacity: 1; transform: none; }
 }
 
 /* closing quotation box after Fluid Glass's banner: a hairline frame */
