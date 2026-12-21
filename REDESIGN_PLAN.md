@@ -3,15 +3,15 @@
 > Sources, all in the repo root: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026), the prototype **`spectrum-homepage-prototype-standalone.html`** (copy markup, CSS and script from it), and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s, gitignored; to view it, pull frames with the ffmpeg in `C:/Users/01/AppData/Local/Temp/claude/s/665333147817/scratchpad/ffpkg/imageio_ffmpeg/binaries/`).
 > Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
 
-## Status (21 Dec 2026): next session starts at phase 2c
+## Status (21 Dec 2026): next session starts at phase 3
 
 | Phase | State | Commit on `staging` |
 |---|---|---|
 | 1 Fixes (nothing waits for a scroll, alt text) | Done | `750d5e6` |
 | 2a Switch, offices, meeting places, appointment form, quote pre-fill | Done | `4932965` |
-| 2b Footer | Done, not committed yet | (B2) |
-| **2c Palette, Matrix tokens, Syncopate** | **Next** | (B3) |
-| 3 Home rebuild, bands C1 to C5 | To do | |
+| 2b Footer | Done | `5fcd63c` |
+| 2c Palette, Matrix tokens, Syncopate | Done, not committed yet | (B3) |
+| **3 Home rebuild, bands C1 to C5** | **Next** | |
 | 4 Final checks | To do | |
 | 5 Real material from the owner | Waiting on the owner | |
 
@@ -75,7 +75,7 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 
 **2b. Footer** (layout from the prototype's `.foot`)
 
-> **Done (21 Dec 2026), waiting for the user to commit.** `Footer()` in `layout.tsx` is now the prototype's `.foot` (classes `.foot`, `.foot__cols`, `.foot__word`, `.foot__base`, `.foot__spacer` in `site.css`): Plants (`settings.plants[].place`), Offices (`settings.offices`, shown as "name: place", so "Silchar outlet: Silchar, Assam"), Contact (phone and email as `tel:`/`mailto:` links), the big "Spectrum", then ©, social, image credits, privacy, terms. Column headings are `h2` in mono capitals (12 px, the site's minimum) instead of the prototype's `h4`, so the heading order doesn't skip. Differences from the prototype: our night `#212325` until 2c; the word gets `max(1.25rem, 0.17em)` below it because Geist's "p" descender crossed the hairline; the bottom padding clears the dock and its "click here" tag. Removed: the photo footer and its CSS, the footer reveal in `useFluidMotion`, the dock's `end` mode and back-to-top button (the dock state is now a plain `open` boolean), `SpectrumLogo variant="footer"` with `.footer-logo` and `public/brand/logo-on-dark.{png,webp}`, `facade-dusk.webp` and `-800` with their register entry. Checked: build (66 pages) and type check; 7 pages at 1440, 900, 390 and 320 px: no sideways scroll, one column at 900 px, base row above the dock, dock stays closed at the end of the page, no console errors; menu open, Escape (focus returns to the menu button) and close button work.
+> **Done and committed: `5fcd63c` (21 Dec 2026).** `Footer()` in `layout.tsx` is now the prototype's `.foot` (classes `.foot`, `.foot__cols`, `.foot__word`, `.foot__base`, `.foot__spacer` in `site.css`): Plants (`settings.plants[].place`), Offices (`settings.offices`, shown as "name: place", so "Silchar outlet: Silchar, Assam"), Contact (phone and email as `tel:`/`mailto:` links), the big "Spectrum", then ©, social, image credits, privacy, terms. Column headings are `h2` in mono capitals (12 px, the site's minimum) instead of the prototype's `h4`, so the heading order doesn't skip. Differences from the prototype: our night `#212325` until 2c; the word gets `max(1.25rem, 0.17em)` below it because Geist's "p" descender crossed the hairline; the bottom padding clears the dock and its "click here" tag. Removed: the photo footer and its CSS, the footer reveal in `useFluidMotion`, the dock's `end` mode and back-to-top button (the dock state is now a plain `open` boolean), `SpectrumLogo variant="footer"` with `.footer-logo` and `public/brand/logo-on-dark.{png,webp}`, `facade-dusk.webp` and `-800` with their register entry. Checked: build (66 pages) and type check; 7 pages at 1440, 900, 390 and 320 px: no sideways scroll, one column at 900 px, base row above the dock, dock stays closed at the end of the page, no console errors; menu open, Escape (focus returns to the menu button) and close button work.
 
 5. Replace the photo footer on every page with the prototype's near-black footer. Keep phone and email as selectable text (build rule 8).
    - **Prototype:** markup at `<footer class="foot">` (about line 1449 of the prototype file), CSS `.foot`, `.foot-cols`, `.foot h4`, `.foot p`, `.foot-word`, `.foot-base` (lines 671 to 676; one column below 900 px at line 709). Three columns, **Plants** / **Offices** / **Contact**, then the large "Spectrum" word, then a base row with © Neo Bharat Industries LLP.
@@ -85,6 +85,8 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
    - Check: every page at 1440, 390 and 320 px; the footer columns collapse to one at 900 px; no sideways scroll; the dock no longer opens by itself at the end of a page.
 
 **2c. Needs the prototype's `:root` values**
+
+> **Done (21 Dec 2026), waiting for the user to commit.** In `@theme` (`site.css`): `--color-accent` is now `#2f6157` (the prototype's `--glass-deep`; 6.2:1 on paper, 5.5:1 on paper-3, 7.1:1 under white text on the primary button hover); new `--color-glass` `#9cc9ba` (8.6:1 on night; now the focus ring colour on `.on-night` and `.section--night`, as in the prototype) and `--color-glass-pale` `#dfeae5`; the unused `--color-accent-deep` is gone. Matrix tokens: `--color-mx-bg`, `-mx-panel`, `-mx-metal`, `-mx-metal-2`, `-mx-gold` (already there), `-mx-rule`, and `--font-matrix` (Syncopate, then Geist). `index.html`: Syncopate 400 and 700 added to the Google Fonts link (the files download only where the face is used), Geist now from weight 300 (the prototype's headings and the footer word use 300), `theme-color` `#212325` instead of navy. **Neutrals kept as they are** (paper `#f3f0ec`, ink and night `#212325`); the prototype's are slightly different (paper `#f1eee8`, ink `#1a1c1e`, night `#16181a`): decide in phase 3 whether to adopt them. The logo artwork stays navy and teal. Checked: build and type check; all 66 pages at 1440 and 390 px: no sideways scroll, footer and switch on every page, accent applied, no console errors; the five forms are in the prerendered HTML; map pins, button hover and footer focus ring looked at.
 6. **Palette:** set the accent to glass green in the `@theme` tokens; add the Matrix tokens (graphite, metal, champagne) and the Syncopate font link. Check focus rings and link contrast (WCAG AA) on paper and on near-black. Update `theme-color`.
 7. Check: all 66 pages at 390 and 1440 px (footer, top bar, colours), the forms in the prerendered HTML, build and type check.
 
