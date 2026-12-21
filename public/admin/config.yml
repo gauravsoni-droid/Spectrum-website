@@ -51,6 +51,15 @@ collections:
               - { name: note, label: Note, widget: string, required: false }
               - { name: lat, label: Latitude, widget: number, value_type: float }
               - { name: lon, label: Longitude, widget: number, value_type: float }
+          - name: offices
+            label: Offices and outlets
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: place, label: Place as shown, widget: string }
+              - { name: city, label: City, widget: string }
+              - { name: postalCode, label: PIN code, widget: string, required: false }
+          - { name: meetingPlaces, label: "Appointment form: where to meet (in order)", widget: list }
           - name: social
             label: Social links
             widget: list

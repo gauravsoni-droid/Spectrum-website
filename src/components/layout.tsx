@@ -22,8 +22,13 @@ const MORE = [
   { to: '/faq', label: 'FAQ' },
 ]
 
-/** After https://fluid.glass/: a slim top bar that scrolls away (and changes page) with the page: phone, logo, Get a quote. */
+/**
+ * After https://fluid.glass/: a slim top bar that scrolls away (and changes page) with the page: phone, logo, Get a quote.
+ * The Glass / Aluminium switch is the client prototype's (.houses-switch): the Matrix pages mark Aluminium, every other page Glass.
+ */
 export function Topbar({ clear }: { clear?: boolean }) {
+  const path = usePath()
+  const alu = path === '/aluminium' || path.startsWith('/aluminium/')
   return (
     <header className={`topbar ${clear ? 'topbar--clear' : ''}`}>
       <div className="container topbar__inner">
@@ -33,9 +38,20 @@ export function Topbar({ clear }: { clear?: boolean }) {
         <Link to="/" className="topbar__logo" aria-label={`${settings.brand}, home`}>
           <SpectrumLogo variant="header" />
         </Link>
-        <Link to="/quote" className="topbar__quote">
-          Get a quote
-        </Link>
+        <div className="topbar__end">
+          <nav className="houses-switch" aria-label="Brands">
+            <Link to="/glass" aria-current={alu ? undefined : 'true'}>
+              Glass
+            </Link>
+            <Link to="/aluminium" aria-current={alu ? 'true' : undefined}>
+              <span className="houses-switch__dot" aria-hidden="true" />
+              Aluminium
+            </Link>
+          </nav>
+          <Link to="/quote" className="topbar__quote">
+            Get a quote
+          </Link>
+        </div>
       </div>
     </header>
   )

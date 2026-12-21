@@ -197,10 +197,11 @@ export function QuoteForm({ product, family, pageName = 'Quotation request' }: {
             <Field name="phone" label="Phone" errors={errors} required>
               {(p) => <input {...p} type="tel" inputMode="tel" autoComplete="tel" />}
             </Field>
-            <Field name="family" label="Product" errors={errors} required className="span-2">
+            {/* a named product (product pages, "Ask about…" links) is enough; the family is then optional */}
+            <Field name="family" label="Product" errors={errors} required={!product} className="span-2">
               {(p) => (
                 <select {...p} defaultValue={families.find((f) => f.slug === family)?.name ?? ''}>
-                  <option value="" disabled>
+                  <option value="" disabled={!product}>
                     Choose a product family
                   </option>
                   {families.map((f) => (
@@ -367,3 +368,12 @@ export const nameAndPhone: FieldDef[] = [
 ]
 
 export const glassFamilyNames = () => glassFamilies.map((f) => f.name)
+
+/** The appointment form (the client prototype's #visit): name, phone and a place to meet are required, the date is not.
+ *  The place goes in the 'location' field, which the visit form has always used, so Netlify's columns stay the same. */
+export const appointmentFields = (): FieldDef[] => [
+  ...nameAndPhone,
+  { name: 'location', label: 'Where to meet', type: 'select', required: true, options: settings.meetingPlaces },
+  { name: 'date', label: 'Preferred date', type: 'date' },
+  { name: 'message', label: 'What you need', type: 'textarea' },
+]

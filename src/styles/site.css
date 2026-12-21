@@ -17,6 +17,8 @@
   --color-accent-ink: #ffffff;
   --color-accent-deep: #133a6b;
   --color-teal: #22acae;
+  /* Matrix Aluminium's champagne, from the client prototype (--mx-gold) */
+  --color-mx-gold: #c9ae80;
   --color-ok: #127a3e;
   --color-error: #b42318;
   /* Fluid Glass-style type: one grotesk for everything, a mono for labels and buttons. */
@@ -56,6 +58,8 @@
   --shade-clear: rgb(11 16 18 / 0);
   --sheen: rgb(255 255 255 / 0.35);
 }
+/* phones: the top bar has a second row for the Glass / Aluminium switch */
+@media (max-width: 40rem) { :root { --header-h: 112px; } }
 
 @utility container {
   width: 100%;
@@ -184,8 +188,15 @@
   .page-ghost { position: fixed; left: 0; width: 100%; z-index: 0; pointer-events: none; background: var(--color-paper); }
 
   /* top bar after fluid.glass: phone, centred logo, Get a quote; it scrolls away with the page */
-  .topbar { position: absolute; inset: 0 0 auto; z-index: 40; height: var(--header-h); color: var(--color-ink); }
+  .topbar { --tb-fg: var(--color-ink); --tb-bg: var(--color-paper); position: absolute; inset: 0 0 auto; z-index: 40; height: var(--header-h); color: var(--tb-fg); }
   .topbar__inner { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; }
+  .topbar__end { justify-self: end; display: flex; align-items: center; gap: calc(var(--u) * 2.4); }
+  /* the client prototype's brand switch: two links in a hairline box, the current brand filled */
+  .houses-switch { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid color-mix(in srgb, var(--tb-fg) 17%, transparent); }
+  .houses-switch a { display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; padding: calc(var(--u) * 0.55) calc(var(--u) * 0.95); font-family: var(--font-label); font-size: max(0.75rem, calc(var(--u) * 1.05)); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: color-mix(in srgb, var(--tb-fg) 68%, transparent); transition: background-color 0.3s, color 0.3s; }
+  .houses-switch a:hover:not([aria-current]) { color: var(--tb-fg); }
+  .houses-switch a[aria-current] { background: var(--tb-fg); color: var(--tb-bg); }
+  .houses-switch__dot { width: 6px; height: 6px; flex: none; background: var(--color-mx-gold); }
   .topbar__logo { display: block; }
   .topbar__logo img { display: block; width: auto; height: calc(var(--u) * 4.8); }
   .topbar__phone, .topbar__quote { font-family: var(--font-label); font-size: calc(var(--u) * 1.2); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
@@ -194,11 +205,20 @@
   /* a 44px-tall tap area for the two small top links */
   .topbar__phone, .topbar__quote { padding-block: 12px; }
   .topbar__quote::before { content: "↳" / ""; margin-right: 0.6em; font-family: var(--font-sans); }
-  .topbar--clear { color: #fff; }
+  .topbar--clear { --tb-fg: #fff; --tb-bg: var(--color-ink); }
   .topbar--clear .topbar__logo img { filter: brightness(0) invert(1); }
   .topbar--clear :focus-visible { outline-color: #fff; }
-  /* phones: no room to centre the wide logo, so logo left, quote right */
-  @media (max-width: 40rem) { .topbar__inner { grid-template-columns: auto minmax(0, 1fr); } .topbar__phone { display: none; } .topbar__logo img { height: 36px; } }
+  /* phones: no room to centre the wide logo, so logo left, quote right; the brand switch takes a full row below,
+     as in the prototype, and the bar grows to fit it */
+  @media (max-width: 40rem) {
+    .topbar__inner { grid-template-columns: auto minmax(0, 1fr); align-content: center; row-gap: 4px; }
+    .topbar__phone { display: none; }
+    .topbar__logo img { height: 36px; }
+    .topbar__end { display: contents; }
+    .topbar__quote { grid-row: 1; grid-column: 2; justify-self: end; }
+    .houses-switch { grid-row: 2; grid-column: 1 / -1; }
+    .houses-switch a { flex: 1; padding-block: 8px; }
+  }
 
   /* the dock, after fluid.glass: a dark bar fixed to the bottom centre (mark, page name, menu).
      Opening the menu narrows its background to one square around the centre button (0.6s, Fluid's power3.inOut):

@@ -39,6 +39,10 @@ export type Settings = {
   matrixName: string
   matrixLogo: string
   plants: Plant[]
+  /** Corporate office and outlets (supplied 19 Dec 2026): footer, Contact and search-engine data */
+  offices: { name: string; place: string; city: string; postalCode: string }[]
+  /** "Where to meet" in the appointment form, in the owner's order and wording */
+  meetingPlaces: string[]
   social: { label: string; url: string }[]
 }
 

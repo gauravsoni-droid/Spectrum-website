@@ -49,5 +49,26 @@
       "lon": 91.18
     }
   ],
+  "offices": [
+    {
+      "name": "Corporate office",
+      "place": "Beltola, Guwahati 781028",
+      "city": "Guwahati",
+      "postalCode": "781028"
+    },
+    {
+      "name": "Silchar outlet",
+      "place": "Silchar, Assam",
+      "city": "Silchar",
+      "postalCode": ""
+    }
+  ],
+  "meetingPlaces": [
+    "Corporate office, Beltola, Guwahati 781028",
+    "Silchar outlet, Assam",
+    "Pathsala plant, near Guwahati",
+    "Sonai plant, near Silchar",
+    "At my site"
+  ],
   "social": []
 }

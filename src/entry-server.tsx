@@ -8,22 +8,31 @@ import { staticFormsHtml } from './components/forms'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-/** Business details for search engines: one entry per plant. Address and hours appear once they are set. */
-const businessJson = () =>
-  JSON.stringify(
-    settings.plants.map((p) => ({
-      '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
+/** Business details for search engines: one entry per plant and per office. Address and hours appear once they are set. */
+const businessJson = () => {
+  const base = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    parentOrganization: settings.owner,
+    telephone: settings.phone,
+    email: settings.email,
+    url: settings.siteUrl,
+    image: `${settings.siteUrl}/brand/spectrum-logo.png`,
+  }
+  return JSON.stringify([
+    ...settings.plants.map((p) => ({
+      ...base,
       name: `${settings.brand}, ${p.name}`,
-      parentOrganization: settings.owner,
-      telephone: settings.phone,
-      email: settings.email,
-      url: settings.siteUrl,
-      image: `${settings.siteUrl}/brand/spectrum-logo.png`,
       address: { '@type': 'PostalAddress', streetAddress: p.address || undefined, addressLocality: p.place.split(',')[0], addressRegion: 'Assam', addressCountry: 'IN' },
       geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lon },
     })),
-  ).replace(/</g, '\\u003c')
+    ...settings.offices.map((o) => ({
+      ...base,
+      name: `${settings.brand}, ${o.name}`,
+      address: { '@type': 'PostalAddress', addressLocality: o.city, postalCode: o.postalCode || undefined, addressRegion: 'Assam', addressCountry: 'IN' },
+    })),
+  ]).replace(/</g, '\\u003c')
+}
 
 export async function render(url: string) {
   await preloadRoute(url)

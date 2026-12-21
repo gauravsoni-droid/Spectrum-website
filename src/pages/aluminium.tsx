@@ -1,17 +1,10 @@
 import { Link } from '../lib/router'
 import { aluminium, findProduct, phoneHref, productHref, settings, whatsappHref, type AluminiumSystem } from '../lib/content'
 import { Img, MatrixMark, PageIntro, PhoneIcon, WhatsAppIcon } from '../components/ui'
-import { EnquiryForm, nameAndPhone } from '../components/forms'
+import { EnquiryForm, appointmentFields } from '../components/forms'
 import { QuoteSection } from '../components/quote-section'
 import { FrameDrawing } from '../components/frame-drawing'
 import '../styles/sections.css'
-
-const visitFields = [
-  ...nameAndPhone,
-  { name: 'location', label: 'Where to meet', type: 'select' as const, required: true, options: [...settings.plants.map((p) => p.name), 'At my site'] },
-  { name: 'date', label: 'Preferred date', type: 'date' as const, required: true },
-  { name: 'message', label: 'What would you like to see?', type: 'textarea' as const },
-]
 
 /** TOSTEM-style routes: a quotation, a quick question, or an appointment. */
 function EnquiryRoutes({ pageName }: { pageName: string }) {
@@ -63,7 +56,7 @@ function EnquiryRoutes({ pageName }: { pageName: string }) {
             <p className="muted">Pick a date and a place. We will confirm by WhatsApp or phone.</p>
           </div>
           <div className="form-panel">
-            <EnquiryForm name="visit" fields={visitFields} submitLabel="Book the appointment" thanks={{ title: 'Thank you, we will confirm your appointment.' }} pageName={pageName} />
+            <EnquiryForm name="visit" fields={appointmentFields()} submitLabel="Book the appointment" thanks={{ title: 'Thank you, we will confirm your appointment.' }} pageName={pageName} />
           </div>
         </div>
       </section>
