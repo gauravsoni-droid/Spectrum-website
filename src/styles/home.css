@@ -47,11 +47,13 @@
 
 /* ---------- 1 hero: the top bar sits clear over it ---------- */
 .home .hero { position: relative; overflow: hidden; padding-top: var(--header-h); background: var(--color-night); color: var(--color-on-night); }
-.home .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(55% 70% at 80% 62%, rgb(156 201 186 / 0.14), transparent 70%); pointer-events: none; }
-.home .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; padding-top: clamp(3.5rem, 9vw, 7rem); }
-.home .hero-copy { display: grid; gap: 1.75rem; justify-items: start; padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+.home .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
+/* darkens the sky behind the copy and the top bar */
+.home .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(33 35 37 / 0.6), transparent 9rem), linear-gradient(90deg, rgb(33 35 37 / 0.8), rgb(33 35 37 / 0.45) 45%, transparent 70%); }
+.home .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; min-height: calc(100svh - var(--header-h)); }
+.home .hero-copy { display: grid; gap: 1.75rem; justify-items: start; padding-block: 2rem 6rem; }
 .home .hero .label { color: var(--color-glass); }
-.home .hero .lede { color: var(--color-on-night-2); }
+.home .hero .lede { color: rgb(243 240 236 / 0.86); }
 .home .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 /* after the intro, the hero copy waits for the dice to clear (the prototype's delays) */
 .shatter-on .home .hero .label { --d: 900ms; }
@@ -60,34 +62,6 @@
 .shatter-on .home .hero .cta-row { --d: 1650ms; }
 .home .motion-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-on-night-2); }
 .home .motion-note button { padding: 0.6rem 0.9rem; border: 0; background: var(--color-mx-gold); color: var(--color-ink); font: inherit; letter-spacing: inherit; text-transform: inherit; }
-.home .panes { position: relative; height: clamp(17rem, 40vw, 31rem); border-bottom: 1px solid var(--rule-night); }
-.home .pane {
-  position: absolute; bottom: 0; aspect-ratio: 2.8 / 5; max-width: 100%;
-  border: 1px solid rgb(223 234 229 / 0.34);
-  background: linear-gradient(112deg, rgb(156 201 186 / 0.17), rgb(156 201 186 / 0.04) 44%, rgb(255 255 255 / 0.11) 45%, rgb(156 201 186 / 0.05) 58%, rgb(156 201 186 / 0.15));
-  box-shadow: inset 4px 0 0 rgb(156 201 186 / 0.6), inset 0 0 50px rgb(156 201 186 / 0.07);
-  transform: translate3d(calc(var(--px, 0) * var(--k) * 1px), calc(var(--py, 0) * var(--k) * 0.5px), 0);
-  transition: transform 0.6s var(--ease-reveal);
-}
-.home .pane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.2) 50%, transparent 58%) no-repeat; background-size: 260% 100%; background-position: 130% 0; animation: sheen 8s ease-in-out infinite; }
-.home .pane.p1 { left: 0; height: 70%; --k: 6; }
-.home .pane.p2 { left: 28%; height: 100%; --k: 12; }
-.home .pane.p3 { right: 0; height: 52%; --k: 20; }
-.home .pane.p2::after { animation-delay: 1.2s; }
-.home .pane.p3::after { animation-delay: 2.4s; }
-@keyframes sheen { 0%, 55% { background-position: 130% 0; } 85%, 100% { background-position: -60% 0; } }
-.home .dim { position: absolute; font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--color-glass); white-space: nowrap; }
-.home .dim.v { left: 14px; top: 12px; bottom: 34px; display: flex; align-items: center; padding-left: 8px; border-left: 1px solid rgb(156 201 186 / 0.6); }
-.home .dim.h { left: 14px; right: 12px; bottom: 10px; padding-top: 5px; border-top: 1px solid rgb(156 201 186 / 0.6); text-align: center; }
-.home .dim::before, .home .dim::after { content: ""; position: absolute; background: rgb(156 201 186 / 0.6); }
-.home .dim.v::before, .home .dim.v::after { left: -4px; width: 7px; height: 1px; }
-.home .dim.v::before { top: 0; }
-.home .dim.v::after { bottom: 0; }
-.home .dim.h::before, .home .dim.h::after { top: -4px; width: 1px; height: 7px; }
-.home .dim.h::before { left: 0; }
-.home .dim.h::after { right: 0; }
-/* two parts, each on its own lines: at 12px they wrap in this narrow column */
-.home .pane-note { position: absolute; left: 0; top: 0; display: grid; gap: 0.6em; max-width: 27%; font-family: var(--font-label); font-size: 0.75rem; line-height: 1.7; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-on-night-2); }
 
 /* ---------- 2 two brands ---------- */
 .home .houses { display: grid; grid-template-columns: 1fr 1fr; }
@@ -125,7 +99,7 @@
 .home .facts .note { max-width: 23em; font-size: 0.96rem; line-height: 1.5; color: var(--color-ink-2); }
 .home .facts .note strong { font-weight: 500; color: var(--color-ink); }
 .home .rows { border-top: 1px solid var(--color-rule); }
-.home .row { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) 130px minmax(0, 5fr) auto; gap: 1.5rem; align-items: center; padding-block: clamp(1.25rem, 2.4vw, 1.9rem); border-bottom: 1px solid var(--color-rule); text-decoration: none; transition: padding 0.5s var(--ease-reveal); }
+.home .row { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) 200px minmax(0, 5fr) auto; gap: 1.5rem 2rem; align-items: center; padding-block: clamp(1.25rem, 2.4vw, 1.9rem); border-bottom: 1px solid var(--color-rule); text-decoration: none; transition: padding 0.5s var(--ease-reveal); }
 .home .row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--color-ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s var(--ease-reveal); }
 .home .row:hover::after { transform: none; }
 .home .row:hover { padding-left: 0.9rem; }
@@ -133,14 +107,9 @@
 .home .new { padding: 0.25rem 0.5rem; background: var(--color-accent); color: var(--color-paper); font-family: var(--font-label); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; transform: translateY(-0.5em); }
 .home .row p { max-width: 26em; font-size: 0.98rem; color: var(--color-ink-2); }
 .home .row .go { padding: 0; border: 0; }
-.home .sect { width: 130px; height: 46px; color: var(--ink-3); transition: color 0.4s, transform 0.6s var(--ease-reveal); }
-.home .row:hover .sect { color: var(--color-accent); transform: scale(1.06); }
-.home .sect .fill { fill: currentColor; opacity: 0.22; }
-.home .sect .solid { fill: currentColor; }
-.home .sect .ln { fill: none; stroke: currentColor; stroke-width: 1.3; }
-.home .sect .film { stroke-dasharray: 5 4; }
-.home .row:hover .film { animation: dash 1s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -18; } }
+.home .shot { aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-paper-3); }
+.home .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-reveal); }
+.home .row:hover .shot img { transform: scale(1.06); }
 
 /* ---------- 4 laminated glass and 5 double glazing: the two 3D bands ---------- */
 .home .chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
@@ -319,14 +288,17 @@
   .home .mx-grid { grid-template-columns: 1fr; }
   .home .mx-card { border-left: 0; border-top: 1px solid var(--mx-rule); }
   .home .mx-card:first-child { border-top: 0; }
-  .home .hero-copy { padding-bottom: 0; }
-  .home .panes { height: clamp(15rem, 62vw, 22rem); margin-top: 1rem; }
+  .home .hero-grid { align-items: end; }
+  .home .hero-photo::after { background: linear-gradient(rgb(33 35 37 / 0.55), transparent 9rem), linear-gradient(transparent 25%, rgb(33 35 37 / 0.62) 60%, rgb(33 35 37 / 0.9)); }
+  .home .hero-photo img { object-position: 50% 0; }
+  .home .hero .label { color: var(--color-on-night); }
+  .home .hero-copy { padding-bottom: 8rem; }
   .home .houses { grid-template-columns: 1fr; }
   .home .facts { grid-template-columns: minmax(0, 1fr); }
   .home .facts > div, .home .facts > div + div { padding: 1.25rem 0; border-left: 0; border-bottom: 1px solid var(--color-rule); }
   .home .facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
   .home .row { grid-template-columns: minmax(0, 1fr) 96px; gap: 0.6rem 1rem; }
-  .home .row .sect { grid-column: 2; grid-row: 1; width: 96px; height: 34px; }
+  .home .row .shot { grid-column: 2; grid-row: 1; }
   .home .row p { grid-column: 1 / -1; }
   .home .row .go { display: none; }
   .home .dgu-head { grid-template-columns: minmax(0, 1fr); }
@@ -344,7 +316,5 @@
   .home .line-steps span { font-size: 0.875rem; }
   /* both panels carry a logo, wider than the prototype's wordmark, so the drawings stay further back */
   .home .house-art { opacity: 0.25; width: 58%; }
-  /* no room beside the short pane; the panel size is in the figures below (the panes are decorative) */
-  .home .pane-note { display: none; }
   .home .contact div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
 }

@@ -11,6 +11,26 @@
       "note": "Cropped to 16:9 with a light colour grade. Credit required. Shown as an example of glass architecture, not a Spectrum project."
     },
     {
+      "file": "/images/hero-tower.webp",
+      "subject": "Curved glass tower at dusk, behind the home page headline",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene, not a real building or a Spectrum project; replace with a licensed photograph or a real Spectrum project photo before launch."
+    },
+    {
+      "file": "/images/hero-tower-portrait.webp",
+      "subject": "The same curved glass tower, tall cut for phones",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated stand-in scene, not a real building or a Spectrum project; replace together with hero-tower.webp before launch."
+    },
+    {
       "file": "/images/fam-toughened.webp",
       "subject": "Polished edge of a clear toughened glass panel",
       "source": "Generated with Google Gemini",
@@ -43,6 +63,16 @@
     {
       "file": "/images/fam-decorative.webp",
       "subject": "Sandblasted glass with clear and frosted stripes",
+      "source": "Generated with Google Gemini",
+      "author": "Generated for this site",
+      "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",
+      "url": "",
+      "generated": true,
+      "note": "AI-generated detail shot (allowed by the brief for detail shots); replace with a real photograph when available."
+    },
+    {
+      "file": "/images/fam-switchable.webp",
+      "subject": "Switchable glass pane, half clear and half frosted, with a fern behind",
       "source": "Generated with Google Gemini",
       "author": "Generated for this site",
       "licence": "No third-party licence (AI-generated under Google Gemini terms of use)",

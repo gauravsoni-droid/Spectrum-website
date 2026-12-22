@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { Link } from '../lib/router'
 import { phoneHref, settings } from '../lib/content'
 import { playMotion, reducedMotion } from '../lib/motion'
+import { Img } from '../components/ui'
 import { EnquiryForm, appointmentFields } from '../components/forms'
 import { Arrow, DoubleGlazing, Laminated, StageView, useStage } from '../components/glass-stages'
 
@@ -35,23 +36,14 @@ function MotionNote() {
   )
 }
 
-/** Band 1. Three CSS glass panes stand in for the factory video; on a mouse they follow the pointer. */
+/** Band 1. A photo of a glass tower fills the band behind the copy; phones get a tall cut of it. */
 function Hero() {
-  const ref = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const hero = ref.current
-    const panes = hero?.querySelector<HTMLElement>('.panes')
-    if (!hero || !panes || !matchMedia('(hover: hover)').matches) return
-    const move = (e: PointerEvent) => {
-      if (reducedMotion()) return
-      panes.style.setProperty('--px', String((e.clientX / innerWidth - 0.5) * 2))
-      panes.style.setProperty('--py', String((e.clientY / innerHeight - 0.5) * 2))
-    }
-    hero.addEventListener('pointermove', move)
-    return () => hero.removeEventListener('pointermove', move)
-  }, [])
   return (
-    <section ref={ref} className="hero on-night" aria-labelledby="hero-title">
+    <section className="hero on-night" aria-labelledby="hero-title">
+      <picture className="hero-photo">
+        <source media="(max-width: 56.25rem) and (orientation: portrait)" srcSet="/images/hero-tower-portrait.webp" />
+        <img src="/images/hero-tower.webp" alt="" fetchPriority="high" />
+      </picture>
       <div className="container hero-grid">
         <div className="hero-copy">
           <span className="label rv">Glass specialists, Assam</span>
@@ -67,18 +59,6 @@ function Hero() {
             </a>
           </div>
           <MotionNote />
-        </div>
-        <div className="panes" aria-hidden="true">
-          <div className="pane-note">
-            <span>Largest toughened panel</span>
-            <span>Pathsala furnace</span>
-          </div>
-          <div className="pane p1" />
-          <div className="pane p2">
-            <span className="dim v">5.0 m</span>
-            <span className="dim h">2.8 m</span>
-          </div>
-          <div className="pane p3" />
         </div>
       </div>
     </section>
@@ -145,61 +125,16 @@ function Houses() {
   )
 }
 
-/** Each line's cross-section (prototype .sect), drawn at 130 × 46. */
-const SECT = {
-  laminated: (
-    <>
-      <rect className="fill" x="6" y="11" width="118" height="10" />
-      <rect className="ln" x="6" y="11" width="118" height="10" />
-      <rect className="solid" x="6" y="21" width="118" height="4" />
-      <rect className="fill" x="6" y="25" width="118" height="10" />
-      <rect className="ln" x="6" y="25" width="118" height="10" />
-    </>
-  ),
-  toughened: (
-    <>
-      <rect className="fill" x="6" y="15" width="118" height="16" />
-      <rect className="ln" x="6" y="15" width="118" height="16" />
-    </>
-  ),
-  insulating: (
-    <>
-      <rect className="fill" x="6" y="5" width="118" height="9" />
-      <rect className="ln" x="6" y="5" width="118" height="9" />
-      <rect className="solid" x="6" y="14" width="9" height="18" />
-      <rect className="solid" x="115" y="14" width="9" height="18" />
-      <rect className="fill" x="6" y="32" width="118" height="9" />
-      <rect className="ln" x="6" y="32" width="118" height="9" />
-    </>
-  ),
-  decorative: (
-    <>
-      <rect className="fill" x="6" y="17" width="118" height="14" />
-      <rect className="ln" x="6" y="17" width="118" height="14" />
-      <path className="ln" strokeDasharray="1.5 3.5" d="M8 13h114M10 9h110" />
-    </>
-  ),
-  switchable: (
-    <>
-      <rect className="fill" x="6" y="9" width="118" height="10" />
-      <rect className="ln" x="6" y="9" width="118" height="10" />
-      <path className="ln film" d="M6 23h118" />
-      <rect className="fill" x="6" y="27" width="118" height="10" />
-      <rect className="ln" x="6" y="27" width="118" height="10" />
-    </>
-  ),
-}
-
 // Switchable glass has no page yet; its line goes to its band below (#switchable).
-const RANGE: { name: string; tag?: string; to: string; text: string; sect: keyof typeof SECT }[] = [
-  { name: 'Laminated glass', tag: 'Flagship', to: '/glass/laminated', sect: 'laminated', text: 'Our most important product. PVB and EVA interlayers, bonded on our fully automatic 3 × 6 m LNBF line with autoclave.' },
-  { name: 'Toughened glass', to: '/glass/toughened', sect: 'toughened', text: 'Four to five times stronger than ordinary glass. Panels up to 2.8 × 5.0 m.' },
-  { name: 'Insulating glass', to: '/glass/insulating', sect: 'insulating', text: 'Double-glazed units that keep heat and noise out. See what they do.' },
-  { name: 'Decorative glass', to: '/glass/decorative', sect: 'decorative', text: 'Frosted and sandblasted finishes, with holes, cut-outs and edges made to drawing.' },
-  { name: 'Switchable glass', tag: 'New', to: '#switchable', sect: 'switchable', text: 'Clear to private at the touch of a switch.' },
+const RANGE: { name: string; tag?: string; to: string; text: string; image: string }[] = [
+  { name: 'Laminated glass', tag: 'Flagship', to: '/glass/laminated', image: '/images/fam-laminated.webp', text: 'Our most important product. PVB and EVA interlayers, bonded on our fully automatic 3 × 6 m LNBF line with autoclave.' },
+  { name: 'Toughened glass', to: '/glass/toughened', image: '/images/fam-toughened.webp', text: 'Four to five times stronger than ordinary glass. Panels up to 2.8 × 5.0 m.' },
+  { name: 'Insulating glass', to: '/glass/insulating', image: '/images/fam-insulating.webp', text: 'Double-glazed units that keep heat and noise out. See what they do.' },
+  { name: 'Decorative glass', to: '/glass/decorative', image: '/images/fam-decorative.webp', text: 'Frosted and sandblasted finishes, with holes, cut-outs and edges made to drawing.' },
+  { name: 'Switchable glass', tag: 'New', to: '#switchable', image: '/images/fam-switchable.webp', text: 'Clear to private at the touch of a switch.' },
 ]
 
-/** Band 3. The capability figures, then the five lines of glass, each with its cross-section. */
+/** Band 3. The capability figures, then the five lines of glass, each with its photo. */
 function GlassRange() {
   return (
     <section className="band" id="glass" aria-labelledby="glass-title">
@@ -236,9 +171,9 @@ function GlassRange() {
               <h3>
                 {r.name} {r.tag && <span className="new">{r.tag}</span>}
               </h3>
-              <svg className="sect" viewBox="0 0 130 46" aria-hidden="true">
-                {SECT[r.sect]}
-              </svg>
+              <span className="shot">
+                <Img src={r.image} alt="" sizes="200px" />
+              </span>
               <p>{r.text}</p>
               <span className="go">
                 <Go />

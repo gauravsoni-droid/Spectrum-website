@@ -3,7 +3,7 @@
 > Sources, all in the repo root: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026), the prototype **`spectrum-homepage-prototype-standalone.html`** (copy markup, CSS and script from it), and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s, gitignored; to view it, pull frames with the ffmpeg in `C:/Users/01/AppData/Local/Temp/claude/s/665333147817/scratchpad/ffpkg/imageio_ffmpeg/binaries/`).
 > Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
 
-## Status (22 Dec 2026): phase 4 done; phase 6 (our own 3D animations) under way, laminated glass, double glazing, switchable glass, automatic doors, shopfront and dressing room committed (`32d6226`), the four range cards and the six interior systems built and uncommitted; phase 5 waits for the owner's material
+## Status (22 Dec 2026): phase 4 done; phase 6 (our own 3D animations) built, waiting for the user's review: laminated glass, double glazing, switchable glass, automatic doors, shopfront and dressing room committed (`32d6226`), the four range cards and the six interior systems committed (`1858c87`); phase 5 waits for the owner's material
 
 | Phase | State | Commit on `staging` |
 |---|---|---|
@@ -210,7 +210,7 @@ The user's decision: **the prototype is inspiration only.** Use it for what each
 - [x] The four range cards (`matrix-models.ts`, one renderer for all the small models): here the user wants **the same design and movement as the prototype's drawings, in 3D**, not new scenes. Waiting for the user's review
 - [x] Interior systems (six small cards, also in `matrix-models.ts`): the same designs and movements in 3D, waiting for the user's review
 
-**How to do the next one.** The skill's output is a standalone page with its own interface, so don't embed it. Follow its method (real proportions, list of real parts, closed solids, cut faces, several rounds of looking at rendered frames) and build the scene in the site, using `stage3d.ts` (materials, studio lighting, labels, dragging, `runStage`); `laminating-line.ts` and `glazing-unit.ts` (and `shopfront.ts` and `dressing-room.ts`, one story in four steps) are the examples for a dark band, `switch-room.ts` and `auto-door.ts` for a light one; people come from `figure.ts`. No computed readouts: the site shows no figures the owner hasn't supplied. In `npm run dev`, `__stage.line(step, seconds)` (or `unit`, `switch`, `door`, `shop`, `dress`; `__stage.cards(a, b, c, d)` takes one time per card) in the console holds any moment for a screenshot.
+**How to do the next one.** The skill's output is a standalone page with its own interface, so don't embed it. Follow its method (real proportions, list of real parts, closed solids, cut faces, several rounds of looking at rendered frames) and build the scene in the site, using `stage3d.ts` (materials, studio lighting, labels, dragging, `runStage`); `laminating-line.ts` and `glazing-unit.ts` (and `shopfront.ts` and `dressing-room.ts`, one story in four steps) are the examples for a dark band, `switch-room.ts` and `auto-door.ts` for a light one; people come from `figure.ts`. No computed readouts: the site shows no figures the owner hasn't supplied. In `npm run dev`, `__stage.line(step, seconds)` (or `unit`, `switch`, `door`, `shop`, `dress`; `__stage.cards(a, b, c, d)` takes one time per card, ten in all) in the console holds any moment for a screenshot.
 
 **Prompt for the skill** (replace the first line for each section):
 
