@@ -299,6 +299,76 @@
       "url": "https://www.naturalearthdata.com/",
       "generated": false,
       "note": "Drawn by scripts/build-map.mjs from Natural Earth 1:10m data (India's point of view for borders). No credit required."
+    },
+    {
+      "file": "/images/laminating-line.webp",
+      "subject": "3D model of a laminating line, shown until the animation in the laminated glass section starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/laminating-line.ts (step 0, 2.3 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/glazing-unit.webp",
+      "subject": "3D model of a double-glazed unit between a street and a room, shown until the animation in the double glazing section starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/glazing-unit.ts (step 0, 4.6 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/switch-room.webp",
+      "subject": "3D model of a glass meeting cabin with its switchable glass clear, shown until the animation in the switchable glass section starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/switch-room.ts (step 0, 10.2 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/switch-room-private.webp",
+      "subject": "3D model of a glass meeting cabin with its switchable glass frosted, shown when the switch is off and the browser has no WebGL",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/switch-room.ts (step 1, 10.2 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/auto-door.webp",
+      "subject": "3D model of a showroom entrance with automatic sliding doors, shown until the animation in the automatic doors section starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/auto-door.ts (5.2 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/shopfront.webp",
+      "subject": "3D model of a cloth shop with an aluminium and glass front at dusk, shown until the animation in the shopfront section starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/shopfront.ts (step 4, 6 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/dressing-room.webp",
+      "subject": "3D model of a dressing room with lit shelves, glass-fronted wardrobes and an island with drawers, shown until the animation in the dressing room section starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/dressing-room.ts (step 4, 9.4 s). Render it again if the scene changes."
     }
   ]
 }

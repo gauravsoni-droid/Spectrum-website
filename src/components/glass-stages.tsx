@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import type { Stage3D, StartStage } from './stage3d'
+import { heat, PHASES, pressure } from '../lib/autoclave'
 import { Link } from '../lib/router'
-import { reducedMotion } from '../lib/motion'
-import { AC_ART, CHART_ART, DGU_ART, LENS_ART, PVB_ART } from './glass-art'
 
-// The prototype's laminated glass and double glazing bands (spectrum-homepage-prototype-standalone.html), shared by
-// the home page and the PVB laminated and double-glazed unit product pages. Styles: home.css, scoped under .home, so a
-// product page wraps them in a .home element.
+// The laminated glass and double glazing bands, shared by the home page and the PVB laminated and double-glazed unit
+// product pages, and the stage the home page's other 3D scenes use too (useStage, StageView). Each is our own 3D scene
+// (laminating-line.ts, glazing-unit.ts, switch-room.ts, auto-door.ts) on one shared stage (stage3d.ts).
+// Styles: home.css, scoped under .home, so a product page wraps them in a .home element.
 
 export const Arrow = () => (
   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
@@ -27,43 +28,94 @@ export function useLive(ref: RefObject<HTMLElement | null>) {
   }, [ref])
 }
 
-export type Step = { mode: string; kicker?: string; name: string; text: string }
+type Step = { kicker?: string; name: string; text: string }
 
 /**
- * The prototype's cycler(): a stage that steps through its modes every 5.2 s while it is live and motion is on, until
- * a tab is pressed. `auto` drives the progress line under the pressed tab.
+ * A 3D stage with its step buttons. three.js loads only when the band is near the screen; until then, and where WebGL
+ * is missing, the stage shows a still. The scene keeps the time: it sets --p (progress) on the band, so the line over
+ * the pressed button stops when the scene stops. Every scene file exports `start`; keep `load` a constant.
  */
-export function useSteps(steps: Step[]) {
+export function useStage(load: () => Promise<{ start: StartStage }>, onFrame?: (band: HTMLElement, i: number, u: number) => void) {
+  const band = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const tags = useRef<HTMLDivElement>(null)
+  const scene = useRef<Stage3D | null>(null)
+  const at = useRef(0)
+  const frame = useRef(onFrame)
   const [i, setI] = useState(0)
-  const [picked, setPicked] = useState(false)
-  const [auto, setAuto] = useState(false)
-  useLive(stage)
-  useEffect(() => {
-    if (picked) return setAuto(false)
-    const t = setInterval(() => {
-      const run = !reducedMotion() && !!stage.current?.classList.contains('live')
-      setAuto(run)
-      if (run) setI((n) => (n + 1) % steps.length)
-    }, 5200)
-    return () => clearInterval(t)
-  }, [picked, steps.length])
+  const [ready, setReady] = useState(false)
+
+  // Layout effect: its cleanup stops the scene in the same step that removes the band, so no frame runs without it.
+  useLayoutEffect(() => {
+    let gone = false
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      try {
+        const { start } = await load()
+        if (gone || !canvas.current || !tags.current) return
+        scene.current = start(canvas.current, tags.current, {
+          step: setI,
+          frame(n, u) {
+            band.current!.style.setProperty('--p', u.toFixed(4))
+            frame.current?.(band.current!, n, u)
+          },
+        }, at.current)
+        setReady(true)
+      } catch {
+        // no WebGL, or the file didn't load: the still stays
+      }
+    }, { rootMargin: '700px' })
+    io.observe(stage.current!)
+    return () => {
+      gone = true
+      io.disconnect()
+      scene.current?.dispose()
+      scene.current = null
+    }
+  }, [load])
+
   const pick = (k: number) => {
-    setPicked(true)
+    at.current = k
     setI(k)
+    scene.current?.go(k)
   }
-  return { stage, mode: steps[i].mode, i, auto, pick }
+  return { band, stage, canvas, tags, i, ready, pick }
 }
 
-export function StepTabs({ label, steps, at }: { label: string; steps: Step[]; at: ReturnType<typeof useSteps> }) {
+type ViewProps = { on: ReturnType<typeof useStage>; label: string; still: string; note?: string; onTap?: () => void }
+
+export function StageView({ on, label, still, note = 'Layers drawn thicker than life', onTap }: ViewProps) {
+  const x = useRef(0)
   return (
-    <div className="dgu-tabs rv" role="group" aria-label={label} data-auto={at.auto || undefined}>
+    <div
+      ref={on.stage}
+      className="line-stage"
+      data-ready={on.ready || undefined}
+      role="img"
+      aria-label={label}
+      onPointerDown={(e) => (x.current = e.clientX)}
+      onClick={(e) => Math.abs(e.clientX - x.current) < 6 && onTap?.()} // a drag turns the scene and isn't a tap
+    >
+      <picture>
+        <source media="(max-width: 700px)" srcSet={`/images/${still}-800.webp`} />
+        <img src={`/images/${still}.webp`} alt="" loading="lazy" decoding="async" />
+      </picture>
+      <canvas ref={on.canvas} />
+      <div ref={on.tags} className="line-tags" />
+      <span className="line-note">{on.ready && <b>Drag to turn</b>}{note}</span>
+    </div>
+  )
+}
+
+function StageSteps({ on, label, steps }: { on: ReturnType<typeof useStage>; label: string; steps: Step[] }) {
+  return (
+    <div className="line-steps" data-n={steps.length} role="group" aria-label={label}>
       {steps.map((t, k) => (
-        <button key={t.mode} className="dgu-tab" type="button" aria-pressed={k === at.i} onClick={() => at.pick(k)}>
-          <b>
-            {t.kicker && <i>{t.kicker}</i>}
-            {t.name}
-          </b>
+        <button key={t.name} type="button" aria-pressed={k === on.i} onClick={() => on.pick(k)}>
+          {t.kicker && <i>{t.kicker}</i>}
+          <b>{t.name}</b>
           <span>{t.text}</span>
         </button>
       ))}
@@ -72,10 +124,10 @@ export function StepTabs({ label, steps, at }: { label: string; steps: Step[]; a
 }
 
 const PVB_STEPS: Step[] = [
-  { mode: 'lay', kicker: 'Step 1', name: 'Lay-up', text: 'A PVB interlayer is laid between two washed panes.' },
-  { mode: 'press', kicker: 'Step 2', name: 'Press', text: 'Rollers press the layers together and push out the air.' },
-  { mode: 'auto', kicker: 'Step 3', name: 'Autoclave', text: 'Heat and pressure bond glass and interlayer into one panel. The cloudy interlayer turns clear.' },
-  { mode: 'hold', kicker: 'The result', name: 'It holds', text: 'If the glass breaks, the pieces stay on the interlayer and the opening stays closed.' },
+  { kicker: 'Step 1', name: 'Lay-up', text: 'A PVB interlayer is laid between two washed panes.' },
+  { kicker: 'Step 2', name: 'Press', text: 'Rollers press the layers together and push out the air.' },
+  { kicker: 'Step 3', name: 'Autoclave', text: 'Heat and pressure bond glass and interlayer into one panel. The cloudy interlayer turns clear.' },
+  { kicker: 'The result', name: 'It holds', text: 'If the glass breaks, the pieces stay on the interlayer and the opening stays closed.' },
 ]
 
 const AC_PHASES = [
@@ -86,16 +138,19 @@ const AC_PHASES = [
   ['Unload', 'The pressure is released, the door opens and the finished panels roll out.'],
 ]
 
-/**
- * Band 4. The flagship: four steps on one stage, then the autoclave up close, where every moving part runs on one
- * 16 s linear timeline (home.css; the durations belong together, so never change one alone).
- */
+const loadLine = () => import('./laminating-line')
+
+/** Band 4. The flagship: one laminating line that the camera follows from lay-up to the break test. */
 export function Laminated({ quote = '/quote?product=PVB%20laminated%20glass&family=laminated' }: { quote?: string }) {
-  const at = useSteps(PVB_STEPS)
-  const ac = useRef<HTMLDivElement>(null)
-  useLive(ac)
+  const [phase, setPhase] = useState(0)
+  const on = useStage(loadLine, (band, i, u) => {
+    if (i !== 2) return
+    band.style.setProperty('--heat-now', heat(u).toFixed(3))
+    band.style.setProperty('--press-now', pressure(u).toFixed(3))
+    setPhase(PHASES.filter((p) => u >= p).length - 1)
+  })
   return (
-    <section className="band dgu pvb on-night" id="pvb" aria-labelledby="pvb-title">
+    <section ref={on.band} className="band dgu pvb on-night" id="pvb" aria-labelledby="pvb-title">
       <div className="container">
         <div className="dgu-head">
           <div>
@@ -104,63 +159,40 @@ export function Laminated({ quote = '/quote?product=PVB%20laminated%20glass&fami
           </div>
           <p className="lede rv">Two panes and a PVB interlayer become one panel on our fully automatic 3 × 6 m LNBF line with autoclave, one of the largest in the Northeast.</p>
         </div>
-        <div className="dgu-grid">
-          <div ref={at.stage} className="dgu-stage clip" data-mode={at.mode}>
-            <svg
-              viewBox="0 0 800 500"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              aria-label="How PVB laminated glass is made: an interlayer is laid between two panes, rollers press out the air, an autoclave bonds the panel with heat and pressure, and the finished panel stays in one piece when cracked."
-              dangerouslySetInnerHTML={{ __html: PVB_ART }}
-            />
+      </div>
+      <StageView
+        on={on}
+        still="laminating-line"
+        label="How PVB laminated glass is made, in 3D: an interlayer is laid between two panes, rollers press out the air, an autoclave bonds the panel with heat and pressure, and the finished panel stays in one piece when a steel ball cracks it."
+      />
+      <div className="container">
+        <StageSteps on={on} label="How laminated glass is made" steps={PVB_STEPS} />
+        <div className="line-cycle" data-on={on.i === 2 || undefined}>
+          <h3>Inside the autoclave</h3>
+          <div className="line-meters" aria-hidden="true">
+            <span>Heat</span>
+            <span>Pressure</span>
           </div>
-          <div className="dgu-side">
-            <StepTabs label="How laminated glass is made" steps={PVB_STEPS} at={at} />
-            <ul className="chips rv" aria-label="Where it is used">
-              <li>Overhead glazing</li>
-              <li>Facades</li>
-              <li>Railings</li>
-              <li>Windows</li>
-            </ul>
-            <Link to={quote} className="btn light rv">
-              <Arrow />
-              Ask about laminated glass
-            </Link>
-          </div>
-        </div>
-        <div ref={ac} className="ac">
-          <div className="ac-head">
-            <span className="label rv">Step 3, up close</span>
-            <h3 data-split>Inside the autoclave: one full cycle.</h3>
-          </div>
-          <div className="ac-grid">
-            <div className="dgu-stage ac-stage clip">
-              <svg
-                viewBox="0 0 800 500"
-                preserveAspectRatio="xMidYMid slice"
-                role="img"
-                aria-label="Cutaway of the autoclave. A rack of laminated panels rolls in, the door locks, heaters and a fan raise the temperature while pressure builds, the panels turn clear, the vessel cools and the rack rolls out."
-                dangerouslySetInnerHTML={{ __html: AC_ART }}
-              />
-            </div>
-            <div className="ac-side">
-              <div className="ac-lens rv">
-                <svg viewBox="0 0 480 214" role="img" aria-label="The interlayer, magnified. It starts cloudy with trapped air. Under heat and pressure the air disappears and it turns clear." dangerouslySetInnerHTML={{ __html: LENS_ART }} />
-              </div>
-              <div className="ac-chart rv">
-                <svg viewBox="0 0 480 232" role="img" aria-label="Schematic of one cycle. Heat and pressure rise together and are held. Heat then falls first, and pressure is released last." dangerouslySetInnerHTML={{ __html: CHART_ART }} />
-                <p className="ac-note">Schematic of one cycle. Not to scale.</p>
-              </div>
-            </div>
-          </div>
-          <ol className="ac-phases rv">
-            {AC_PHASES.map(([name, text]) => (
-              <li key={name}>
+          <ol>
+            {AC_PHASES.map(([name, text], k) => (
+              <li key={name} data-now={(on.i === 2 && k === phase) || undefined}>
                 <b>{name}</b>
                 <span>{text}</span>
               </li>
             ))}
           </ol>
+        </div>
+        <div className="line-foot">
+          <ul className="chips rv" aria-label="Where it is used">
+            <li>Overhead glazing</li>
+            <li>Facades</li>
+            <li>Railings</li>
+            <li>Windows</li>
+          </ul>
+          <Link to={quote} className="btn light rv">
+            <Arrow />
+            Ask about laminated glass
+          </Link>
         </div>
       </div>
     </section>
@@ -168,18 +200,20 @@ export function Laminated({ quote = '/quote?product=PVB%20laminated%20glass&fami
 }
 
 const DGU_STEPS: Step[] = [
-  { mode: 'quiet', name: 'Quiet', text: 'Two panes and a sealed cavity take the edge off traffic and street noise. Acoustic units go further.' },
-  { mode: 'cool', name: 'Cool', text: 'A standard unit lets through roughly half the heat of a single pane. Low-E and solar control coatings cut it further.' },
-  { mode: 'last', name: 'Lasting', text: 'A drying agent in the spacer keeps the sealed cavity clear. Coatings sit inside the unit, out of the weather.' },
-  { mode: 'safe', name: 'Safe', text: 'Either pane can be toughened or laminated, so the unit is safety glass as well.' },
-  { mode: 'priv', name: 'Private', text: 'Build it with a frosted, reflective or switchable pane and the view stops at the glass.' },
+  { name: 'Quiet', text: 'Two panes and a sealed cavity take the edge off traffic and street noise. Acoustic units go further.' },
+  { name: 'Cool', text: 'A standard unit lets through roughly half the heat of a single pane. Low-E and solar control coatings cut it further.' },
+  { name: 'Lasting', text: 'A drying agent in the spacer keeps the sealed cavity clear. Coatings sit inside the unit, out of the weather.' },
+  { name: 'Safe', text: 'Either pane can be toughened or laminated, so the unit is safety glass as well.' },
+  { name: 'Private', text: 'Build it with a frosted, reflective or switchable pane and the view stops at the glass.' },
 ]
 
-/** Band 5. One cross-section of a double-glazed unit, five jobs. */
+const loadUnit = () => import('./glazing-unit')
+
+/** Band 5. One sealed unit between a street and a room, and its five jobs. */
 export function DoubleGlazing({ quote = '/quote?product=Double-glazed%20units&family=insulating' }: { quote?: string }) {
-  const at = useSteps(DGU_STEPS)
+  const on = useStage(loadUnit)
   return (
-    <section className="band dgu on-night" id="dgu" aria-labelledby="dgu-title">
+    <section ref={on.band} className="band dgu on-night" id="dgu" aria-labelledby="dgu-title">
       <div className="container">
         <div className="dgu-head">
           <div>
@@ -188,23 +222,19 @@ export function DoubleGlazing({ quote = '/quote?product=Double-glazed%20units&fa
           </div>
           <p className="lede rv">Two panes sealed around a dry cavity. Fitted in our aluminium windows, they make a room quieter, cooler and safer.</p>
         </div>
-        <div className="dgu-grid">
-          <div className="dgu-side">
-            <StepTabs label="What a double-glazed unit does" steps={DGU_STEPS} at={at} />
-            <Link to={quote} className="btn light rv">
-              <Arrow />
-              Ask about double glazing
-            </Link>
-          </div>
-          <div ref={at.stage} className="dgu-stage clip" data-mode={at.mode}>
-            <svg
-              viewBox="0 0 800 500"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              aria-label="Cross-section of a double-glazed unit: an outer pane, a sealed cavity held by spacers, and an inner pane, with the outside on the left and the room on the right."
-              dangerouslySetInnerHTML={{ __html: DGU_ART }}
-            />
-          </div>
+      </div>
+      <StageView
+        on={on}
+        still="glazing-unit"
+        label="A double-glazed unit in 3D, in a wall cut open between a street and a room. It quietens an auto-rickshaw, turns the sun's heat away, keeps its cavity dry with beads in the spacer, breaks into small blunt pieces when a ball hits it while the inner pane holds, and hides the room when it is frosted or reflective."
+      />
+      <div className="container">
+        <StageSteps on={on} label="What a double-glazed unit does" steps={DGU_STEPS} />
+        <div className="line-foot">
+          <Link to={quote} className="btn light rv">
+            <Arrow />
+            Ask about double glazing
+          </Link>
         </div>
       </div>
     </section>

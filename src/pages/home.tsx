@@ -3,8 +3,8 @@ import { Link } from '../lib/router'
 import { phoneHref, settings } from '../lib/content'
 import { playMotion, reducedMotion } from '../lib/motion'
 import { EnquiryForm, appointmentFields } from '../components/forms'
-import { DOOR_ART, DW_ART, INT_ART, MX_DRAW, SF_ART, SW_ART } from './home-art'
-import { Arrow, DoubleGlazing, Laminated, useLive } from '../components/glass-stages'
+import { INT_ART, MX_DRAW } from './home-art'
+import { Arrow, DoubleGlazing, Laminated, StageView, useLive, useStage } from '../components/glass-stages'
 
 // The home page from the client prototype (spectrum-homepage-prototype-standalone.html), band by band.
 // Styles: home.css, scoped under .home. The intro runs before React (index.html, public/intro.js).
@@ -252,45 +252,29 @@ function GlassRange() {
   )
 }
 
+const loadSwitch = () => import('../components/switch-room')
+const loadDoor = () => import('../components/auto-door')
+
 /**
- * Band 6. New: switchable glass, then automatic sliding doors. The glass switches itself every 2.8 s while on screen
- * and motion is on, until someone touches the switch or the picture; the door scene is one 9 s loop (home.css).
+ * Band 6. New: switchable glass, then automatic sliding doors, both our own 3D scenes. The glass scene's two steps are
+ * the switch's two states: it changes by itself until someone touches the switch or the picture, then stays as chosen.
  */
 function Fresh() {
-  const sw = useRef<HTMLDivElement>(null)
-  const door = useRef<HTMLDivElement>(null)
-  const [on, setOn] = useState(true)
-  const [touched, setTouched] = useState(false)
-  useLive(sw)
-  useLive(door)
-  useEffect(() => {
-    if (touched) return
-    const t = setInterval(() => {
-      if (!reducedMotion() && sw.current?.classList.contains('live')) setOn((v) => !v)
-    }, 2800)
-    return () => clearInterval(t)
-  }, [touched])
-  const flip = () => {
-    setTouched(true)
-    setOn((v) => !v)
-  }
+  const glass = useStage(loadSwitch)
+  const door = useStage(loadDoor)
+  const on = glass.i === 0
+  const flip = () => glass.pick(on ? 1 : 0)
   return (
     <section className="band fresh" id="switchable" aria-label="New: switchable glass and automatic sliding doors">
       <div className="container">
-        <div className="feature">
-          {/* a mouse shortcut beside the switch, which is the keyboard and screen reader control */}
-          <div ref={sw} className="stage clip" data-state={on ? 'on' : 'off'} onClick={flip}>
-            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: SW_ART }} />
-            <div className="sw-panels" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-            {/* no aria-live: it changes by itself every 2.8 s; the switch announces its own state */}
-            <div className="sw-chip" aria-hidden="true">
-              {on ? 'Power on · Clear' : 'Power off · Private'}
-            </div>
-          </div>
+        <article ref={glass.band} className="feature">
+          {/* a tap on the picture is a shortcut beside the switch, which is the keyboard and screen reader control */}
+          <StageView
+            on={glass}
+            onTap={flip}
+            still={on || glass.ready ? 'switch-room' : 'switch-room-private'}
+            label="A glass meeting cabin in 3D. With the power on its glass is clear and the people inside can be seen; with the power off the glass turns frosted. A sample of the glass, pulled apart, shows the liquid crystals in its film lining up or scattering."
+          />
           <div className="feature-copy">
             <span className="label rv">New · Switchable glass</span>
             <h2>Clear when you want to show. Private when you don't.</h2>
@@ -311,18 +295,15 @@ function Fresh() {
               Ask about switchable glass
             </Link>
           </div>
-        </div>
+        </article>
 
-        <div className="feature flip" id="autodoors">
-          <div ref={door} className="stage door-stage clip">
-            <svg
-              viewBox="0 0 800 500"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              aria-label="A showroom entrance. The sliding glass doors open as a person approaches and close behind them."
-              dangerouslySetInnerHTML={{ __html: DOOR_ART }}
-            />
-          </div>
+        <article ref={door.band} className="feature flip" id="autodoors">
+          <StageView
+            on={door}
+            still="auto-door"
+            note=""
+            label="A showroom entrance in 3D. A sensor over the doors sees a person coming, the two glass leaves slide apart and close behind them. When they leave, the cover over the doors lifts to show the motor and belt that move the leaves."
+          />
           <div className="feature-copy">
             <span className="label rv">New · Automatic sliding doors</span>
             <h2>An entrance that opens itself.</h2>
@@ -339,7 +320,7 @@ function Fresh() {
               Ask about automatic doors
             </Link>
           </div>
-        </div>
+        </article>
       </div>
     </section>
   )
@@ -352,6 +333,8 @@ const MX_RANGES = [
   { name: 'Facades', to: '/aluminium/facades', text: 'Curtain walling and shopfronts, in our profiles and our glass.' },
   { name: 'Interiors', to: '/quote?product=Matrix%20Interiors&family=aluminium', text: 'Doors, partitions, showers, wardrobes and dressing rooms.' },
 ]
+
+const loadShop = () => import('../components/shopfront')
 
 const SF_STEPS = [
   ['Frame', 'Matrix aluminium profiles go up first.'],
@@ -369,6 +352,8 @@ const INTERIORS = [
   ['Shower enclosures', 'Toughened glass enclosures, made to measure, with matching hardware.'],
 ]
 
+const loadRoom = () => import('../components/dressing-room')
+
 const DW_STEPS = [
   ['Glass wardrobes', 'Aluminium-framed glass shutters on soft-closing hinges, lit from inside.'],
   ['LED shelves and columns', 'Floor-to-ceiling columns carrying lit shelves and hanging rails.'],
@@ -376,12 +361,15 @@ const DW_STEPS = [
   ['Dressing islands', 'Centre islands with drawers and a glass top.'],
 ]
 
-const Steps = ({ steps, className = '' }: { steps: string[][]; className?: string }) => (
+/** The numbered steps of a 3D scene; pressing one plays it. */
+const Steps = ({ on, steps, className = '' }: { on: ReturnType<typeof useStage>; steps: string[][]; className?: string }) => (
   <ol className={`mx-steps rv ${className}`}>
-    {steps.map(([name, text]) => (
+    {steps.map(([name, text], k) => (
       <li key={name}>
-        <b>{name}</b>
-        <span>{text}</span>
+        <button type="button" aria-pressed={k === on.i} onClick={() => on.pick(k)}>
+          <b>{name}</b>
+          <span>{text}</span>
+        </button>
       </li>
     ))}
   </ol>
@@ -404,16 +392,14 @@ function IntCard({ art, name, text }: { art: string; name: string; text: string 
 
 /**
  * Band 7. Matrix Aluminium in its own graphite world (Syncopate headings, silver logo): the four ranges, a shopfront
- * that builds itself (one 12 s loop) and the interior systems, ending in a dressing room (one 14 s loop) that scrolls
- * sideways on narrow screens. The step lists light up in time with their loops, so keep the durations together.
+ * that is built and opened in four steps, and the interior systems, ending in a dressing room that lights up system by
+ * system. The shopfront and the dressing room are our own 3D scenes, driven by their step buttons.
  */
 function Matrix() {
   const grid = useRef<HTMLDivElement>(null)
-  const sf = useRef<HTMLDivElement>(null)
-  const dw = useRef<HTMLDivElement>(null)
+  const shop = useStage(loadShop)
+  const room = useStage(loadRoom)
   useLive(grid)
-  useLive(sf)
-  useLive(dw)
   return (
     <section className="band mx" id="aluminium" aria-labelledby="mx-title">
       <div className="container">
@@ -447,29 +433,26 @@ function Matrix() {
           <span>Shopfronts and interiors, in detail below</span>
         </div>
 
-        <div ref={sf} className="mx-feature" id="sfBlock">
-          <div className="mx-stage clip">
-            <svg
-              viewBox="0 0 800 500"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              aria-label="A shopfront being built. The aluminium frame goes up, the glass panels are set, the doors are hung, then the lights come on and a customer walks in."
-              dangerouslySetInnerHTML={{ __html: SF_ART }}
-            />
-          </div>
+        <article ref={shop.band} className="mx-feature" id="sfBlock">
+          <StageView
+            on={shop}
+            still="shopfront"
+            note="Frame detail enlarged"
+            label="A shopfront being built, in 3D. Two fitters put up the aluminium frame, carry in the glass and hang the doors on floor pivots. An enlarged cut through the frame shows the hollow profile, the rubber gaskets and the bead that hold the glass. At dusk the lights come on in a cloth shop and a customer walks in."
+          />
           <div className="mx-feature-copy">
             <span className="label rv">Shopfronts</span>
             <h3 className="mx-h" data-split>
               A shopfront, from bare opening to open doors.
             </h3>
             <p className="lede rv">Our aluminium profiles and our own glass, supplied together for stores and showrooms.</p>
-            <Steps steps={SF_STEPS} />
+            <Steps on={shop} steps={SF_STEPS} />
             <Link to="/quote?product=Aluminium%20shopfront&family=aluminium" className="btn gold rv">
               <Arrow />
               Ask about shopfronts
             </Link>
           </div>
-        </div>
+        </article>
 
         <div className="mx-int">
           <div className="mx-int-head">
@@ -496,17 +479,14 @@ function Matrix() {
             <h4>Wardrobes and dressing rooms</h4>
             <span>One room, four systems</span>
           </div>
-          <div ref={dw} className="dw" id="dwBlock">
-            {/* wider than a phone: it scrolls sideways inside its own box (tabIndex so keyboards can scroll it too) */}
-            <div
-              className="dw-scroll clip"
-              tabIndex={0}
-              role="img"
-              aria-label="A dressing room. On the left a glass wardrobe opens and lights up inside. In the centre, lit shelves on floor-to-ceiling columns switch on one by one above a drawer island. On the right a sliding wardrobe door glides open."
-            >
-              <svg viewBox="0 0 1200 460" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DW_ART }} />
-            </div>
-            <Steps steps={DW_STEPS} className="dw-steps" />
+          <article ref={room.band} className="dw" id="dwBlock">
+            <StageView
+              on={room}
+              still="dressing-room"
+              note="Shelf detail enlarged"
+              label="A dressing room in 3D that lights up as somebody uses it. On the left a glass wardrobe opens, and its soft-closing hinge is shown close up. On the back wall, shelves on floor-to-ceiling columns light up bay by bay, and one shelf comes apart to show its LED strip. On the right a sliding front glides open. In the middle an island's drawers open under a glass top."
+            />
+            <Steps on={room} steps={DW_STEPS} className="dw-steps" />
             <ul className="chips mx-chips rv" aria-label="Also made">
               <li>Walk-in closets</li>
               <li>Edge handles</li>
@@ -514,7 +494,7 @@ function Matrix() {
               <li>Storage boxes</li>
               <li>Hanging accessories</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>

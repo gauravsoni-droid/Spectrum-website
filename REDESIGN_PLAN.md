@@ -3,7 +3,7 @@
 > Sources, all in the repo root: `Spectrum homepage developer handover (revised).pdf` (HAL, 19 Dec 2026), the prototype **`spectrum-homepage-prototype-standalone.html`** (copy markup, CSS and script from it), and the reference video `WhatsApp Video 2026-12-19 at 14.34.23.mp4` (the joined "all eleven" clip, 2 min 35 s, gitignored; to view it, pull frames with the ffmpeg in `C:/Users/01/AppData/Local/Temp/claude/s/665333147817/scratchpad/ffpkg/imageio_ffmpeg/binaries/`).
 > Written 21 Dec 2026. Tick steps off here as they're done, and log each session in `PROJECT_CONTEXT.md`.
 
-## Status (21 Dec 2026): phase 4 done (all checks pass; docs waiting for the user to commit), next is phase 5 when the owner sends material
+## Status (22 Dec 2026): phase 4 done; phase 6 (our own 3D animations) under way, laminated glass, double glazing, switchable glass, automatic doors, shopfront and dressing room built and uncommitted; phase 5 waits for the owner's material
 
 | Phase | State | Commit on `staging` |
 |---|---|---|
@@ -14,6 +14,7 @@
 | 3 Home rebuild, bands C1 to C5 | Done | C1 `cf4c627`, C2 `f637a54`, C3 and C4 together `6e1f7c7`, C5 `4c7ccd1` |
 | **4 Final checks** | **Done; then the user's mobile review (below): not committed yet** | (D) |
 | 5 Real material from the owner | Waiting on the owner | |
+| 6 Our own 3D animations (section by section) | Laminated glass done, not committed; waiting for the user's review | |
 
 Working rules: the user commits (Claude never does); after each phase, build, check in the browser, update this file and `PROJECT_CONTEXT.md`, and give the user a commit message.
 
@@ -196,3 +197,40 @@ The user asked about the glass product pages on phones, the home page on phones 
 ## Phase 5: real material, as the owner sends it
 
 Photos and factory video (hero, two-brand panel, placeholders), logos, Matrix colours and typeface, interior photos or the supplier's permission, laminating line maximum panel, autoclave figures, double glazing figures and options, switchable and door specs, street addresses and GST number, certificates. See "Open items" in the handover.
+
+## Phase 6: our own 3D animations instead of the prototype's (user, 22 Dec 2026)
+
+The user's decision: **the prototype is inspiration only.** Use it for what each section explains and the kind of animation, never for a copy. Animations become 3D objects inside the flat page, planned with the `/machine` skill, one section at a time.
+
+- [x] Laminated glass (`laminating-line.ts`), waiting for the user's review
+- [x] Double glazing (`glazing-unit.ts`), waiting for the user's review
+- [x] Switchable glass (`switch-room.ts`) and automatic doors (`auto-door.ts`), waiting for the user's review
+- [x] Shopfront (`shopfront.ts`), waiting for the user's review
+- [x] Dressing room (`dressing-room.ts`), waiting for the user's review
+- [ ] Interior systems (six small cards) and the four range card drawings (still the prototype's)
+
+**How to do the next one.** The skill's output is a standalone page with its own interface, so don't embed it. Follow its method (real proportions, list of real parts, closed solids, cut faces, several rounds of looking at rendered frames) and build the scene in the site, using `stage3d.ts` (materials, studio lighting, labels, dragging, `runStage`); `laminating-line.ts` and `glazing-unit.ts` (and `shopfront.ts` and `dressing-room.ts`, one story in four steps) are the examples for a dark band, `switch-room.ts` and `auto-door.ts` for a light one; people come from `figure.ts`. No computed readouts: the site shows no figures the owner hasn't supplied. In `npm run dev`, `__stage.line(step, seconds)` (or `unit`, `switch`, `door`, `shop`, `dress`) in the console holds any moment for a screenshot.
+
+**Prompt for the skill** (replace the first line for each section):
+
+> /machine a glass laminating line: two washed panes and a PVB interlayer are laid up under a suction gantry, pressed between two pairs of rubber rollers, cured on a rack in a horizontal autoclave, then the finished panel is struck by a steel ball, cracks and stays in one piece.
+> Build it as a scene inside our React site, not as a standalone page: no title, prompt bar, slider or number readouts, and no invented figures. One continuous line on a flat drawn floor, see-through background on #1c3833, no frame. Off-white and sage painted steel, amber accents, green glass edges, amber interlayer that turns clear. Cut the autoclave open towards the viewer. Four steps (7.6, 6.6, 16 and 8.4 s) driven by our step buttons, with the camera travelling between stations. Must run smoothly on phones: no post-processing, load only near the section, pause off screen, a still for reduced motion and for browsers without WebGL.
+
+**The same prompt for double glazing:**
+
+> /machine a double-glazed window in a wall, cut open: two panes, a spacer filled with drying beads and a sealed cavity in an aluminium frame, with a street and an auto-rickshaw outside and a furnished room with a person inside.
+> Build it as a scene inside our React site, with the same limits as the laminating line, on #212325. Five steps (8.4, 8.4, 9, 9 and 9.4 s): street noise shrinks through the unit; sun heat is turned back at the coating; close-up of the beads keeping the cavity dry; a cricket ball breaks the outer pane into dice and a new pane is fitted; the pane turns frosted, then reflective.
+
+**For switchable glass and automatic doors** (same limits, on #e7e2db):
+
+> /machine a glass-walled meeting cabin with switchable glass: three people at a table, a wall switch, five panes that turn from frosted to clear one after another. Then a sample of the glass pulled apart into pane, liquid-crystal film and pane, with the crystals lining up or scattering the light. Two states of 10.5 s, driven by the switch on our page.
+
+> /machine an automatic sliding door in a showroom front cut out of its building: a visitor walks in and out, a sensor lights a zone on the pavement, two glass leaves in aluminium frames slide apart, and the header opens to show the rail, carriages, motor, pulleys and belt that move them. One loop of about 19 s.
+
+**For the shopfront** (same limits, on #0f1113):
+
+> /machine a shopfront in a concrete building, from bare opening to open doors: two fitters put up aluminium profiles, carry a large pane from a glass rack with suction cups and set it, then a piece of the frame is drawn out and enlarged to show the hollow profile, gaskets, glass and glazing bead. Two framed glass doors go onto floor pivots, get pull handles and swing. At dusk the lights come on in a cloth shop and a customer walks in. Four steps (9.4, 11.6, 8.8 and 10.2 s) on one clock, driven by our step buttons.
+
+**For the dressing room** (same limits, on #0f1113):
+
+> /machine a walk-in dressing room: aluminium-framed glass wardrobes on the left, open shelves and rails on floor-to-ceiling aluminium columns at the back, a sliding glass front on the right, an island with drawers and a glass top. A person opens the wardrobe, it lights from inside, close-up of the soft-closing hinge. The shelves light bay by bay; one shelf is drawn out, enlarged and taken apart into board, aluminium profile, LED strip and diffuser. The sliding front glides open. The island's drawers open, then the whole room. Four steps (11, 11, 8.6 and 11 s) on one clock, driven by our step buttons.
