@@ -19,23 +19,33 @@ export const FORMS: Record<string, string[]> = {
   download: ['name', 'phone', 'file'],
 }
 
+/** Subject line of the notification email. Netlify uses the posted `subject` field, and `email` as the reply address. */
+const SUBJECTS: Record<string, string> = {
+  quote: 'New quotation request',
+  trade: 'New trade enquiry',
+  visit: 'New appointment request',
+  sample: 'New sample request',
+  download: 'Downloads opened',
+}
+
 /** Plain HTML copies of every form for Netlify's build-time form detection. */
 export const staticFormsHtml = () =>
   Object.entries(FORMS)
     .map(
       ([name, fields]) =>
-        `<form name="${name}" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>${[...fields, ...LEAD_FIELDS, 'bot-field']
+        `<form name="${name}" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>${[...fields, ...LEAD_FIELDS, 'subject', 'bot-field']
           .map((f) => (f === 'drawing' ? `<input type="file" name="${f}">` : `<input name="${f}">`))
           .join('')}</form>`,
     )
     .join('\n')
 
 const PHONE = /^\+?\d{10,13}$/
-const MAX_FILE = 8 * 1024 * 1024
+const MAX_FILE = 7 * 1024 * 1024 // Netlify takes 8 MB for the whole request, text and encoding included
 
 async function post(formName: string, form: HTMLFormElement, extra: Record<string, string> = {}) {
   const data = new FormData(form)
   data.set('form-name', formName)
+  data.set('subject', `${SUBJECTS[formName]} from ${data.get('name')}`)
   for (const [k, v] of Object.entries({ ...leadFields(), ...extra })) data.set(k, v)
   const res = await fetch('/', { method: 'POST', body: data })
   if (!res.ok) throw new Error(String(res.status))
@@ -53,7 +63,7 @@ function check(form: HTMLFormElement, names: string[]): Errors {
     if (el.required && !v) errors[n] = 'Please fill this in.'
     else if (n === 'phone' && v && !PHONE.test(v.replace(/[\s()-]/g, ''))) errors[n] = 'Enter a phone number with 10 digits, or with the country code.'
     else if (el.type === 'email' && v && !el.checkValidity()) errors[n] = 'Enter an email address like name@example.com.'
-    else if (el.type === 'file' && el.files?.[0] && el.files[0].size > MAX_FILE) errors[n] = 'Files can be up to 8 MB.'
+    else if (el.type === 'file' && el.files?.[0] && el.files[0].size > MAX_FILE) errors[n] = 'Files can be up to 7 MB.'
   }
   return errors
 }
@@ -236,7 +246,7 @@ export function QuoteForm({ product, family, pageName = 'Quotation request' }: {
             <Field name="message" label="Message" errors={errors} className="span-2">
               {(p) => <textarea {...p} />}
             </Field>
-            <Field name="drawing" label="Drawing or photo" errors={errors} hint="PDF, image or CAD file, up to 8 MB." className="span-2">
+            <Field name="drawing" label="Drawing or photo" errors={errors} hint="PDF, image or CAD file, up to 7 MB." className="span-2">
               {(p) => <input {...p} type="file" accept="image/*,.pdf,.dwg,.dxf" />}
             </Field>
           </fieldset>

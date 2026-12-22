@@ -158,7 +158,7 @@ Since phase 3 (21 Dec 2026) the home page is the client's prototype, `spectrum-h
 
 **Post-deploy setup** (`README.md`)
 - the Decap GitHub OAuth app
-- Netlify form notifications
+- **Netlify form detection and email notifications (22 Dec 2026: detection was off on staging, and the live HTML shows the same, so no form was being accepted).** The user has to switch it on, redeploy and add `info@spectrumsafetyglass.com`; steps and test in `README.md`, Forms and leads. To check without saving an entry: POST `form-name=visit` with `bot-field` filled to the site's `/`; 404 means it is still off.
 - the customer confirmation email (needs a Netlify Function with Postmark or Resend)
 - Google Search Console: add the domain and submit `https://www.spectrumsafetyglass.com/sitemap.xml`
 - `info@spectrumsafetyglass.com` (shown on the site): confirm that Namecheap forwards it to a real inbox, and send a test email
@@ -171,6 +171,7 @@ Since phase 3 (21 Dec 2026) the home page is the client's prototype, `spectrum-h
 
 | Date | Commit(s) | What changed |
 |---|---|---|
+| 22 Dec 2026 | none yet (staging) | **Form emails.** All forms go to one Netlify notification (the user sets it up). Each form now posts a `subject` ("New quotation request from ..."), and the upload limit is 7 MB because Netlify takes 8 MB per request. Checked every form on 10 pages of the built site with the requests intercepted. |
 | 22 Dec 2026 | none yet (staging) | **Photo of a glass building behind the hero.** The client asked for a full-screen building photo, as on a competitor's site, and for the glass panes to go. AI-generated curved glass tower at dusk (gemini-3-pro-image) in the site's greens, a wide and a tall cut; the panes, their mouse movement and their CSS are deleted (in git history). |
 | 22 Dec 2026 | none yet (staging) | **Photos in the home page's glass range.** The client asked for photos instead of the 2D cross-section icons. Four lines show their existing family photo at 200 × 133 px (96 × 64 on phones); switchable glass has a new AI-generated one, `fam-switchable.webp` (gemini-3-pro-image, user's request, until the client sends a real photo). |
 | 22 Dec 2026 | `1858c87` (staging) | **No more freeze while the 3D scenes load.** On a first visit each big scene stopped the page for up to 1.5 s while the graphics card prepared its programs. `runStage` (`stage3d.ts`) is now async: it prepares them in the background (`compileAsync`, twice for scenes with frosted glass) and gives the page a turn between lighting and model; `useStage` handles leaving the page or pressing a step meanwhile. The shopfront's lamps are no longer inside the hidden shop group: **dim lights, never hide them**, or every program is prepared again. Longest pause on a first visit, headless Edge at 1440 px: shopfront 766 to about 200 ms, dressing room 1,280 to about 190 ms, laminated glass 1,522 to about 310 ms, double glazing 1,491 to about 320 ms. All scenes, steps, reduced motion, no WebGL, leaving and returning rechecked. |

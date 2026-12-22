@@ -52,10 +52,15 @@ Why Decap: it is free and open source, and it is widely used with Netlify. Conte
 
 The forms are quote, trade (dealer and fabricator), visit, sample and download. All are Netlify Forms, with a honeypot field for spam protection. Netlify stores every entry, and you can export entries as CSV for an ERP or CRM. Every entry carries the page it was sent from, the first landing page, any `utm_` campaign tags and the referrer.
 
-After deploying, in Netlify under *Forms → Form notifications*:
-- send `quote`, `visit`, `sample` and `download` to the sales email
-- send `trade` to the trade sales contact
-- add a Slack or webhook notification if WhatsApp alerts to sales are wanted. That needs a WhatsApp Business API provider, which is not part of this build.
+**Email setup in Netlify (once):**
+1. Open the project, then **Forms**, and select **Enable form detection**. Until this is on, Netlify refuses every form (404) and visitors see "did not go through".
+2. Deploy again. Detection only applies to deploys made after it is switched on, separately for staging and for the live site.
+3. Under **Forms → Submission notifications**, add an email notification to `info@spectrumsafetyglass.com` for **any form**. Leave the subject empty: the site sends its own ("New quotation request from ...").
+4. Netlify emails that address once. Open the message and select **Confirm**. Nothing is sent until then. If Netlify says the address must belong to a team member, invite it to the Netlify team first.
+
+**Test:** send each form (quote, visit, sample, trade) on the staging site with TEST as the name. Each one should show the thank-you message, appear under **Forms** in Netlify, and arrive by email. If it is in Netlify but not in the inbox, look in Netlify's spam submissions, the mailbox's spam folder and Namecheap's email forwarding. Delete the test entries afterwards.
+
+Replying to an email goes to the customer only if they gave an email address. The visit form has none, so call or WhatsApp them. A drawing arrives as a link, and the upload limit is 7 MB, because Netlify takes 8 MB per request.
 
 The visitor sees a thank-you message, the expected reply time (`replyTime` in settings) and a "Continue on WhatsApp" button. The brief also asks for a confirmation email to the customer. That needs an email service (for example a Netlify Function with Postmark or Resend), which is not set up yet.
 
