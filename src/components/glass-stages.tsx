@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { Stage3D, StartStage } from './stage3d'
 import { heat, PHASES, pressure } from '../lib/autoclave'
 import { Link } from '../lib/router'
@@ -13,20 +13,6 @@ export const Arrow = () => (
     <path d="M1 1v6h9M7 4l3 3-3 3" />
   </svg>
 )
-
-/**
- * The prototype's `live` observer: .live while at least a quarter of the element is on screen, and the stage's loops
- * (scoped to .live in home.css) run only then. Set on the DOM directly, beside useReveal's .in, never through className.
- */
-export function useLive(ref: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => el.classList.toggle('live', e.isIntersecting), { threshold: 0.25 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [ref])
-}
 
 type Step = { kicker?: string; name: string; text: string }
 
@@ -55,13 +41,18 @@ export function useStage(load: () => Promise<{ start: StartStage }>, onFrame?: (
       try {
         const { start } = await load()
         if (gone || !canvas.current || !tags.current) return
-        scene.current = start(canvas.current, tags.current, {
+        const from = at.current
+        const s = await start(canvas.current, tags.current, {
           step: setI,
           frame(n, u) {
-            band.current!.style.setProperty('--p', u.toFixed(4))
-            frame.current?.(band.current!, n, u)
+            if (!band.current) return // the page was left while the scene was loading
+            band.current.style.setProperty('--p', u.toFixed(4))
+            frame.current?.(band.current, n, u)
           },
-        }, at.current)
+        }, from)
+        if (gone) return s.dispose()
+        scene.current = s
+        if (at.current !== from) s.go(at.current) // a step was pressed meanwhile
         setReady(true)
       } catch {
         // no WebGL, or the file didn't load: the still stays

@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { Link } from '../lib/router'
 import { phoneHref, settings } from '../lib/content'
 import { playMotion, reducedMotion } from '../lib/motion'
 import { EnquiryForm, appointmentFields } from '../components/forms'
-import { INT_ART, MX_DRAW } from './home-art'
-import { Arrow, DoubleGlazing, Laminated, StageView, useLive, useStage } from '../components/glass-stages'
+import { Arrow, DoubleGlazing, Laminated, StageView, useStage } from '../components/glass-stages'
 
 // The home page from the client prototype (spectrum-homepage-prototype-standalone.html), band by band.
 // Styles: home.css, scoped under .home. The intro runs before React (index.html, public/intro.js).
@@ -375,19 +374,47 @@ const Steps = ({ on, steps, className = '' }: { on: ReturnType<typeof useStage>;
   </ol>
 )
 
-/** One interior system. Each card is live on its own (the prototype's .mx-int-card), so only those on screen move. */
-function IntCard({ art, name, text }: { art: string; name: string; text: string }) {
-  const ref = useRef<HTMLElement>(null)
-  useLive(ref)
-  return (
-    <article ref={ref} className="mx-int-card rv">
-      <div className="mx-stage sq">
-        <svg viewBox="0 0 320 300" aria-hidden="true" dangerouslySetInnerHTML={{ __html: art }} />
-      </div>
-      <h4>{name}</h4>
-      <p>{text}</p>
-    </article>
-  )
+/** A small 3D model (matrix-models.ts) over its still. */
+const Model = ({ still, h = 720 }: { still: string; h?: number }) => (
+  <span className="mx-model" aria-hidden="true">
+    <img src={`/images/${still}.webp`} alt="" width={720} height={h} loading="lazy" decoding="async" />
+    <canvas />
+  </span>
+)
+
+/**
+ * The small 3D models of the range cards and the interior systems (matrix-models.ts). They load near the screen; until then, without WebGL, and while
+ * reduced motion is asked for, each card shows a still.
+ */
+function useModels(band: RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    const el = band.current!
+    let stop: (() => void) | undefined
+    let gone = false
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting || reducedMotion()) return
+      io.disconnect()
+      try {
+        const { start } = await import('../components/matrix-models')
+        if (gone) return
+        stop = start([...el.querySelectorAll<HTMLCanvasElement>('.mx-model canvas')])
+      } catch {
+        // no WebGL, or the file didn't load: the stills stay
+      }
+    }, { rootMargin: '700px' })
+    const watch = () => {
+      io.unobserve(el)
+      io.observe(el)
+    }
+    watch()
+    addEventListener('motion-ok', watch)
+    return () => {
+      gone = true
+      io.disconnect()
+      removeEventListener('motion-ok', watch)
+      stop?.()
+    }
+  }, [band])
 }
 
 /**
@@ -396,12 +423,12 @@ function IntCard({ art, name, text }: { art: string; name: string; text: string 
  * system. The shopfront and the dressing room are our own 3D scenes, driven by their step buttons.
  */
 function Matrix() {
-  const grid = useRef<HTMLDivElement>(null)
+  const band = useRef<HTMLElement>(null)
   const shop = useStage(loadShop)
   const room = useStage(loadRoom)
-  useLive(grid)
+  useModels(band)
   return (
-    <section className="band mx" id="aluminium" aria-labelledby="mx-title">
+    <section ref={band} className="band mx" id="aluminium" aria-labelledby="mx-title">
       <div className="container">
         <div className="mx-lockup rv">
           {/* the client's silver and orange logo for dark grounds, in place of the prototype's drawn lockup */}
@@ -417,10 +444,10 @@ function Matrix() {
             </Link>
           </div>
         </div>
-        <div ref={grid} className="mx-grid">
+        <div className="mx-grid">
           {MX_RANGES.map((m, i) => (
             <Link key={m.name} to={m.to} className="mx-card rv" style={{ '--d': `${i * 120}ms` } as CSSProperties}>
-              <svg className="mx-draw" viewBox="0 0 240 280" aria-hidden="true" dangerouslySetInnerHTML={{ __html: MX_DRAW[i] }} />
+              <Model still={`range-${m.name.toLowerCase()}`} />
               <h3>
                 {m.name} <Go />
               </h3>
@@ -470,8 +497,12 @@ function Matrix() {
             <span>Six systems</span>
           </div>
           <div className="mx-int-grid">
-            {INTERIORS.map(([name, text], i) => (
-              <IntCard key={name} art={INT_ART[i]} name={name} text={text} />
+            {INTERIORS.map(([name, text]) => (
+              <article key={name} className="mx-int-card rv">
+                <Model still={`interior-${name.toLowerCase().replaceAll(' ', '-')}`} h={675} />
+                <h4>{name}</h4>
+                <p>{text}</p>
+              </article>
             ))}
           </div>
 

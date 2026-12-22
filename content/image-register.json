@@ -369,6 +369,106 @@
       "url": "",
       "generated": false,
       "note": "A still of src/components/dressing-room.ts (step 4, 9.4 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/range-doors.webp",
+      "subject": "3D model of a sliding glass door in an aluminium frame, shown on the Matrix Aluminium card until its animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (3.5 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/range-windows.webp",
+      "subject": "3D model of an aluminium window with one sash open, shown on the Matrix Aluminium card until its animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (3.5 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/range-facades.webp",
+      "subject": "3D model of a glass and aluminium facade with one vent open, shown on the Matrix Aluminium card until its animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (3.5 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/range-interiors.webp",
+      "subject": "3D model of three glass interior panels, the middle one slid open, shown on the Matrix Aluminium card until its animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (3.5 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/interior-flush-doors.webp",
+      "subject": "3D model of a flush door open in a wall, shown on its interior systems card until the animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (2.6 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/interior-pivot-doors.webp",
+      "subject": "3D model of a glass pivot door half turned, shown on its interior systems card until the animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (2.6 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/interior-sliding-doors.webp",
+      "subject": "3D model of three linked sliding glass panels, shown on its interior systems card until the animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (2.6 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/interior-concealed-track-doors.webp",
+      "subject": "3D model of a slatted sliding door on a wall, shown on its interior systems card until the animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (1.9 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/interior-partitions-and-cabins.webp",
+      "subject": "3D model of a glazed office partition with a sliding door, shown on its interior systems card until the animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (2.6 s). Render it again if the scene changes."
+    },
+    {
+      "file": "/images/interior-shower-enclosures.webp",
+      "subject": "3D model of a glass shower enclosure with its door open, shown on its interior systems card until the animation starts",
+      "source": "Drawn for this site",
+      "author": "",
+      "licence": "No third-party licence (rendered from the site's own 3D model)",
+      "url": "",
+      "generated": false,
+      "note": "A still of src/components/matrix-models.ts (3.2 s). Render it again if the scene changes."
     }
   ]
 }

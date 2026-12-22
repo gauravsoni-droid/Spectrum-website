@@ -169,7 +169,7 @@ function shop(g: THREE.Group, m: Mats) {
   const lamps = ([[-1.6, 2.3, -1.5, 9], [0.4, 2.3, -1.7, 6], [2, 2.2, -1.3, 6], [-0.2, 2.1, 0.75, 3.2]] as const).map(([x, y, zz, k]) => {
     const l = new THREE.PointLight(0xffd9a3, 0, 8, 1.5)
     l.position.set(x, y, zz)
-    g.add(l)
+    g.parent!.add(l) // not in the shop, which is hidden at first: see compileAsync in stage3d.ts
     return { l, k }
   })
   const off = new THREE.Color(0x4b4a46)

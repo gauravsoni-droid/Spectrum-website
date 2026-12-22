@@ -3,7 +3,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { reducedMotion } from '../lib/motion'
 
-// What the site's 3D scenes share (laminating-line.ts, glazing-unit.ts, switch-room.ts, auto-door.ts, shopfront.ts, dressing-room.ts): small geometry helpers, the materials, the
+// What the site's 3D scenes share (laminating-line.ts, glazing-unit.ts, switch-room.ts, auto-door.ts, shopfront.ts, dressing-room.ts, matrix-models.ts): small geometry helpers, the materials, the
 // studio light, and runStage, which runs a list of stations: camera, labels, steps, dragging, pausing off screen.
 // Made with the /machine skill's method: real proportions, closed solids with painted section faces, metal and glass
 // lit by a studio environment. Materials and studio follow the skill's kit (MIT, (c) 2026 Air Supply Technologies Inc.).
@@ -126,6 +126,31 @@ export function studio(renderer: THREE.WebGLRenderer) {
   return map
 }
 
+/** The two lights every scene has: a warm key with shadows, over `reach` metres each way, and a cool rim. */
+export function suns(scene: THREE.Scene, map: number, reach: number) {
+  const key = new THREE.DirectionalLight(0xfff1df, 2.1)
+  key.castShadow = true
+  key.shadow.mapSize.setScalar(map)
+  key.shadow.radius = 5
+  key.shadow.bias = -0.0004
+  key.shadow.normalBias = 0.02
+  Object.assign(key.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 20 })
+  const rim = new THREE.DirectionalLight(0xbfe6d8, 1.1)
+  scene.add(key, key.target, rim, rim.target)
+  return { key, rim }
+}
+
+/** Frees what a scene holds on the graphics card, its environment apart. */
+export const release = (scene: THREE.Scene) => scene.traverse((o) => {
+  if (!(o instanceof THREE.Mesh || o instanceof THREE.Sprite)) return
+  o.geometry.dispose()
+  for (const mat of [o.material].flat() as THREE.Material[]) {
+    ;(mat as THREE.MeshPhysicalMaterial).map?.dispose()
+    ;(mat as THREE.MeshPhysicalMaterial).envMap?.dispose()
+    mat.dispose()
+  }
+})
+
 /** The flat drawing under each station: hairlines, a centre line and the step number. */
 export function floorDrawing(n: string, w: number, d: number, color = '#9cc9ba') {
   const c = document.createElement('canvas')
@@ -189,10 +214,10 @@ export type StageSpec = {
   story?: boolean
   build(scene: THREE.Scene, m: Mats, renderer: THREE.WebGLRenderer): Station[]
 }
-export type StartStage = (canvas: HTMLCanvasElement, tagLayer: HTMLElement, on: StageEvents, startAt?: number) => Stage3D
+export type StartStage = (canvas: HTMLCanvasElement, tagLayer: HTMLElement, on: StageEvents, startAt?: number) => Promise<Stage3D>
 
-/** Runs a scene of stations in `canvas`, with its labels in `tagLayer`. Throws if the browser has no WebGL. */
-export function runStage(spec: StageSpec, canvas: HTMLCanvasElement, tagLayer: HTMLElement, on: StageEvents, startAt = 0): Stage3D {
+/** Runs a scene of stations in `canvas`, with its labels in `tagLayer`. Rejects if the browser has no WebGL. */
+export async function runStage(spec: StageSpec, canvas: HTMLCanvasElement, tagLayer: HTMLElement, on: StageEvents, startAt = 0): Promise<Stage3D> {
   const phone = innerWidth < 700
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.toneMapping = THREE.NeutralToneMapping
@@ -205,23 +230,29 @@ export function runStage(spec: StageSpec, canvas: HTMLCanvasElement, tagLayer: H
   scene.environmentIntensity = 0.85
   const camera = new THREE.PerspectiveCamera(26, 1, 0.5, 60)
 
-  const key = new THREE.DirectionalLight(0xfff1df, 2.1)
-  key.castShadow = true
-  key.shadow.mapSize.setScalar(phone ? 1024 : 2048)
-  key.shadow.radius = 5
-  key.shadow.bias = -0.0004
-  key.shadow.normalBias = 0.02
-  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 })
-  scene.add(key, key.target)
-  const rim = new THREE.DirectionalLight(0xbfe6d8, 1.1)
-  scene.add(rim, rim.target)
+  const { key, rim } = suns(scene, phone ? 1024 : 2048, 5)
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(70, 30).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ color: 0x07110f, opacity: spec.shadow ?? 0.55 }))
   ground.position.set(10, spec.floor ?? 0, 0)
   ground.receiveShadow = true
   scene.add(ground)
 
+  await new Promise((go) => setTimeout(go)) // the page gets a turn between the two long jobs, the studio and the scene
   const m = materials()
   const stations = spec.build(scene, m, renderer)
+  // The graphics card prepares its programs in the background; drawing straight away would freeze the page for a second
+  // or more. Programs depend on the number of lights, so a scene must dim its lights, never hide them.
+  let frosted = false
+  scene.traverse((o) => (frosted ||= o instanceof THREE.Mesh && [o.material].flat().some((x) => x.transmission > 0)))
+  if (frosted) {
+    // what is seen through frosted glass is first drawn into a picture of its own, with programs of its own
+    const picture = new THREE.WebGLRenderTarget(1, 1)
+    renderer.setRenderTarget(picture)
+    const done = renderer.compileAsync(scene, camera)
+    renderer.setRenderTarget(null)
+    await done
+    picture.dispose()
+  }
+  await renderer.compileAsync(scene, camera)
 
   let width = 1
   let height = 1
@@ -413,15 +444,7 @@ export function runStage(spec: StageSpec, canvas: HTMLCanvasElement, tagLayer: H
       canvas.removeEventListener('pointerup', up)
       canvas.removeEventListener('pointercancel', up)
       tagLayer.replaceChildren()
-      scene.traverse((o) => {
-        if (!(o instanceof THREE.Mesh || o instanceof THREE.Sprite)) return
-        o.geometry.dispose()
-        for (const mat of [o.material].flat() as THREE.Material[]) {
-          ;(mat as THREE.MeshPhysicalMaterial).map?.dispose()
-          ;(mat as THREE.MeshPhysicalMaterial).envMap?.dispose()
-          mat.dispose()
-        }
-      })
+      release(scene)
       scene.environment?.dispose()
       renderer.dispose()
     },
