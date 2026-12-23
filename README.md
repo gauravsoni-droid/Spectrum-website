@@ -55,7 +55,7 @@ The forms are quote, trade (dealer and fabricator), visit, sample and download. 
 **Email setup in Netlify (once):**
 1. Open the project, then **Forms**, and select **Enable form detection**. Until this is on, Netlify refuses every form (404) and visitors see "did not go through".
 2. Deploy again. Detection only applies to deploys made after it is switched on, separately for staging and for the live site.
-3. Under **Forms → Submission notifications**, add an email notification to `info@spectrumsafetyglass.com` for **any form**. Leave the subject empty: the site sends its own ("New quotation request from ...").
+3. Under **Forms → Submission notifications**, add an email notification to `info@neobharatindustries.com` for **any form**. Leave the subject empty: the site sends its own ("New quotation request from ...").
 4. Netlify emails that address once. Open the message and select **Confirm**. Nothing is sent until then. If Netlify says the address must belong to a team member, invite it to the Netlify team first.
 
 **Test:** send each form (quote, visit, sample, trade) on the staging site with TEST as the name. Each one should show the thank-you message, appear under **Forms** in Netlify, and arrive by email. If it is in Netlify but not in the inbox, look in Netlify's spam submissions, the mailbox's spam folder and Namecheap's email forwarding. Delete the test entries afterwards.

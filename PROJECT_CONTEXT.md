@@ -158,10 +158,10 @@ Since phase 3 (21 Dec 2026) the home page is the client's prototype, `spectrum-h
 
 **Post-deploy setup** (`README.md`)
 - the Decap GitHub OAuth app
-- **Netlify form detection and email notifications (22 Dec 2026: detection was off on staging, and the live HTML shows the same, so no form was being accepted).** The user has to switch it on, redeploy and add `info@spectrumsafetyglass.com`; steps and test in `README.md`, Forms and leads. To check without saving an entry: POST `form-name=visit` with `bot-field` filled to the site's `/`; 404 means it is still off.
+- **Netlify form emails (22 Dec 2026):** detection is on and staging (`01d2fd9`) accepts all five forms. The email notification has to be changed in Netlify from `info@spectrumsafetyglass.com` to `info@neobharatindustries.com`, and the client then has to select Confirm in Netlify's email. **The live site still refuses every form (404) until `main` is deployed again.** Setup and test steps are in `README.md`, Forms and leads. To check without saving an entry: POST `form-name=visit` with `bot-field` filled to the site's `/`; 404 means it is still off.
 - the customer confirmation email (needs a Netlify Function with Postmark or Resend)
 - Google Search Console: add the domain and submit `https://www.spectrumsafetyglass.com/sitemap.xml`
-- `info@spectrumsafetyglass.com` (shown on the site): confirm that Namecheap forwards it to a real inbox, and send a test email
+- **Enquiry email since 22 Dec 2026: `info@neobharatindustries.com`** (client's change; Google mail). It is shown on the site from `content/settings.json`, and the Netlify notification must go to the same address. The client's message spelled the domain "industeies", which doesn't exist; the spelling used here exists and has mail, but the client should confirm it.
 
 **Netlify account transfer** (asked about on 17 Dec 2026; not confirmed as done)
 - The user may move the project to another Netlify account: Project configuration → General → Project information → Transfer project. You must be Owner of the current team and Owner or Developer of the new one; otherwise Netlify support does it.
@@ -171,6 +171,7 @@ Since phase 3 (21 Dec 2026) the home page is the client's prototype, `spectrum-h
 
 | Date | Commit(s) | What changed |
 |---|---|---|
+| 22 Dec 2026 | none | **Glass range: animated 3D tried, photos kept.** Five 3D models were built for the glass range and taken out again the same day: the client had asked by mistake and wants photos. The work is only on this computer, in `git stash` ("glass range as animated 3D models"). |
 | 22 Dec 2026 | none yet (staging) | **Form emails.** All forms go to one Netlify notification (the user sets it up). Each form now posts a `subject` ("New quotation request from ..."), and the upload limit is 7 MB because Netlify takes 8 MB per request. Checked every form on 10 pages of the built site with the requests intercepted. |
 | 22 Dec 2026 | none yet (staging) | **Photo of a glass building behind the hero.** The client asked for a full-screen building photo, as on a competitor's site, and for the glass panes to go. AI-generated curved glass tower at dusk (gemini-3-pro-image) in the site's greens, a wide and a tall cut; the panes, their mouse movement and their CSS are deleted (in git history). |
 | 22 Dec 2026 | none yet (staging) | **Photos in the home page's glass range.** The client asked for photos instead of the 2D cross-section icons. Four lines show their existing family photo at 200 × 133 px (96 × 64 on phones); switchable glass has a new AI-generated one, `fam-switchable.webp` (gemini-3-pro-image, user's request, until the client sends a real photo). |
