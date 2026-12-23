@@ -88,7 +88,9 @@ export type AluminiumSystem = Listed & {
   summary: string
   image: string
   alt: string
-  drawing?: 'sliding' | 'casement' | 'door' | 'facade'
+  drawing: 'sliding' | 'casement' | 'door' | 'facade'
+  /** Heading over openingTypes where "Opening types" doesn't fit; these systems also go into the quote form by name */
+  typesTitle?: string
   openingTypes: { name: string; text: string }[]
   series: { name: string; items: string[] }[]
   glass: string[]

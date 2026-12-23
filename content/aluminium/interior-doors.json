@@ -2,11 +2,42 @@
   "slug": "interior-doors",
   "name": "Interior doors and partitions",
   "summary": "Flush, pivot, sliding and concealed-track doors, glazed partitions and shower enclosures, in slim aluminium systems with our own glass.",
-  "image": "/images/p-glass-partitions.webp",
-  "alt": "A glass office partition with a glass door around a meeting room",
-  "openingTypes": [],
+  "image": "/images/alu-interior-doors.webp",
+  "alt": "Black aluminium-framed sliding glass doors between a living room and a study",
+  "drawing": "door",
+  "typesTitle": "Six systems",
+  "openingTypes": [
+    {
+      "name": "Flush doors",
+      "text": "Door and wall in one plane, with the aluminium frame hidden. Wood or glass leaf."
+    },
+    {
+      "name": "Pivot doors",
+      "text": "Tall glass doors that turn on a floor pivot, with no side hinges."
+    },
+    {
+      "name": "Sliding doors",
+      "text": "Slim linked panels that follow each other and stack to one side."
+    },
+    {
+      "name": "Concealed-track doors",
+      "text": "A sliding door with no track in sight. It glides across the wall."
+    },
+    {
+      "name": "Partitions and cabins",
+      "text": "Glazed office walls with sliding or hinged doors, clear or with a frosted band."
+    },
+    {
+      "name": "Shower enclosures",
+      "text": "Toughened glass enclosures, made to measure, with matching hardware."
+    }
+  ],
   "series": [],
-  "glass": ["toughened-glass", "frosted-sandblasted-glass", "switchable-glass"],
+  "glass": [
+    "toughened-glass",
+    "frosted-sandblasted-glass",
+    "switchable-glass"
+  ],
   "finishes": [],
   "sizes": "",
   "order": 5

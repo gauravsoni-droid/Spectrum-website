@@ -4,7 +4,6 @@ import { Img, MatrixMark, PageIntro, PhoneIcon, WhatsAppIcon } from '../componen
 import { EnquiryForm, appointmentFields } from '../components/forms'
 import { QuoteSection } from '../components/quote-section'
 import { FrameDrawing } from '../components/frame-drawing'
-import { ALUMINIUM_BANDS } from '../components/product-bands'
 import '../styles/sections.css'
 
 /** TOSTEM-style routes: a quotation, a quick question, or an appointment. */
@@ -105,40 +104,33 @@ export function AluminiumIndex() {
 export function AluminiumPage({ system }: { system: AluminiumSystem }) {
   const pageName = `${settings.matrixName} ${system.name.toLowerCase()}`
   const glass = system.glass.map(findProduct).filter((p) => p !== undefined)
-  const Band = ALUMINIUM_BANDS[system.slug]
   return (
     <>
       <PageIntro crumbs={[{ label: 'Aluminium systems', to: '/aluminium' }, { label: system.name }]} mark={<MatrixMark />} title={system.name} lead={system.summary} />
-      {Band ? (
-        <Band />
-      ) : (
-        <section className="pb-16 md:pb-24">
-          <div className="container">
-            <div className="wide-media">
-              <Img src={system.image} alt={system.alt} eager sizes="(min-width: 80rem) 1240px, 100vw" />
-            </div>
+      <section className="pb-16 md:pb-24">
+        <div className="container">
+          <div className="wide-media">
+            <Img src={system.image} alt={system.alt} eager sizes="(min-width: 80rem) 1240px, 100vw" />
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {system.openingTypes.length > 0 && (
-        <section className="section pt-0" aria-labelledby="types-title">
-          <div className="container split items-start">
-            <div className="grid gap-6 content-start">
-              <h2 id="types-title">Opening types</h2>
-              {system.drawing && <FrameDrawing kind={system.drawing} label={`Line drawing of an aluminium ${system.name.toLowerCase().replace(/s$/, '')} frame opening and closing`} />}
-            </div>
-            <ul className="stack-list" data-stagger>
-              {system.openingTypes.map((o) => (
-                <li key={o.name} data-reveal>
-                  <h3>{o.name}</h3>
-                  <p>{o.text}</p>
-                </li>
-              ))}
-            </ul>
+      <section className="section pt-0" aria-labelledby="types-title">
+        <div className="container split items-start">
+          <div className="grid gap-6 content-start">
+            <h2 id="types-title">{system.typesTitle || 'Opening types'}</h2>
+            <FrameDrawing kind={system.drawing} label={`${system.name}: line drawing of an aluminium frame opening and closing`} />
           </div>
-        </section>
-      )}
+          <ul className="stack-list" data-stagger>
+            {system.openingTypes.map((o) => (
+              <li key={o.name} data-reveal>
+                <h3>{o.name}</h3>
+                <p>{o.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {system.series.length > 0 && (
         <section className="section section--tint" aria-labelledby="series-title">
@@ -201,7 +193,7 @@ export function AluminiumPage({ system }: { system: AluminiumSystem }) {
         </div>
       </section>
 
-      <EnquiryRoutes pageName={pageName} product={Band && system.name} />
+      <EnquiryRoutes pageName={pageName} product={system.typesTitle && system.name} />
     </>
   )
 }

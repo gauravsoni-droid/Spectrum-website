@@ -251,7 +251,7 @@
 .home .mx-int-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);row-gap:clamp(2rem,4vw,3rem)}
 .home .mx-int-card{display:grid;gap:.8rem;align-content:start;min-width:0}
 .home .mx-int-card .mx-model{aspect-ratio:16/15;margin:0;background:var(--mx-panel);border:1px solid var(--mx-rule)}
-.home .mx-int-card :is(h3,h4){margin:.5rem 0 0;font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.84rem;line-height:1.4;color:var(--mx-metal)}
+.home .mx-int-card h4{margin:.5rem 0 0;font-family:var(--f-matrix);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.84rem;line-height:1.4;color:var(--mx-metal)}
 .home .mx-int-card p{color:var(--mx-metal-2);font-size:.95rem}
 .home .mx-more{margin-top:clamp(1.75rem,3.5vw,2.75rem)}
 .home .mx-sub{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;border-top:1px solid var(--mx-rule);padding-top:1.1rem;margin:clamp(2.75rem,5.5vw,4.25rem) 0 1.6rem}

@@ -1,33 +1,30 @@
-import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
+import { useLayoutEffect, type RefObject } from 'react'
 import { Link } from '../lib/router'
 import { reducedMotion } from '../lib/motion'
 import { Arrow, StageView, useStage } from './glass-stages'
 
-// The home page's switchable glass, automatic door, interior system and dressing room blocks, shared with those
-// products' own pages. `page` marks the product's page: its button goes to that page's quote form, and the link to the
-// page itself is left out. Styles: home.css, scoped under .home, so an inner page wraps them in a .home element.
+// The home page's switchable glass, automatic door, interior system and dressing room blocks (home.tsx). Only the home
+// page shows them: the products' own pages have a photo, like every other product. Styles: home.css, scoped under .home.
 
 const loadSwitch = () => import('./switch-room')
 const loadDoor = () => import('./auto-door')
 const loadRoom = () => import('./dressing-room')
 
-/** The buttons under a feature: ask for a price and, on the home page, the product's page. */
-const Actions = ({ page, product, ask, to, more }: { page?: boolean; product: string; ask: string; to: string; more: string }) => (
+/** The buttons under a feature: ask for a price, or see the product's page. */
+const Actions = ({ product, ask, to, more }: { product: string; ask: string; to: string; more: string }) => (
   <div className="cta-row rv">
-    <Link to={page ? '#quote' : `/quote?product=${encodeURIComponent(product)}`} className="btn ghost">
+    <Link to={`/quote?product=${encodeURIComponent(product)}`} className="btn ghost">
       <Arrow />
       {ask}
     </Link>
-    {!page && (
-      <Link to={to} className="btn ghost">
-        {more}
-      </Link>
-    )}
+    <Link to={to} className="btn ghost">
+      {more}
+    </Link>
   </div>
 )
 
 /** The scene's two steps are the switch's two states: it changes by itself until someone touches the switch or the picture, then stays as chosen. */
-export function Switchable({ page }: { page?: boolean }) {
+export function Switchable() {
   const glass = useStage(loadSwitch)
   const on = glass.i === 0
   const flip = () => glass.pick(on ? 1 : 0)
@@ -55,13 +52,13 @@ export function Switchable({ page }: { page?: boolean }) {
           <li>Clinics</li>
           <li>Bathrooms</li>
         </ul>
-        <Actions page={page} product="Switchable glass" ask="Ask about switchable glass" to="/glass/laminated/switchable-glass" more="See switchable glass" />
+        <Actions product="Switchable glass" ask="Ask about switchable glass" to="/glass/laminated/switchable-glass" more="See switchable glass" />
       </div>
     </article>
   )
 }
 
-export function AutoDoors({ page }: { page?: boolean }) {
+export function AutoDoors() {
   const door = useStage(loadDoor)
   return (
     <article ref={door.band} className="feature flip" id="autodoors">
@@ -82,7 +79,7 @@ export function AutoDoors({ page }: { page?: boolean }) {
           <li>Hospitals</li>
           <li>Hotels</li>
         </ul>
-        <Actions page={page} product="Automatic sliding doors" ask="Ask about automatic doors" to="/aluminium/automatic-sliding-doors" more="See automatic doors" />
+        <Actions product="Automatic sliding doors" ask="Ask about automatic doors" to="/aluminium/automatic-sliding-doors" more="See automatic doors" />
       </div>
     </article>
   )
@@ -112,9 +109,9 @@ export const Model = ({ still, alt, h = 720 }: { still: string; alt: string; h?:
 
 /**
  * The small 3D models of the range cards and the interior systems (matrix-models.ts). They load near the screen; until then, without WebGL, and while
- * reduced motion is asked for, each card shows a still. `first` is the first card's place in MODELS.
+ * reduced motion is asked for, each card shows a still.
  */
-export function useModels(band: RefObject<HTMLElement | null>, first = 0) {
+export function useModels(band: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const el = band.current!
     let stop: (() => void) | undefined
@@ -125,7 +122,7 @@ export function useModels(band: RefObject<HTMLElement | null>, first = 0) {
       try {
         const { start } = await import('./matrix-models')
         if (gone) return
-        stop = start([...el.querySelectorAll<HTMLCanvasElement>('.mx-model canvas')], first)
+        stop = start([...el.querySelectorAll<HTMLCanvasElement>('.mx-model canvas')])
       } catch {
         // no WebGL, or the file didn't load: the stills stay
       }
@@ -142,7 +139,7 @@ export function useModels(band: RefObject<HTMLElement | null>, first = 0) {
       removeEventListener('motion-ok', watch)
       stop?.()
     }
-  }, [band, first])
+  }, [band])
 }
 
 const INTERIORS = [
@@ -155,12 +152,12 @@ const INTERIORS = [
 ]
 
 /** The six interior systems. Their models run from the band that holds them (useModels). */
-export const InteriorSystems = ({ heading: H = 'h4' }: { heading?: 'h3' | 'h4' }) => (
+export const InteriorSystems = () => (
   <div className="mx-int-grid">
     {INTERIORS.map(([name, text]) => (
       <article key={name} className="mx-int-card rv">
         <Model still={`interior-${name.toLowerCase().replaceAll(' ', '-')}`} alt={name} h={675} />
-        <H>{name}</H>
+        <h4>{name}</h4>
         <p>{text}</p>
       </article>
     ))}
@@ -194,53 +191,4 @@ export function DressingRoom() {
       </ul>
     </article>
   )
-}
-
-const FreshBand = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="home">
-    <section className="band fresh" aria-label={label}>
-      <div className="container">{children}</div>
-    </section>
-  </div>
-)
-
-/** A Matrix band on an inner page: a heading row in the graphite world, then the block. */
-function MatrixBand({ label, title, text, first, children }: { label: string; title: string; text?: string; first?: number; children: ReactNode }) {
-  const band = useRef<HTMLElement>(null)
-  useModels(band, first)
-  return (
-    <div className="home">
-      <section ref={band} className="band mx" aria-label={label}>
-        <div className="container">
-          <div className="mx-int-head">
-            <div>
-              <span className="label rv">{label}</span>
-              <h2>{title}</h2>
-            </div>
-            {text && <p className="lede rv">{text}</p>}
-          </div>
-          {children}
-        </div>
-      </section>
-    </div>
-  )
-}
-
-/** The aluminium pages that show one of these blocks in place of a photo and a line drawing, by slug. */
-export const ALUMINIUM_BANDS: Partial<Record<string, () => ReactNode>> = {
-  'automatic-sliding-doors': () => (
-    <FreshBand label="Automatic sliding doors">
-      <AutoDoors page />
-    </FreshBand>
-  ),
-  'interior-doors': () => (
-    <MatrixBand label="Interior solutions" title="Interiors, framed in aluminium." text="Slim aluminium systems with our own glass, for every room." first={4}>
-      <InteriorSystems heading="h3" />
-    </MatrixBand>
-  ),
-  'wardrobes-and-dressing-rooms': () => (
-    <MatrixBand label="Wardrobes and dressing rooms" title="One room, four systems.">
-      <DressingRoom />
-    </MatrixBand>
-  ),
 }

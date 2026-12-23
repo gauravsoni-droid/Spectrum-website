@@ -2,11 +2,33 @@
   "slug": "wardrobes-and-dressing-rooms",
   "name": "Wardrobes and dressing rooms",
   "summary": "Glass wardrobes, lit shelves, sliding fronts and dressing islands, in slim aluminium frames.",
-  "image": "/images/dressing-room.webp",
-  "alt": "3D model of a dressing room with glass wardrobes, lit shelves and an island with drawers",
-  "openingTypes": [],
+  "image": "/images/alu-wardrobes.webp",
+  "alt": "A dressing room with aluminium-framed glass wardrobes, lit shelves and an island with drawers",
+  "drawing": "sliding",
+  "typesTitle": "Four systems",
+  "openingTypes": [
+    {
+      "name": "Glass wardrobes",
+      "text": "Aluminium-framed glass shutters on soft-closing hinges, lit from inside."
+    },
+    {
+      "name": "LED shelves and columns",
+      "text": "Floor-to-ceiling columns carrying lit shelves and hanging rails."
+    },
+    {
+      "name": "Sliding wardrobes",
+      "text": "Sliding fronts in glass or panel, in slim aluminium frames."
+    },
+    {
+      "name": "Dressing islands",
+      "text": "Centre islands with drawers and a glass top."
+    }
+  ],
   "series": [],
-  "glass": ["toughened-glass", "frosted-sandblasted-glass"],
+  "glass": [
+    "toughened-glass",
+    "frosted-sandblasted-glass"
+  ],
   "finishes": [],
   "sizes": "",
   "order": 6
