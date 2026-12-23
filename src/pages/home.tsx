@@ -46,9 +46,9 @@ function Hero() {
       </picture>
       <div className="container hero-grid">
         <div className="hero-copy">
-          <span className="label rv">Leader in one stop glass and aluminium</span>
+          <span className="label rv">Glass specialists, Assam</span>
           <h1 id="hero-title">Safety glass for those who build the Northeast.</h1>
-          <p className="lede rv">We make our own glass and our own aluminium profiles. So your doors, windows, facades and interiors come complete, from one company.</p>
+          <p className="lede rv">We make our own glass and our own aluminium. One-stop solution for all your needs: doors, windows, facades and interiors.</p>
           <div className="cta-row rv">
             <a className="btn light" href="#glass">
               <Arrow />

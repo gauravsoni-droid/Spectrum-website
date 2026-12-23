@@ -291,8 +291,7 @@
   .home .hero-grid { align-items: end; }
   .home .hero-photo::after { background: linear-gradient(rgb(33 35 37 / 0.55), transparent 9rem), linear-gradient(transparent 25%, rgb(33 35 37 / 0.62) 60%, rgb(33 35 37 / 0.9)); }
   .home .hero-photo img { object-position: 50% 0; }
-  .home .hero .label { align-items: flex-start; color: var(--color-on-night); }
-  .home .hero .label::before { margin-top: calc((1lh - 5px) / 2); } /* the label wraps here: keep the square on its first line */
+  .home .hero .label { color: var(--color-on-night); }
   .home .hero-copy { padding-bottom: 8rem; }
   .home .houses { grid-template-columns: 1fr; }
   .home .facts { grid-template-columns: minmax(0, 1fr); }
