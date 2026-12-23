@@ -23,7 +23,7 @@ export default function Contact() {
     const next: Record<string, string> = {}
     if (!String(data.get('name') ?? '').trim()) next.name = 'Please tell us your name.'
     const phone = String(data.get('phone') ?? '').replace(/[\s-]/g, '')
-    if (!/^\+?\d{10,13}$/.test(phone)) next.phone = 'Enter a phone number with 10 digits, for example 93650 31524.'
+    if (!/^\+?\d{10,13}$/.test(phone)) next.phone = 'Enter a phone number with 10 digits, for example 91816 21973.'
     const email = String(data.get('email') ?? '').trim()
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = 'That email looks incomplete. Write it as name@example.com.'
     setErrors(next)

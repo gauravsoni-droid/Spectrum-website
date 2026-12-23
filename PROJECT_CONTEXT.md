@@ -171,6 +171,7 @@ Since phase 3 (21 Dec 2026) the home page is the client's prototype, `spectrum-h
 
 | Date | Commit(s) | What changed |
 |---|---|---|
+| 23 Dec 2026 | none yet (staging) | **New phone and WhatsApp number: +91 91816 21973** (was a different number until this date). Changed in `content/settings.json` (`phone` and `whatsapp`, which feed every page, call link, WhatsApp link and the JSON-LD), the CMS hint, the prototype and the `.hallmark` backup. Full build passed; the old number is nowhere in the output. WhatsApp must be active on the new number. |
 | 23 Dec 2026 | none yet (staging) | **Hero text.** The line under the headline is now "We make our own glass and our own aluminium. One-stop solution for all your needs: doors, windows, facades and interiors." (client wording, list kept from the old text). A new label, "Leader in one stop glass and aluminium", was tried and changed back to "Glass specialists, Assam". |
 | 22 Dec 2026 | none | **Glass range: animated 3D tried, photos kept.** Five 3D models were built for the glass range and taken out again the same day: the client had asked by mistake and wants photos. The work is only on this computer, in `git stash` ("glass range as animated 3D models"). |
 | 22 Dec 2026 | none yet (staging) | **Form emails.** All forms go to one Netlify notification (the user sets it up). Each form now posts a `subject` ("New quotation request from ..."), and the upload limit is 7 MB because Netlify takes 8 MB per request. Checked every form on 10 pages of the built site with the requests intercepted. |

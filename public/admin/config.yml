@@ -26,7 +26,7 @@ collections:
           - { name: owner, label: Owning company, widget: string }
           - { name: siteUrl, label: Website address, widget: string }
           - { name: phone, label: Phone (as shown), widget: string }
-          - { name: whatsapp, label: "WhatsApp number (digits with country code, e.g. 919365031524)", widget: string }
+          - { name: whatsapp, label: "WhatsApp number (digits with country code, e.g. 919181621973)", widget: string }
           - { name: email, label: Sales email, widget: string }
           - { name: replyTime, label: "Expected reply time, shown after an enquiry (e.g. within one working day)", widget: string, required: false }
           - { name: gaId, label: "Google Analytics ID (G-XXXXXXX)", widget: string, required: false }
