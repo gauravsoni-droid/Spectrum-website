@@ -2,26 +2,36 @@ import { imageRegister, settings } from '../lib/content'
 import { PageIntro } from '../components/ui'
 import '../styles/pages.css'
 
-// Basic placeholder text. It must be reviewed and replaced by a legal adviser before launch.
+// Generic wording with no company details in it, as the client asked (23 Dec 2026). Not reviewed by a lawyer.
 
 function Privacy() {
   return (
     <>
-      <h2>Who we are</h2>
-      <p>
-        This website is run by {settings.owner} for its brand {settings.brand}. You can contact us at <a href={`mailto:${settings.email}`}>{settings.email}</a> or on {settings.phone}.
-      </p>
-      <h2>What we collect</h2>
-      <p>When you send a quotation request, enquiry, visit booking or download request, we receive the details you enter: usually your name, phone number and, if you give them, your email, city, project details and any file you attach.</p>
-      <p>With each form we also record the page you sent it from, the page you first arrived on, and any campaign tags in the address, so we know how you found us.</p>
-      <h2>How forms are stored</h2>
-      <p>Our forms are processed and stored by our website host, Netlify, and copies are sent to our sales team by email. We use your details only to answer your enquiry, prepare quotations and follow up on your project.</p>
-      <h2>Analytics</h2>
-      <p>If analytics is switched on, we use Google Analytics to understand how visitors use the site, including form submissions, calls and WhatsApp taps. Google may set cookies for this.</p>
-      <h2>WhatsApp and phone links</h2>
-      <p>Our WhatsApp buttons open WhatsApp with a message naming the page you were on. Messages you send there are handled under WhatsApp’s own terms and privacy policy.</p>
+      <p>This policy explains what information we collect through this website, how we use it and the choices you have. By using this website you agree to this policy.</p>
+      <h2>Information we collect</h2>
+      <p>We collect the information you choose to give us, for example when you fill in a form or contact us. This may include your name, phone number, email address, location, the details of your enquiry and any files you attach.</p>
+      <p>We may also collect basic technical information, such as the pages you visit and how you reached this website.</p>
+      <h2>How we use your information</h2>
+      <p>We use your information to:</p>
+      <ul>
+        <li>reply to your enquiries and requests</li>
+        <li>prepare quotations and provide our products and services</li>
+        <li>arrange appointments and visits</li>
+        <li>improve this website and our services</li>
+        <li>meet our legal obligations</li>
+      </ul>
+      <h2>Sharing your information</h2>
+      <p>We do not sell your personal information. We may share it with service providers who help us run this website and our business, or where the law requires it.</p>
+      <h2>Cookies</h2>
+      <p>This website may use cookies and similar technologies to work properly and to help us understand how it is used. You can block or delete cookies in your browser settings.</p>
+      <h2>Links to other services</h2>
+      <p>This website may link to other websites and services. They have their own privacy policies, and we are not responsible for how they handle your information.</p>
+      <h2>Security and storage</h2>
+      <p>We take reasonable steps to protect your information, but no method of sending or storing data is completely secure. We keep your information only for as long as we need it for the purposes above or as the law requires.</p>
       <h2>Your choices</h2>
-      <p>You can ask us to see, correct or delete the details you have sent us by writing to {settings.email}.</p>
+      <p>You can ask us to show you, correct or delete the personal information you have given us. Please use the contact details on this website.</p>
+      <h2>Changes to this policy</h2>
+      <p>We may update this policy from time to time. The latest version will always be on this page.</p>
     </>
   )
 }
@@ -29,22 +39,25 @@ function Privacy() {
 function Terms() {
   return (
     <>
-      <h2>Using this website</h2>
-      <p>
-        This website is run by {settings.owner} for its brands {settings.brand} and {settings.matrixName}. By using it you agree to these terms.
-      </p>
-      <h2>Product information</h2>
-      <p>We describe our products as accurately as we can, but sizes, thicknesses, finishes and availability can change. A written quotation from our sales team is what confirms the specification and price of an order.</p>
+      <p>These terms apply to your use of this website. By using it you agree to them. If you do not agree, please do not use this website.</p>
+      <h2>Use of this website</h2>
+      <p>You may use this website for lawful purposes only. You must not misuse it, try to gain unauthorised access to it, or do anything that could damage it or stop others from using it.</p>
+      <h2>Information on this website</h2>
+      <p>The information here is for general guidance. We try to keep it accurate and up to date, but we do not guarantee that it is complete or free of errors. Products, specifications and availability may change without notice.</p>
       <h2>Images</h2>
-      <p>Some photographs show glass and aluminium in general use and are not projects by {settings.brand}. Sources are listed on the image credits page.</p>
+      <p>Images, drawings and animations are for illustration. The actual product may look different.</p>
       <h2>Quotations and orders</h2>
-      <p>Prices and delivery times given through this website or on WhatsApp are indications until confirmed in writing. Orders are governed by the terms in our quotation.</p>
-      <h2>Content</h2>
-      <p>The text, logos and drawings on this site belong to {settings.owner} or are used with permission. Please do not copy them without asking.</p>
+      <p>Nothing on this website is a binding offer. Prices, specifications and delivery times are confirmed only in a written quotation or agreement.</p>
+      <h2>Intellectual property</h2>
+      <p>The text, images, logos and other content on this website belong to us or are used with permission. You may not copy, change or publish them without written permission.</p>
+      <h2>Links to other websites</h2>
+      <p>This website may link to other websites. We do not control them and are not responsible for their content.</p>
+      <h2>Limitation of liability</h2>
+      <p>As far as the law allows, we are not liable for any loss or damage that results from using this website or relying on the information in it.</p>
+      <h2>Changes to these terms</h2>
+      <p>We may update these terms from time to time. The latest version will always be on this page.</p>
       <h2>Contact</h2>
-      <p>
-        Questions about these terms can be sent to <a href={`mailto:${settings.email}`}>{settings.email}</a>.
-      </p>
+      <p>If you have questions about these terms, please use the contact details on this website.</p>
     </>
   )
 }
@@ -57,9 +70,7 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
       <section className="section pt-0">
         <div className="container">
           <div className="prose">
-            <p className="notice">This is placeholder text for legal review. It will be replaced with the final wording before the site launches.</p>
             {kind === 'privacy' ? <Privacy /> : <Terms />}
-            <p className="small muted">Last updated: pending legal review.</p>
           </div>
         </div>
       </section>

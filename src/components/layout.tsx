@@ -183,7 +183,7 @@ export function Header({ title }: { title: string }) {
   )
 }
 
-/** WhatsApp, fixed to the bottom right beside the menu dock (an icon on phones, labelled on larger screens). */
+/** WhatsApp, fixed to the bottom left, clear of Netlify's badge in the bottom right (an icon on phones, labelled on larger screens). */
 export function ContactBar({ pageName }: { pageName: string }) {
   return (
     <a className="wa-float wa-pulse" href={whatsappHref(pageName)} target="_blank" rel="noopener" aria-label="WhatsApp us">

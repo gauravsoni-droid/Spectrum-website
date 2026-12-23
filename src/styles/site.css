@@ -305,7 +305,7 @@
   .js .wa-pulse { animation: wa-nudge 0.8s var(--ease-out) 5s 1; }
   @keyframes wa-nudge { 50% { transform: scale(1.06); } }
   /* WhatsApp beside the dock: an icon on phones, labelled from tablet up */
-  .wa-float { position: fixed; right: max(var(--gutter), env(safe-area-inset-right)); bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom)); z-index: 45; display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--u) * 0.8); min-width: calc(var(--u) * 5); height: calc(var(--u) * 5); padding: 0 calc(var(--u) * 1.2); background: rgb(33 35 37 / 0.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; font-family: var(--font-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: calc(var(--u) * 1.2); text-decoration: none; box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.5); transition: background-color 0.18s var(--ease-out); }
+  .wa-float { position: fixed; left: max(var(--gutter), env(safe-area-inset-left)); bottom: calc(var(--dock-gap) + env(safe-area-inset-bottom)); z-index: 45; display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--u) * 0.8); min-width: calc(var(--u) * 5); height: calc(var(--u) * 5); padding: 0 calc(var(--u) * 1.2); background: rgb(33 35 37 / 0.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; font-family: var(--font-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: calc(var(--u) * 1.2); text-decoration: none; box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.5); transition: background-color 0.18s var(--ease-out); }
   .wa-float:hover { background: #25d366; color: #0b1012; }
   .wa-float span { display: none; }
   @media (min-width: 48rem) { .wa-float span { display: inline; } .wa-float { padding: 0 calc(var(--u) * 1.8) 0 calc(var(--u) * 1.4); } }
@@ -415,7 +415,6 @@
   .prose ul, .prose ol { padding-left: 1.25em; }
   .prose li + li { margin-top: 0.4em; }
   .prose a { color: var(--color-accent); }
-  .notice { padding: 16px 20px; border: 1px solid var(--color-rule); background: var(--color-paper-2); border-radius: 0; }
 
   /* footer from the client prototype (.foot): three columns, the name set very large, a base row on a hairline.
      The bottom padding keeps the base row clear of the fixed dock and its "click here" tag. */
@@ -440,6 +439,12 @@
 /* a still page for people who ask for reduced motion, until they press Play animations (html.motion-ok, home page) */
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-ok), html:not(.motion-ok) *, html:not(.motion-ok) *::before, html:not(.motion-ok) *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+
+/* Netlify's free plan puts a "Powered by Netlify" badge (64px tall) in the bottom right corner of the live site. On
+   phones it would cover the menu button, so the dock, the menu and WhatsApp stand above it while it is there. */
+@media (max-width: 47.99rem) {
+  :root:has(#nl-badge-frame) { --dock-gap: 72px; }
 }
 
 /* closing quotation box after Fluid Glass's banner: a hairline frame */
