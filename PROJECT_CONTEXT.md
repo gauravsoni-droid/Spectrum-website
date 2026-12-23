@@ -171,6 +171,7 @@ Since phase 3 (21 Dec 2026) the home page is the client's prototype, `spectrum-h
 
 | Date | Commit(s) | What changed |
 |---|---|---|
+| 23 Dec 2026 | none yet (staging) | **Hero label.** "Glass specialists, Assam" is now "Leader in one stop glass and aluminium" (client wording; spelled "aluminium" as on the rest of the site). It wraps to two lines on phones, with its square on the first line. |
 | 22 Dec 2026 | none | **Glass range: animated 3D tried, photos kept.** Five 3D models were built for the glass range and taken out again the same day: the client had asked by mistake and wants photos. The work is only on this computer, in `git stash` ("glass range as animated 3D models"). |
 | 22 Dec 2026 | none yet (staging) | **Form emails.** All forms go to one Netlify notification (the user sets it up). Each form now posts a `subject` ("New quotation request from ..."), and the upload limit is 7 MB because Netlify takes 8 MB per request. Checked every form on 10 pages of the built site with the requests intercepted. |
 | 22 Dec 2026 | none yet (staging) | **Photo of a glass building behind the hero.** The client asked for a full-screen building photo, as on a competitor's site, and for the glass panes to go. AI-generated curved glass tower at dusk (gemini-3-pro-image) in the site's greens, a wide and a tall cut; the panes, their mouse movement and their CSS are deleted (in git history). |
