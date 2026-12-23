@@ -345,10 +345,10 @@ const MODELS = [
 ]
 
 /**
- * Runs the models in `cards`, in the order of MODELS. Each is built when its card comes near the screen, one at a time,
+ * Runs the models in `cards`, in the order of MODELS from number `first` (an inner page shows only some of them). Each is built when its card comes near the screen, one at a time,
  * so scrolling doesn't stop; its .mx-model then gets data-ready, which hides the still. Throws if the browser has no WebGL.
  */
-export function start(cards: HTMLCanvasElement[]) {
+export function start(cards: HTMLCanvasElement[], first = 0) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.toneMapping = THREE.NeutralToneMapping
   renderer.shadowMap.enabled = true
@@ -359,7 +359,7 @@ export function start(cards: HTMLCanvasElement[]) {
   const tan = Math.tan(THREE.MathUtils.degToRad(13))
   const shown = new Set<Element>()
 
-  const list = MODELS.map(({ make, long, open, size, late }, i) => {
+  const list = MODELS.slice(first, first + cards.length).map(({ make, long, open, size, late }, i) => {
     const canvas = cards[i]
     const out = canvas.getContext('2d')!
     const card = canvas.closest<HTMLElement>('a, article')!

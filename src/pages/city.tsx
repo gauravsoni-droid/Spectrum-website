@@ -7,7 +7,7 @@ import '../styles/pages.css'
 // One local sentence per city, written only from known facts: which plant serves it and why.
 // A city added in the content system without a line here simply gets the general text.
 const NOTES: Record<string, string> = {
-  guwahati: 'Our Pathsala plant is near Guwahati, so glass for the city is processed close by, including large toughened panels from the 2.8 x 5.0 m furnace there.',
+  guwahati: 'Our Pathsala plant is near Guwahati, so glass for the city is processed close by, including large toughened panels from the 2.8 × 5.0 m furnace there.',
   silchar: 'Our Sonai plant is near Silchar and serves the Barak Valley, so glass for Silchar is processed close to your site.',
   shillong: 'Shillong and the rest of Meghalaya are served from our Pathsala plant. In the cooler hill climate, double-glazed units help rooms hold their warmth.',
   aizawl: 'Aizawl and the rest of Mizoram are served from our Sonai plant in the Barak Valley.',
@@ -46,12 +46,12 @@ export function CityPage({ city }: { city: City }) {
 
       <section className="section section--tint">
         <div className="container split">
-          <h2 data-reveal>{plant ? `Supplied from our ${plant.name.toLowerCase()}` : `Supplied from Assam`}</h2>
+          <h2 data-reveal>{plant ? `Supplied from our ${plant.name}` : `Supplied from Assam`}</h2>
           <div className="grid gap-6" data-reveal>
             <p>{NOTES[city.slug] ?? `${city.name} is supplied from our plants in Assam.`}</p>
             {plant && (
               <p className="muted">
-                The {plant.name.toLowerCase()} at {plant.place} serves {plant.serves.join(', ')}. Processing in the Northeast means shorter lead times and lower freight than glass trucked in from outside the region.
+                The {plant.name} at {plant.place} serves {plant.serves.join(', ')}. Processing in the Northeast means shorter lead times and lower freight than glass trucked in from outside the region.
               </p>
             )}
             <p className="muted">Glass and aluminium come from the same group, so one supplier is responsible for the whole opening, from the glass to the frame.</p>

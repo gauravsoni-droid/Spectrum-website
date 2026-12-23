@@ -81,7 +81,7 @@ function Machinery() {
     <section className="pb-16 md:pb-24">
       <div className="container split items-start">
         <div className="grid gap-4 content-start">
-          <p className="figure text-[var(--color-accent)] text-5xl font-semibold tracking-tight">2.8 x 5.0 m</p>
+          <p className="figure text-[var(--color-accent)] text-5xl font-semibold tracking-tight">2.8 × 5.0 m</p>
           <p className="muted max-w-[36ch]">The bed of our toughening furnace at Pathsala, large enough for big facade panels.</p>
         </div>
         <ul className="stack-list" data-stagger>
@@ -109,22 +109,23 @@ function Certifications() {
     <section className="pb-16 md:pb-24">
       <div className="container split">
         <h2>Documents</h2>
-        {certifications.length ? (
-          <ul className="stack-list">
-            {certifications.map((c) => (
-              <li key={c.title}>
-                {c.file ? (
-                  <a className="link" href={c.file} target="_blank" rel="noopener">
-                    {c.title}
-                  </a>
-                ) : (
-                  <h3>{c.title}</h3>
-                )}
-                {c.note && <p>{c.note}</p>}
-              </li>
-            ))}
-          </ul>
-        ) : (
+        <div className="grid gap-10 content-start">
+          {certifications.length > 0 && (
+            <ul className="stack-list">
+              {certifications.map((c) => (
+                <li key={c.title}>
+                  {c.file ? (
+                    <a className="link" href={c.file} target="_blank" rel="noopener">
+                      {c.title}
+                    </a>
+                  ) : (
+                    <h3>{c.title}</h3>
+                  )}
+                  {c.note && <p>{c.note}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="grid gap-5">
             <p className="muted">Test reports and certificates are available on request. Tell us which product you need them for.</p>
             <div className="flex flex-wrap gap-3">
@@ -139,7 +140,7 @@ function Certifications() {
               </a>
             </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   )

@@ -9,7 +9,7 @@ export const AUDIENCES: Audience[] = [
     lead: 'Specification sheets, samples, and help choosing the right glass for each part of your design.',
     points: [
       'Glass and aluminium frames from one group, so one supplier answers for the whole opening.',
-      'Large toughened panels up to 2.8 x 5.0 m from our furnace at Pathsala.',
+      'Large toughened panels up to 2.8 × 5.0 m from our furnace at Pathsala.',
       'Toughened, laminated, insulating, decorative and processed glass, made to your drawings.',
     ],
   },
@@ -22,7 +22,7 @@ export const AUDIENCES: Audience[] = [
     points: [
       'Local processing at Sonai and Pathsala means shorter lead times and lower freight than glass trucked in from outside the region.',
       'Windows, doors, facades and the glass in them from one group, so one supplier is responsible for the whole opening.',
-      'Large facade panels toughened at Pathsala, up to 2.8 x 5.0 m.',
+      'Large facade panels toughened at Pathsala, up to 2.8 × 5.0 m.',
     ],
   },
   {

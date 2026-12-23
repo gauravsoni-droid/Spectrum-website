@@ -88,7 +88,7 @@ export type AluminiumSystem = Listed & {
   summary: string
   image: string
   alt: string
-  drawing: 'sliding' | 'casement' | 'door' | 'facade'
+  drawing?: 'sliding' | 'casement' | 'door' | 'facade'
   openingTypes: { name: string; text: string }[]
   series: { name: string; items: string[] }[]
   glass: string[]

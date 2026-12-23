@@ -64,6 +64,8 @@ export function Topbar({ clear }: { clear?: boolean }) {
 export function Header({ title }: { title: string }) {
   const path = usePath()
   const [open, setOpen] = useState(false)
+  // the "Click here" tag: until the menu is first opened, or for 10 seconds
+  const [hint, setHint] = useState(true)
   const burger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
   const refocus = useRef(false)
@@ -76,6 +78,11 @@ export function Header({ title }: { title: string }) {
   useEffect(() => setOpen(false), [path])
 
   useEffect(() => {
+    const t = setTimeout(() => setHint(false), 10000)
+    return () => clearTimeout(t)
+  }, [])
+
+  useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
     addEventListener('keydown', onKey)
@@ -84,6 +91,7 @@ export function Header({ title }: { title: string }) {
 
   useEffect(() => {
     if (!open) return
+    setHint(false)
     menu.current?.querySelector('a')?.focus()
     lenis?.stop()
     document.documentElement.classList.add('menu-open')
@@ -152,7 +160,7 @@ export function Header({ title }: { title: string }) {
         </div>
       </div>
 
-      <div className="dock" data-mode={open ? 'open' : 'closed'}>
+      <div className="dock" data-mode={open ? 'open' : 'closed'} data-hint={hint || undefined}>
         <span className="dock__bg" aria-hidden="true" />
         <Link to="/" className="dock__mark" aria-label={`${settings.brand}, home`} inert={open}>
           <img src="/brand/mark-on-dark.png" alt="" width={22} height={22} />

@@ -213,7 +213,8 @@ export function matchRoute(path: string): Route | null {
     if (!family) return null
     if (!c)
       return {
-        title: t(family.name),
+        // a product can share its family's name (Toughened glass); the two pages still need their own titles
+        title: t(products.some((p) => p.name === family.name) ? `${family.name} range` : family.name),
         description: cut(family.intro),
         ...glassMod,
         render: () => {

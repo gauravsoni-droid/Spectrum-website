@@ -49,7 +49,7 @@ export function AboutPage() {
             </li>
             <li data-reveal>
               <h3>Large facade panels</h3>
-              <p className="muted">A 2.8 x 5.0 m toughening furnace at Pathsala handles the large panels modern facades use.</p>
+              <p className="muted">A 2.8 × 5.0 m toughening furnace at Pathsala handles the large panels modern facades use.</p>
             </li>
             <li data-reveal>
               <h3>Processed close to your site</h3>

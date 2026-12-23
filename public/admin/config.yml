@@ -171,10 +171,11 @@ collections:
       - { name: summary, label: Summary, widget: text }
       - { name: image, label: Photo, widget: image }
       - { name: alt, label: Photo description, widget: string }
-      - { name: drawing, label: Drawing, widget: select, options: [sliding, casement, door, facade] }
+      - { name: drawing, label: Drawing, widget: select, options: [sliding, casement, door, facade], required: false }
       - name: openingTypes
         label: Opening types
         widget: list
+        required: false
         fields:
           - { name: name, label: Name, widget: string }
           - { name: text, label: Description, widget: text }

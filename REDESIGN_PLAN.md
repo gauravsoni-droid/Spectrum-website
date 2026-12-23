@@ -28,7 +28,7 @@ Working rules: the user commits (Claude never does); after each phase, build, ch
 | Matrix logo | On the graphite Matrix band: the client's **silver and orange** `Matrix-Aluminium-Metallic-Logo.png` (repo root). The light aluminium inner pages keep the black and orange logo. |
 | Footer | The **prototype's near-black footer on every page**, replacing the Fluid photo footer. It lists the corporate office (Beltola, Guwahati 781028), the Silchar outlet and the two plants. |
 | Releases | Everything stays on **`staging`**, one commit per phase, so each phase has a rollback point. Nothing is merged to `main` until the user decides. The user commits; Claude doesn't. |
-| New products | Switchable glass, automatic sliding doors and Matrix Interiors get **no inner pages yet**. Their "Ask about…" buttons open the quote form with the product filled in. The user will review this after seeing it. |
+| New products | Switchable glass, automatic sliding doors and Matrix Interiors got **no inner pages** at first; **they have their own pages since 23 Dec 2026** (client fix list, item 10). Their "Ask about…" buttons open the quote form with the product filled in. The user will review this after seeing it. |
 
 ## Defaults I chose (say if you want otherwise)
 

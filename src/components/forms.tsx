@@ -54,6 +54,9 @@ async function post(formName: string, form: HTMLFormElement, extra: Record<strin
 
 type Errors = Record<string, string>
 
+/** Today where the visitor is, as a date field writes it (the Swedish format is yyyy-mm-dd). */
+const today = () => new Date().toLocaleDateString('sv-SE')
+
 function check(form: HTMLFormElement, names: string[]): Errors {
   const errors: Errors = {}
   for (const n of names) {
@@ -63,9 +66,15 @@ function check(form: HTMLFormElement, names: string[]): Errors {
     if (el.required && !v) errors[n] = 'Please fill this in.'
     else if (n === 'phone' && v && !PHONE.test(v.replace(/[\s()-]/g, ''))) errors[n] = 'Enter a phone number with 10 digits, or with the country code.'
     else if (el.type === 'email' && v && !el.checkValidity()) errors[n] = 'Enter an email address like name@example.com.'
+    else if (el.type === 'date' && v && v < today()) errors[n] = 'Choose today or a later date.'
     else if (el.type === 'file' && el.files?.[0] && el.files[0].size > MAX_FILE) errors[n] = 'Files can be up to 7 MB.'
   }
   return errors
+}
+
+/** Set in the browser: the pages are built once, so a date written then would go stale. */
+const fromToday = (el: HTMLInputElement | null) => {
+  if (el) el.min = today()
 }
 
 function focusFirst(form: HTMLFormElement, errors: Errors) {
@@ -241,7 +250,7 @@ export function QuoteForm({ product, family, pageName = 'Quotation request' }: {
               )}
             </Field>
             <Field name="area" label="Approximate area or sizes" errors={errors}>
-              {(p) => <input {...p} placeholder="For example 40 sq m, or 12 panels of 1200 x 2400 mm" />}
+              {(p) => <input {...p} placeholder="For example 40 sq m, or 12 panels of 1200 × 2400 mm" />}
             </Field>
             <Field name="message" label="Message" errors={errors} className="span-2">
               {(p) => <textarea {...p} />}
@@ -351,7 +360,7 @@ export function EnquiryForm({
                   ))}
                 </select>
               ) : (
-                <input {...p} type={f.type ?? 'text'} autoComplete={f.autoComplete} inputMode={f.type === 'tel' ? 'tel' : undefined} />
+                <input {...p} ref={f.type === 'date' ? fromToday : undefined} type={f.type ?? 'text'} autoComplete={f.autoComplete} inputMode={f.type === 'tel' ? 'tel' : undefined} />
               )
             }
           </Field>

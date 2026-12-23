@@ -252,8 +252,8 @@
   /* "click here" tag over the menu button (client request): a speech bubble whose notch points at the lines; the lines nudge twice on load */
   .dock__hint { position: absolute; bottom: calc(100% + 10px); right: calc(var(--cell) / 2); translate: 50% 0; padding: 3px 7px; white-space: nowrap; background: rgb(33 35 37 / 0.9); color: #fff; font-family: var(--font-label); font-size: max(0.75rem, calc(var(--u) * 1.05)); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; transform-origin: 50% calc(100% + 6px); transition: opacity 0.4s var(--ease-io) 0.35s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s; }
   .dock__hint::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: rgb(33 35 37 / 0.9); }
-  /* menu opens: the tag drops and shrinks into the button; menu closes: it rises back out, once the menu has gone */
-  .dock:not([data-mode="closed"]) .dock__hint { opacity: 0; transform: translateY(14px) scale(0.4); transition-delay: 0s; transition-duration: 0.25s, 0.35s; }
+  /* the tag drops and shrinks into the button when the menu is first opened, or after 10 seconds (layout.tsx) */
+  .dock:not([data-hint]) .dock__hint { opacity: 0; transform: translateY(14px) scale(0.4); transition-delay: 0s; transition-duration: 0.25s, 0.35s; }
   .dock__hint { animation: dock-bob 1.6s ease-in-out infinite; }
   @keyframes dock-bob { 50% { translate: 50% -5px; } }
   .dock__burger { animation: dock-nudge 0.9s var(--ease-io) 1.2s 2; }

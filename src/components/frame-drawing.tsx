@@ -63,7 +63,7 @@ function Facade() {
 
 const KINDS = { sliding: Sliding, casement: Casement, door: Door, facade: Facade }
 
-export function FrameDrawing({ kind, label }: { kind: AluminiumSystem['drawing']; label: string }) {
+export function FrameDrawing({ kind, label }: { kind: NonNullable<AluminiumSystem['drawing']>; label: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const Kind = KINDS[kind]
 

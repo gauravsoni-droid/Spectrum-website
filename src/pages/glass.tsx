@@ -6,6 +6,7 @@ import { QuoteSection } from '../components/quote-section'
 import { BuildUp } from '../components/buildup'
 import { BreakSlider } from '../components/break-slider'
 import { DoubleGlazing, Laminated } from '../components/glass-stages'
+import { Switchable } from '../components/product-bands'
 import '../styles/glass.css'
 
 // Products with their own animated band from the home page (home.css styles it, scoped under .home). Their "Ask
@@ -13,8 +14,14 @@ import '../styles/glass.css'
 const BANDS: Partial<Record<string, () => React.ReactElement>> = {
   'pvb-laminated-glass': () => <Laminated quote="#quote" />,
   'double-glazed-units': () => <DoubleGlazing quote="#quote" />,
+  'switchable-glass': () => (
+    <section className="band fresh" aria-label="Switchable glass">
+      <div className="container">
+        <Switchable page />
+      </div>
+    </section>
+  ),
 }
-
 
 export function ProductCards({ items, reveal = true }: { items: Product[]; reveal?: boolean }) {
   return (

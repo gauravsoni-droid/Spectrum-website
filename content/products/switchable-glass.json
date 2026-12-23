@@ -1,0 +1,24 @@
+{
+  "image": "/images/fam-switchable.webp",
+  "facts": {},
+  "options": {},
+  "slug": "switchable-glass",
+  "family": "laminated",
+  "order": 3,
+  "name": "Switchable glass",
+  "summary": "Laminated glass that changes from clear to private at the touch of a switch.",
+  "alt": "A switchable glass pane, half clear and half frosted, with a fern behind it",
+  "about": "A liquid-crystal film is laminated between two panes of glass. With the power on, the crystals in the film line up and the glass is clear. Switch the power off and they scatter the light, so the glass turns frosted and the view stops at the glass. It works from a wall switch or a remote.",
+  "layers": [
+    { "label": "Glass pane", "kind": "glass" },
+    { "label": "Liquid-crystal film", "kind": "interlayer" },
+    { "label": "Glass pane", "kind": "glass" }
+  ],
+  "applications": ["partitions", "shopfronts"],
+  "faqs": [
+    { "q": "Is the glass clear or frosted when the power is off?", "a": "Frosted. The glass is clear only while the power is on." },
+    { "q": "How is it switched?", "a": "From a wall switch or a remote." },
+    { "q": "Where is switchable glass used?", "a": "In showroom fronts, cabins and meeting rooms, clinics and bathrooms." },
+    { "q": "Can it go into a double-glazed unit?", "a": "Yes. A double-glazed unit can be built with a switchable pane." }
+  ]
+}

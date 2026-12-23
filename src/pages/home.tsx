@@ -1,10 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from '../lib/router'
 import { phoneHref, settings } from '../lib/content'
 import { playMotion, reducedMotion } from '../lib/motion'
 import { Img } from '../components/ui'
 import { EnquiryForm, appointmentFields } from '../components/forms'
 import { Arrow, DoubleGlazing, Laminated, StageView, useStage } from '../components/glass-stages'
+import { AutoDoors, DressingRoom, InteriorSystems, Model, Steps, Switchable, useModels } from '../components/product-bands'
 
 // The home page from the client prototype (spectrum-homepage-prototype-standalone.html), band by band.
 // Styles: home.css, scoped under .home. The intro runs before React (index.html, public/intro.js).
@@ -27,6 +28,7 @@ function MotionNote() {
         type="button"
         onClick={() => {
           setShow(false)
+          ;(window as { playIntro?: () => void }).playIntro?.() // index.html
           playMotion()
         }}
       >
@@ -42,7 +44,7 @@ function Hero() {
     <section className="hero on-night" aria-labelledby="hero-title">
       <picture className="hero-photo">
         <source media="(max-width: 56.25rem) and (orientation: portrait)" srcSet="/images/hero-tower-portrait.webp" />
-        <img src="/images/hero-tower.webp" alt="" fetchPriority="high" />
+        <img src="/images/hero-tower.webp" alt="A curved glass tower at dusk" fetchPriority="high" />
       </picture>
       <div className="container hero-grid">
         <div className="hero-copy">
@@ -125,13 +127,12 @@ function Houses() {
   )
 }
 
-// Switchable glass has no page yet; its line goes to its band below (#switchable).
-const RANGE: { name: string; tag?: string; to: string; text: string; image: string }[] = [
-  { name: 'Laminated glass', tag: 'Flagship', to: '/glass/laminated', image: '/images/fam-laminated.webp', text: 'Our most important product. PVB and EVA interlayers, bonded on our fully automatic 3 × 6 m LNBF line with autoclave.' },
-  { name: 'Toughened glass', to: '/glass/toughened', image: '/images/fam-toughened.webp', text: 'Four to five times stronger than ordinary glass. Panels up to 2.8 × 5.0 m.' },
-  { name: 'Insulating glass', to: '/glass/insulating', image: '/images/fam-insulating.webp', text: 'Double-glazed units that keep heat and noise out. See what they do.' },
-  { name: 'Decorative glass', to: '/glass/decorative', image: '/images/fam-decorative.webp', text: 'Frosted and sandblasted finishes, with holes, cut-outs and edges made to drawing.' },
-  { name: 'Switchable glass', tag: 'New', to: '#switchable', image: '/images/fam-switchable.webp', text: 'Clear to private at the touch of a switch.' },
+const RANGE: { name: string; tag?: string; to: string; text: string; image: string; alt: string }[] = [
+  { name: 'Laminated glass', tag: 'Flagship', to: '/glass/laminated', image: '/images/fam-laminated.webp', alt: 'The edge of a laminated glass panel showing the interlayer between two panes', text: 'Our most important product. PVB and EVA interlayers, bonded on our fully automatic 3 × 6 m LNBF line with autoclave.' },
+  { name: 'Toughened glass', to: '/glass/toughened', image: '/images/fam-toughened.webp', alt: 'Close view of the polished edge of a toughened glass panel', text: 'Four to five times stronger than ordinary glass. Panels up to 2.8 × 5.0 m.' },
+  { name: 'Insulating glass', to: '/glass/insulating', image: '/images/fam-insulating.webp', alt: 'The corner of a double-glazed unit showing two panes and the spacer between them', text: 'Double-glazed units that keep heat and noise out. See what they do.' },
+  { name: 'Decorative glass', to: '/glass/decorative', image: '/images/fam-decorative.webp', alt: 'A sandblasted glass panel with clear and frosted stripes', text: 'Frosted and sandblasted finishes, with holes, cut-outs and edges made to drawing.' },
+  { name: 'Switchable glass', tag: 'New', to: '/glass/laminated/switchable-glass', image: '/images/fam-switchable.webp', alt: 'A switchable glass pane, half clear and half frosted', text: 'Clear to private at the touch of a switch.' },
 ]
 
 /** Band 3. The capability figures, then the five lines of glass, each with its photo. */
@@ -167,12 +168,12 @@ function GlassRange() {
         </dl>
         <div className="rows">
           {RANGE.map((r, i) => (
-            <Link key={r.name} to={r.to} className="row rv" style={{ '--d': `${i * 70}ms` } as CSSProperties}>
+            <Link key={r.name} to={r.to} className="row rv" style={{ '--d': `${i * 40}ms` } as CSSProperties}>
               <h3>
                 {r.name} {r.tag && <span className="new">{r.tag}</span>}
               </h3>
               <span className="shot">
-                <Img src={r.image} alt="" sizes="200px" />
+                <Img src={r.image} alt={r.alt} sizes="200px" />
               </span>
               <p>{r.text}</p>
               <span className="go">
@@ -186,86 +187,23 @@ function GlassRange() {
   )
 }
 
-const loadSwitch = () => import('../components/switch-room')
-const loadDoor = () => import('../components/auto-door')
-
-/**
- * Band 6. New: switchable glass, then automatic sliding doors, both our own 3D scenes. The glass scene's two steps are
- * the switch's two states: it changes by itself until someone touches the switch or the picture, then stays as chosen.
- */
+/** Band 6. New: switchable glass, then automatic sliding doors, both our own 3D scenes. */
 function Fresh() {
-  const glass = useStage(loadSwitch)
-  const door = useStage(loadDoor)
-  const on = glass.i === 0
-  const flip = () => glass.pick(on ? 1 : 0)
   return (
     <section className="band fresh" id="switchable" aria-label="New: switchable glass and automatic sliding doors">
       <div className="container">
-        <article ref={glass.band} className="feature">
-          {/* a tap on the picture is a shortcut beside the switch, which is the keyboard and screen reader control */}
-          <StageView
-            on={glass}
-            onTap={flip}
-            still={on || glass.ready ? 'switch-room' : 'switch-room-private'}
-            label="A glass meeting cabin in 3D. With the power on its glass is clear and the people inside can be seen; with the power off the glass turns frosted. A sample of the glass, pulled apart, shows the liquid crystals in its film lining up or scattering."
-          />
-          <div className="feature-copy">
-            <span className="label rv">New · Switchable glass</span>
-            <h2>Clear when you want to show. Private when you don't.</h2>
-            <p className="lede rv">A liquid-crystal film is laminated between two panes. With the power on, the glass is clear. Switch it off and it turns frosted. It works from a wall switch or a remote.</p>
-            <div className="switch-row rv" data-state={on ? 'on' : 'off'}>
-              <span data-on="0">Private</span>
-              <button className="switch" type="button" role="switch" aria-checked={on} aria-label="Glass power" onClick={flip} />
-              <span data-on="1">Clear</span>
-            </div>
-            <ul className="chips rv" aria-label="Where it is used">
-              <li>Showroom fronts</li>
-              <li>Cabins and meeting rooms</li>
-              <li>Clinics</li>
-              <li>Bathrooms</li>
-            </ul>
-            <Link to="/quote?product=Switchable%20glass" className="btn ghost rv">
-              <Arrow />
-              Ask about switchable glass
-            </Link>
-          </div>
-        </article>
-
-        <article ref={door.band} className="feature flip" id="autodoors">
-          <StageView
-            on={door}
-            still="auto-door"
-            note=""
-            label="A showroom entrance in 3D. A sensor over the doors sees a person coming, the two glass leaves slide apart and close behind them. When they leave, the cover over the doors lifts to show the motor and belt that move the leaves."
-          />
-          <div className="feature-copy">
-            <span className="label rv">New · Automatic sliding doors</span>
-            <h2>An entrance that opens itself.</h2>
-            <p className="lede rv">Sensor-operated sliding doors for stores and showrooms. They open on approach and close behind you. The leaves are our toughened glass, set in Matrix Aluminium frames.</p>
-            <ul className="chips rv" aria-label="Where they are used">
-              <li>Showrooms</li>
-              <li>Retail stores</li>
-              <li>Banks</li>
-              <li>Hospitals</li>
-              <li>Hotels</li>
-            </ul>
-            <Link to="/quote?product=Automatic%20sliding%20doors" className="btn ghost rv">
-              <Arrow />
-              Ask about automatic doors
-            </Link>
-          </div>
-        </article>
+        <Switchable />
+        <AutoDoors />
       </div>
     </section>
   )
 }
 
-// Doors, Windows and Facades have pages; Interiors has none yet, so it opens the quote form.
 const MX_RANGES = [
   { name: 'Doors', to: '/aluminium/doors', text: 'Sliding, hinged and slim-profile doors, glazed with our own glass.' },
   { name: 'Windows', to: '/aluminium/windows', text: 'Sliding and casement windows, glazed with our double-glazed units for a quieter, cooler room.' },
   { name: 'Facades', to: '/aluminium/facades', text: 'Curtain walling and shopfronts, in our profiles and our glass.' },
-  { name: 'Interiors', to: '/quote?product=Matrix%20Interiors&family=aluminium', text: 'Doors, partitions, showers, wardrobes and dressing rooms.' },
+  { name: 'Interiors', to: '/aluminium/interior-doors', text: 'Doors, partitions, showers, wardrobes and dressing rooms.' },
 ]
 
 const loadShop = () => import('../components/shopfront')
@@ -277,81 +215,6 @@ const SF_STEPS = [
   ['Open', 'Lights on. Frame and glass came from one company.'],
 ]
 
-const INTERIORS = [
-  ['Flush doors', 'Door and wall in one plane, with the aluminium frame hidden. Wood or glass leaf.'],
-  ['Pivot doors', 'Tall glass doors that turn on a floor pivot, with no side hinges.'],
-  ['Sliding doors', 'Slim linked panels that follow each other and stack to one side.'],
-  ['Concealed-track doors', 'A sliding door with no track in sight. It glides across the wall.'],
-  ['Partitions and cabins', 'Glazed office walls with sliding or hinged doors, clear or with a frosted band.'],
-  ['Shower enclosures', 'Toughened glass enclosures, made to measure, with matching hardware.'],
-]
-
-const loadRoom = () => import('../components/dressing-room')
-
-const DW_STEPS = [
-  ['Glass wardrobes', 'Aluminium-framed glass shutters on soft-closing hinges, lit from inside.'],
-  ['LED shelves and columns', 'Floor-to-ceiling columns carrying lit shelves and hanging rails.'],
-  ['Sliding wardrobes', 'Sliding fronts in glass or panel, in slim aluminium frames.'],
-  ['Dressing islands', 'Centre islands with drawers and a glass top.'],
-]
-
-/** The numbered steps of a 3D scene; pressing one plays it. */
-const Steps = ({ on, steps, className = '' }: { on: ReturnType<typeof useStage>; steps: string[][]; className?: string }) => (
-  <ol className={`mx-steps rv ${className}`}>
-    {steps.map(([name, text], k) => (
-      <li key={name}>
-        <button type="button" aria-pressed={k === on.i} onClick={() => on.pick(k)}>
-          <b>{name}</b>
-          <span>{text}</span>
-        </button>
-      </li>
-    ))}
-  </ol>
-)
-
-/** A small 3D model (matrix-models.ts) over its still. */
-const Model = ({ still, h = 720 }: { still: string; h?: number }) => (
-  <span className="mx-model" aria-hidden="true">
-    <img src={`/images/${still}.webp`} alt="" width={720} height={h} loading="lazy" decoding="async" />
-    <canvas />
-  </span>
-)
-
-/**
- * The small 3D models of the range cards and the interior systems (matrix-models.ts). They load near the screen; until then, without WebGL, and while
- * reduced motion is asked for, each card shows a still.
- */
-function useModels(band: RefObject<HTMLElement | null>) {
-  useLayoutEffect(() => {
-    const el = band.current!
-    let stop: (() => void) | undefined
-    let gone = false
-    const io = new IntersectionObserver(async ([e]) => {
-      if (!e.isIntersecting || reducedMotion()) return
-      io.disconnect()
-      try {
-        const { start } = await import('../components/matrix-models')
-        if (gone) return
-        stop = start([...el.querySelectorAll<HTMLCanvasElement>('.mx-model canvas')])
-      } catch {
-        // no WebGL, or the file didn't load: the stills stay
-      }
-    }, { rootMargin: '700px' })
-    const watch = () => {
-      io.unobserve(el)
-      io.observe(el)
-    }
-    watch()
-    addEventListener('motion-ok', watch)
-    return () => {
-      gone = true
-      io.disconnect()
-      removeEventListener('motion-ok', watch)
-      stop?.()
-    }
-  }, [band])
-}
-
 /**
  * Band 7. Matrix Aluminium in its own graphite world (Syncopate headings, silver logo): the four ranges, a shopfront
  * that is built and opened in four steps, and the interior systems, ending in a dressing room that lights up system by
@@ -360,7 +223,6 @@ function useModels(band: RefObject<HTMLElement | null>) {
 function Matrix() {
   const band = useRef<HTMLElement>(null)
   const shop = useStage(loadShop)
-  const room = useStage(loadRoom)
   useModels(band)
   return (
     <section ref={band} className="band mx" id="aluminium" aria-labelledby="mx-title">
@@ -382,7 +244,7 @@ function Matrix() {
         <div className="mx-grid">
           {MX_RANGES.map((m, i) => (
             <Link key={m.name} to={m.to} className="mx-card rv" style={{ '--d': `${i * 120}ms` } as CSSProperties}>
-              <Model still={`range-${m.name.toLowerCase()}`} />
+              <Model still={`range-${m.name.toLowerCase()}`} alt={m.name} />
               <h3>
                 {m.name} <Go />
               </h3>
@@ -431,36 +293,21 @@ function Matrix() {
             <h4>Doors, partitions and showers</h4>
             <span>Six systems</span>
           </div>
-          <div className="mx-int-grid">
-            {INTERIORS.map(([name, text]) => (
-              <article key={name} className="mx-int-card rv">
-                <Model still={`interior-${name.toLowerCase().replaceAll(' ', '-')}`} h={675} />
-                <h4>{name}</h4>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
+          <InteriorSystems />
+          <Link to="/aluminium/interior-doors" className="btn gold mx-more rv">
+            <Arrow />
+            See interior doors and partitions
+          </Link>
 
           <div className="mx-sub rv">
             <h4>Wardrobes and dressing rooms</h4>
             <span>One room, four systems</span>
           </div>
-          <article ref={room.band} className="dw" id="dwBlock">
-            <StageView
-              on={room}
-              still="dressing-room"
-              note="Shelf detail enlarged"
-              label="A dressing room in 3D that lights up as somebody uses it. On the left a glass wardrobe opens, and its soft-closing hinge is shown close up. On the back wall, shelves on floor-to-ceiling columns light up bay by bay, and one shelf comes apart to show its LED strip. On the right a sliding front glides open. In the middle an island's drawers open under a glass top."
-            />
-            <Steps on={room} steps={DW_STEPS} className="dw-steps" />
-            <ul className="chips mx-chips rv" aria-label="Also made">
-              <li>Walk-in closets</li>
-              <li>Edge handles</li>
-              <li>Kitchen profiles</li>
-              <li>Storage boxes</li>
-              <li>Hanging accessories</li>
-            </ul>
-          </article>
+          <DressingRoom />
+          <Link to="/aluminium/wardrobes-and-dressing-rooms" className="btn gold mx-more rv">
+            <Arrow />
+            See wardrobes and dressing rooms
+          </Link>
         </div>
       </div>
     </section>

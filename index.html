@@ -21,9 +21,10 @@
     <script>document.documentElement.classList.add('js')</script>
   </head>
   <body>
-    <!-- Home page intro (public/intro.js): once per tab, on a first load of / only, never with reduced motion.
+    <!-- Home page intro (public/intro.js): once per tab, on a first load of / only, never with reduced motion
+         unless Play animations is pressed on the home page (window.playIntro).
          The overlay goes in before first paint so the page never shows before it; if the script fails, it is removed. -->
-    <script>(function(){try{if(location.pathname!=='/'||sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('intro','1')}catch(e){return}var d=document,el=d.createElement('div');el.className='shatter';el.innerHTML='<canvas></canvas><div class="shatter__mark" aria-hidden="true"><b>SPECTRUM</b><small>SAFETY GLASS</small></div><button class="shatter__skip" type="button">Skip intro</button>';d.body.prepend(el);d.documentElement.classList.add('shatter-on');function gone(){if(!window.__shatter)el.remove()}var s=d.createElement('script');s.src='/intro.js';s.onerror=gone;d.head.appendChild(s);setTimeout(gone,4000)})()</script>
+    <script>(function(){var d=document;function play(){var el=d.createElement('div');el.className='shatter';el.innerHTML='<canvas></canvas><div class="shatter__mark" aria-hidden="true"><b>SPECTRUM</b><small>SAFETY GLASS</small></div><button class="shatter__skip" type="button">Skip intro</button>';d.body.prepend(el);d.documentElement.classList.add('shatter-on');function gone(){if(!window.__shatter)el.remove()}var s=d.createElement('script');s.src='/intro.js';s.onerror=gone;d.head.appendChild(s);setTimeout(gone,4000)}window.playIntro=play;try{if(location.pathname!=='/'||sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('intro','1')}catch(e){return}play()})()</script>
     <!--static-forms-->
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>

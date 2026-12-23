@@ -91,7 +91,7 @@ export function StageView({ on, label, still, note = 'Layers drawn thicker than 
     >
       <picture>
         <source media="(max-width: 700px)" srcSet={`/images/${still}-800.webp`} />
-        <img src={`/images/${still}.webp`} alt="" loading="lazy" decoding="async" />
+        <img src={`/images/${still}.webp`} alt={label} loading="lazy" decoding="async" />
       </picture>
       <canvas ref={on.canvas} />
       <div ref={on.tags} className="line-tags" />

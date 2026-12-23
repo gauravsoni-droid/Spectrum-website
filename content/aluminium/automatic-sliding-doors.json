@@ -1,0 +1,13 @@
+{
+  "slug": "automatic-sliding-doors",
+  "name": "Automatic sliding doors",
+  "summary": "Sensor-operated sliding doors for stores and showrooms, with toughened glass leaves in Matrix Aluminium frames.",
+  "image": "/images/auto-door.webp",
+  "alt": "3D model of a showroom entrance with its automatic glass doors sliding open for a visitor",
+  "openingTypes": [],
+  "series": [],
+  "glass": ["toughened-glass"],
+  "finishes": [],
+  "sizes": "",
+  "order": 4
+}
